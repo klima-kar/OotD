@@ -14,7 +14,7 @@ const homePage = Component.HomePage({
   sectionsTitle: "Kronika Thylei",
   footerHtml:
     "Cała wiki to pliki Markdown w publicznym repozytorium " +
-    '<a href="https://github.com/karpiq24/OotD">karpiq24/OotD na GitHubie</a>. ' +
+    '<a href="https://github.com/klima-kar/OotD">klima-kar/OotD na GitHubie</a>. ' +
     "Możesz je sklonować albo wpuścić tam swojego agenta: sesje, postacie i miejsca leżą " +
     "w katalogu <code>content/</code>.",
 })
@@ -26,7 +26,7 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [Component.RelatedPeople(), Component.PeopleCatalog(), Component.FrontmatterTable()],
   footer: Component.Footer({
     links: {
-      "Wiki na GitHubie": "https://github.com/karpiq24/OotD",
+      "Wiki na GitHubie": "https://github.com/klima-kar/OotD",
     },
   }),
 }
