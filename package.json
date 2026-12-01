@@ -9,7 +9,7 @@
   "homepage": "https://ootd.klima-kar.pl",
   "repository": {
     "type": "git",
-    "url": "https://github.com/karpiq24/OotD.git"
+    "url": "https://github.com/klima-kar/OotD.git"
   },
   "scripts": {
     "quartz": "./quartz/bootstrap-cli.mjs",
