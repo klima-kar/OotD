@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Vendored copy of klima-kar/platform-ci@6cd1a0648b123a04284ea12b48a37bc1e665b902 actions/agents/agents_check.py (infra#228).
+# Vendored copy of klima-kar/platform-ci@94e0980caaac2ec557e62df3fe69726d0f23b1f1 actions/agents/agents_check.py (infra#228).
 # Do not edit here: change platform-ci first, then copy again and update the SHA above. CI runs the base-branch copy.
 """Agent files check: context budget and layout (runbooks/agents-md.md and jakosc-projektow.md E in klima-kar/infra).
 
@@ -39,10 +39,10 @@ SKIP_DIRS = {".git", "node_modules", ".venv", "venv"}
 
 @dataclass
 class Problem:
-    path: str  # file the annotation points at
+    path: str
     message: str
-    related: list[str] = field(default_factory=list)  # touching any of these (or below) makes it an error
-    kind: str = "layout"  # layout | budget
+    related: list[str] = field(default_factory=list)
+    kind: str = "layout"
     touched: bool = False
 
 
@@ -59,7 +59,7 @@ def list_files(repo: Path) -> list[str]:
     if subprocess.run(["git", "-C", str(repo), "rev-parse", "--is-inside-work-tree"],
                       capture_output=True, check=False).returncode == 0:
         out = git(repo, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
-        return sorted({f for f in out.split("\0") if f and os.path.lexists(repo / f)})  # minus local deletions
+        return sorted({f for f in out.split("\0") if f and os.path.lexists(repo / f)})
     files = []
     for root, dirs, names in os.walk(repo):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not os.path.islink(os.path.join(root, d))]
@@ -89,7 +89,8 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     lines = text.lstrip("\ufeff").splitlines()
     if not lines or lines[0].rstrip() != "---":
         return None
-    try:  # the closing marker starts the line (an indented "---" is part of a block scalar)
+    # WHY: an indented "---" belongs to a block scalar, only one at the line start closes the frontmatter.
+    try:
         end = next(i for i in range(1, len(lines)) if lines[i].rstrip() in ("---", "..."))
     except StopIteration:
         return None
@@ -100,7 +101,7 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
         if not match:
             continue
         key, raw = match.group(1), (match.group(2) or "").strip()
-        if raw.startswith("#"):  # `key: # comment` - the value follows on the next lines
+        if raw.startswith("#"):
             raw = ""
         block = []
         while i < len(body) and (not body[i].strip() or body[i][:1] in (" ", "\t")):
@@ -108,12 +109,12 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
             i += 1
         while block and not block[-1].strip():
             block.pop()
-        if not raw:  # value starts on the next line: skip blank and comment lines, the first other line is the value
+        if not raw:
             while block and (not block[0].strip() or block[0].strip().startswith("#")):
                 block.pop(0)
             if block:
                 raw = block.pop(0).strip()
-        if raw[:1] in ("|", ">"):  # block scalar; the header may carry a comment (`>- # text`)
+        if raw[:1] in ("|", ">"):
             indent = min((len(b) - len(b.lstrip()) for b in block if b.strip()), default=0)
             parts = [b[indent:] for b in block]
             values[key] = ("\n" if raw[0] == "|" else " ").join(parts).strip()
@@ -145,7 +146,8 @@ def quoted_scalar(joined: str) -> str:
         i += 1
     value = "".join(out)
     if quote == '"':
-        try:  # YAML double-quoted escapes are a superset of JSON's; fall back to the raw text
+        # WHY: YAML double-quoted escapes are a superset of JSON's.
+        try:
             value = json.loads(f'"{value}"')
         except ValueError:
             value = value.replace('\\"', '"')
@@ -161,12 +163,12 @@ def check_budget(repo: Path, files: list[str], problems: list[Problem]) -> None:
         is_skill = name == "SKILL.md" and len(parts) >= 3 and parts[-3] == "skills"
         related = [rel]
         if len(parts) >= 2 and parts[-2] == "skills" and path.is_symlink() and path.is_dir():
-            # a symlinked skill directory: tools read <link>/SKILL.md - check the target's SKILL.md
+            # WHY: agent tools read <link>/SKILL.md through a symlinked skill directory.
             is_skill, related = True, [rel]
             rel, path, name, parts = f"{rel}/SKILL.md", path / "SKILL.md", "SKILL.md", [*parts, "SKILL.md"]
         if name not in INSTRUCTION_NAMES and not is_skill:
             continue
-        if path.is_symlink() or path.parent.is_symlink():  # tools follow the link - check what it points to
+        if path.is_symlink() or path.parent.is_symlink():
             try:
                 os.stat(path)
             except OSError as exc:
@@ -209,7 +211,7 @@ def check_budget(repo: Path, files: list[str], problems: list[Problem]) -> None:
 def check_layout(repo: Path, files: list[str], problems: list[Problem]) -> bool:
     """Port of devbox/platform/agents-check (infra). Returns whether the repository has any agent files."""
     has_root_agents = False
-    agent_files: list[str] = []  # a change to any of them makes a missing root AGENTS.md its problem
+    agent_files: list[str] = []
     found: dict[str, list[str]] = {}
     for rel in files:
         name = rel.rsplit("/", 1)[-1]
@@ -363,9 +365,8 @@ def self_test() -> int:
         return f"---\nname: s\ndescription: {description}\n---\nbody\n"
 
     big, ok_size = "x" * (INSTRUCTION_MAX_BYTES + 1), "x" * INSTRUCTION_MAX_BYTES
-    long_desc, ok_desc = "d" * (DESCRIPTION_MAX_CHARS + 1), "ż" * DESCRIPTION_MAX_CHARS  # characters, not bytes
+    long_desc, ok_desc = "d" * (DESCRIPTION_MAX_CHARS + 1), "ż" * DESCRIPTION_MAX_CHARS
     base_files = {"AGENTS.md": "# a\n", ".agents/skills/s/SKILL.md": skill("short")}
-    # (name, files in the base commit, files changed in the PR, expected exit in enforce mode, output fragment)
     cases = [
         ("oversized AGENTS.md in the change", base_files, {"AGENTS.md": big}, 1, "AGENTS.md: 10001 B"),
         ("AGENTS.md at the limit", base_files, {"AGENTS.md": ok_size}, 0, "agents: ok"),
