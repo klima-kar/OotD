@@ -2,11 +2,8 @@ import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 import * as Component from "./quartz/components"
 
-/**
- * Quartz 4 Configuration
- *
- * See https://quartz.jzhao.xyz/configuration for more information.
- */
+const rpgnotesWorkingFiles = ["draft*", "validation_report*", "details.json", "manifest.json"]
+
 const config: QuartzConfig = {
   configuration: {
     pageTitle: "Odyseja Smoczych Lordów",
@@ -19,21 +16,15 @@ const config: QuartzConfig = {
     ignorePatterns: [
       "templates",
       ".obsidian",
-      // rpgnotes working files, kept in each session's asset folder: off the site.
-      "assets/sessions/*/draft*",
-      "assets/sessions/*/validation_report*",
-      "assets/sessions/*/details.json",
-      "assets/sessions/*/manifest.json",
+      ...rpgnotesWorkingFiles.map((name) => `assets/sessions/*/${name}`),
     ],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
       cdnCaching: true,
-      // "Brąz i Patyna": Cinzel capitals like carved stelae; marble, bronze (tertiary)
-      // and verdigris (secondary). Extra tokens are in quartz/styles/custom.scss.
       typography: {
         header: { name: "Cinzel", weights: [500, 700] },
-        // Alegreya Sans has no 600, so name the weights it does have
+        // WHY: Quartz requests weight 600 for body text by default and Alegreya Sans has none.
         body: { name: "Alegreya Sans", weights: [400, 500, 700], includeItalic: true },
         code: "IBM Plex Mono",
       },
@@ -79,7 +70,6 @@ const config: QuartzConfig = {
         keepBackground: false,
       }),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
-      // after OFM: [!quote] callouts become speech bubbles with the speaker's portrait
       Plugin.QuoteBubbles(),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
@@ -102,7 +92,6 @@ const config: QuartzConfig = {
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      // Comment out CustomOgImages to speed up build time
       Plugin.CustomOgImages(),
     ],
   },
