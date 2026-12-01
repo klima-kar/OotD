@@ -1,6 +1,3 @@
-// Build-time data for the home page and the card-style folder pages: cover images,
-// session numbers/dates, story arcs and recap excerpts. Folder names and the words the
-// regexes look for come from site.json (util/site.ts).
 import fs from "fs"
 import path from "path"
 import { QuartzPluginData } from "../../plugins/vfile"
@@ -17,8 +14,10 @@ import { escapeRegex, layout, t } from "../../util/site"
 
 const PLACEHOLDER = /(^|\/)placeholder\.webp$/
 
-// The page's cover: frontmatter `cover`, else its first image (found by OgImageExtractor).
-// Returned relative to the content root, e.g. "assets/sessions/084/x.webp".
+/**
+ * The page's cover: frontmatter `cover`, else its first image (found by OgImageExtractor).
+ * Returned relative to the content root, e.g. "assets/sessions/084/x.webp".
+ */
 export function coverImage(file: QuartzPluginData | null | undefined): string | undefined {
   const raw = (file?.frontmatter?.cover ?? file?.frontmatter?.socialImage) as string | undefined
   if (!raw || typeof raw !== "string" || !file?.relativePath) return undefined
@@ -28,7 +27,6 @@ export function coverImage(file: QuartzPluginData | null | undefined): string | 
   try {
     src = decodeURI(src)
   } catch {}
-  // a bare `assets/...` is root-relative; anything else resolves against the page's folder
   const resolved = src.startsWith("assets/")
     ? src
     : path.posix.normalize(path.posix.join(path.posix.dirname(file.relativePath), src))
@@ -51,7 +49,6 @@ export interface SessionInfo {
   date?: string
 }
 
-// "Sesja 84 - Title" and the "**Data:** 1.2.2026" line under it
 const SESSION_TITLE = new RegExp(
   "^" + escapeRegex(layout.session_word) + "\\s+(\\d+)\\s*[:\\-–]\\s*(.*)$",
 )
@@ -76,8 +73,6 @@ export interface Arc {
   to: number
 }
 
-// Story arcs are the `### Name: subtitle (Sesje 1-10)` headings of the campaign context file
-// (Campaign_Context.md); the word before the numbers is the regex `arc_sessions_regex`.
 const ARC_HEADING = new RegExp(
   "^###\\s+(.+?)\\s*\\((?:" +
     t("arc_sessions_regex") +
@@ -108,10 +103,9 @@ function readContent(ctx: BuildCtx, relativePath: string): string | undefined {
   }
 }
 
-// headings, images, links, quotes, tables, lists and the session's date line
 const NOT_PROSE = new RegExp("^(#|!\\[|\\[|>|\\||-|\\*\\*" + DATE_LABEL + ")")
 
-// Plain text of the first prose paragraph of a page (skipping images, headings, prompt links).
+/** Plain text of the first prose paragraph of a page (skipping images, headings, prompt links). */
 export function excerpt(
   ctx: BuildCtx,
   file: QuartzPluginData,
@@ -228,7 +222,7 @@ function truncate(text: string, maxLength: number): string {
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]$/, "") + "…"
 }
 
-// Lowercase without diacritics, so "zakon wezy" finds "Kult Węża"; the filter script folds the same way.
+/** Lowercase without diacritics, so "waz" finds "Wąż"; cardFilter.inline.ts folds the same way. */
 export function fold(text: string): string {
   return text
     .toLowerCase()
@@ -237,7 +231,6 @@ export function fold(text: string): string {
     .replace(/ł/g, "l")
 }
 
-// A folder's (or page's) `group:` from frontmatter, used to section folder pages.
 export function groupOf(file: QuartzPluginData | null | undefined): string | undefined {
   const group = file?.frontmatter?.group
   return typeof group === "string" && group.trim() ? group.trim() : undefined

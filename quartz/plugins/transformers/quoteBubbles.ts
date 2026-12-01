@@ -1,13 +1,3 @@
-// Quote callouts as speech bubbles with the speaker's portrait.
-//
-//   > [!quote] Arevon
-//   > Jesteś oskarżony o zdradę stanu.
-//
-// The callout title is the speaker. It is looked up among the person pages in the people
-// folder (site.json; OotD: content/02-People/) by file name, title and aliases; the portrait is that page's first
-// image, so post-war pages show the aged one. Runs after ObsidianFlavoredMarkdown,
-// which has already turned the blockquote into a callout. Consecutive quotes
-// alternate sides, like an exchange. A speaker with no page gets the bubble only.
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
@@ -32,7 +22,6 @@ function walk(dir: string, out: string[] = []): string[] {
   return out
 }
 
-// first non-placeholder image of the page, relative to the content root
 function firstImage(body: string, pageRel: string): string | undefined {
   for (const line of body.split("\n")) {
     const md = line.match(MD_IMAGE)
@@ -80,6 +69,11 @@ function speakerOf(node: Blockquote): string | undefined {
     .trim()
 }
 
+/**
+ * Quote callouts (`> [!quote] Speaker`) as speech bubbles with the speaker's portrait: the first
+ * image of the speaker's person page (matched by file name, title or alias), none without a page.
+ * Consecutive quotes alternate sides. Must run after ObsidianFlavoredMarkdown, which makes the callout.
+ */
 export const QuoteBubbles: QuartzTransformerPlugin = () => {
   return {
     name: "QuoteBubbles",

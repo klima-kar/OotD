@@ -24,7 +24,6 @@ export const OgImageExtractor: QuartzTransformerPlugin<Partial<Options>> = () =>
             visit(tree, (node: any) => {
               if (foundImage) return
 
-              // the placeholder image isn't the page's picture; keep looking past it
               if (node.type === "image") {
                 if (!isPlaceholder(node.url)) foundImage = node.url
                 return
@@ -38,7 +37,6 @@ export const OgImageExtractor: QuartzTransformerPlugin<Partial<Options>> = () =>
                 }
               }
 
-              // Check for text/raw nodes that might contain wikilinks
               if (node.type === "text" || node.type === "raw") {
                 const wikiMatch = node.value.match(/!\[\[(.*?)\]\]/)
                 if (wikiMatch) {
@@ -54,7 +52,6 @@ export const OgImageExtractor: QuartzTransformerPlugin<Partial<Options>> = () =>
 
             if (foundImage) {
               if (!file.data.frontmatter) {
-                // Cast to any to avoid strict type checks on partial frontmatter during init
                 file.data.frontmatter = { title: "Untitled", socialImage: foundImage } as any
               } else {
                 file.data.frontmatter.socialImage = foundImage

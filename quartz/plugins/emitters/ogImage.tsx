@@ -31,10 +31,6 @@ const defaultOptions: SocialImageOptions = {
   excludeRoot: false,
 }
 
-/**
- * Generates social image (OG/twitter standard) and saves it as `.webp` inside the public folder
- * @param opts options for generating image
- */
 async function generateSocialImage(
   { cfg, description, fonts, title, fileData }: ImageOptions,
   userOpts: SocialImageOptions,
@@ -136,7 +132,6 @@ export const CustomOgImages: QuartzEmitterPlugin<Partial<SocialImageOptions>> = 
       const bodyFont = cfg.theme.typography.body
       const fonts = await getSatoriFonts(headerFont, bodyFont)
 
-      // find all slugs that changed or were added
       for (const changeEvent of changeEvents) {
         if (!changeEvent.file) continue
         if (coverImage(changeEvent.file.data)) continue
@@ -155,9 +150,6 @@ export const CustomOgImages: QuartzEmitterPlugin<Partial<SocialImageOptions>> = 
         additionalHead: [
           (pageData) => {
             const isRealFile = pageData.filePath !== undefined
-            // the page's own image (frontmatter cover/socialImage, else its first image), resolved
-            // against the page's file like the browser does and slugified like the emitted asset;
-            // the placeholder doesn't count, so such pages get a generated card instead
             const cover = coverImage(pageData)
             const userDefinedOgImagePath = cover
               ? isAbsoluteURL(cover)

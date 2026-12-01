@@ -6,14 +6,11 @@ import { hasOwnPage, isBridged, membersOf, npcFolder, peopleKey } from "./rpg/pe
 import { FullSlug } from "../util/path"
 import { t } from "../util/site"
 
-// On a faction or location page: cards for the people of the NPC folder with the same
-// name (OotD: Kult Węża, Mytros, Ultros…) plus everyone who lists it in `also_in`.
 const RelatedPeople: QuartzComponent = ({ fileData, allFiles, ctx, cfg }: QuartzComponentProps) => {
   if (!isBridged(fileData)) return null
   const name = peopleKey(fileData)
   if (!name) return null
 
-  // a folder like Locations/…/Mytros/ that holds its own Mytros.md leaves the people to that page
   if (hasOwnPage(allFiles, fileData)) return null
 
   const l: Listing = { slug: fileData.slug as FullSlug, ctx, locale: cfg.locale, allFiles }
