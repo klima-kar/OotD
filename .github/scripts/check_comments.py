@@ -1,0 +1,953 @@
+#!/usr/bin/env python3
+# Vendored copy of klima-kar/platform-ci@94e0980caaac2ec557e62df3fe69726d0f23b1f1 actions/comments/check_comments.py (infra#681).
+# Do not edit here: change platform-ci first, then copy again and update the SHA above. CI runs the base-branch copy.
+"""Comment policy: a comment must be a tool directive, a license header, TODO(#issue), a `WHY: <reason>` line (with
+its continuation lines) or JSDoc on an export in the configured directories. Everything else is something the code
+should say itself (names, types, tests), so a new comment fails. Port of bin/check-comments in the ERP and of
+scripts/lib/check-comments.mjs in klima-kar/infra (klima-kar/infra#681).
+
+Ratchet: comments that existed when the policy started are listed in .comment-baseline.json
+({"path": ["sorted comment texts", ...]}, the ERP format) and may stay until their module is cleaned up.
+Languages: .py, .js/.mjs/.cjs/.ts/.tsx/.jsx, .html (HTML and Django/Jinja comments), .astro (HTML comments, `{/* */}`,
+JS/TS frontmatter and <script>), .sh/.bash, .yml/.yaml, .css, .php, .pl/.pm, Dockerfile* (not Dockerfile.md) and
+extensionless scripts with a shebang (python, perl, node, sh/bash). Shell, YAML, Python, JS and PHP: standalone and
+inline comments (strings, heredocs, `$#`, `${#a[@]}`, arithmetic and YAML block scalars are not comments).
+Dockerfile and Perl: full-line `#` comments only.
+Directives are scoped per language (e.g. `noqa` only in Python, `shellcheck` only in shell, `syntax=` only in a
+Dockerfile, `global` only in a JS block comment); `# vX.Y.Z` after a 40-hex `uses:` SHA pin is allowed in YAML.
+Empty comments and a bare `WHY:` fail.
+
+Config (optional) .github/comment-policy.json: enabled (default true), include / exclude (lists; an entry ending in
+`/` is a directory at any depth, anything else a regular expression searched in the path; include empty = all),
+jsdoc_export_dirs (path prefixes), extra_directives (regular expressions matched at the start of the comment text,
+all languages), baseline_file (default .comment-baseline.json). Default excludes: migrations/, node_modules/, dist/,
+build/, .venv/, vendor/, static/ and minified *.min.js.
+
+"Who touches, fixes": with --base only comments in files the change touches count, the rest are notices (one per
+file). Without --base the whole tree counts (local runs, pre-commit, push).
+Modes: observe (default; findings are warnings, exit 0), enforce (findings fail, exit 1), auto (observe when the
+repository has the baseline or the config, otherwise skipped with a notice), off (skipped).
+Baseline helpers: --init (all current comments of tracked files), --prune [PATH...] (drops entries that are gone,
+never adds; only under PATH when given), --move OLD NEW (carries a renamed file's entries).
+--self-test runs the sensitivity test on synthetic files (exit 2 when the check no longer trips).
+
+Standalone on purpose (Python 3.9+ stdlib, git), like agents_check.py: public repositories copy it and run the
+base-branch copy. Read only (apart from the baseline helpers); runs nothing from the repository.
+Exit: 0 = ok, observe mode or skipped, 1 = findings in enforce mode, 2 = usage error or failed self-test.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import tokenize
+from collections import Counter
+from pathlib import Path
+from typing import NamedTuple
+
+POLICY_FILE = ".github/comment-policy.json"
+DEFAULT_BASELINE = ".comment-baseline.json"
+DEFAULT_EXCLUDE = ["migrations/", "node_modules/", "dist/", "build/", ".venv/", "vendor/", "static/", r"\.min\.js$"]
+MAX_FILE_BYTES = 2_000_000
+ANNOTATION_LIMIT = 50
+
+COMMON_DIRECTIVES = [r"SPDX-License-Identifier", r"Copyright\b", r"@license\b", r"-\*-", r"i18n-pl(?:-begin|-end)?\b",
+                     r"ci-inputs:", r"gitleaks:allow\b"]
+JS_DIRECTIVES = [r"eslint-", r"eslint\s", r"prettier-ignore", r"biome-ignore", r"@ts-", r"@jsx", r"istanbul ignore",
+                 r"c8 ignore", r"v8 ignore", r"@vitest-environment", r"@jest-environment", r"webpackChunkName",
+                 r"webpackIgnore", r"@vite-ignore", r"!"]
+TEMPLATE_DIRECTIVES = [r"djlint:", r"\[if\s", r"<!\[endif\]", r"prettier-ignore"]
+LANG_DIRECTIVES = {
+    "python": [r"noqa\b", r"type:\s*ignore", r"pragma:", r"fmt:\s*(?:on|off|skip)\b", r"isort:", r"ruff:", r"pylint:",
+               r"pyright:", r"mypy:"],
+    "js": JS_DIRECTIVES,
+    "template": TEMPLATE_DIRECTIVES,
+    "astro": JS_DIRECTIVES + TEMPLATE_DIRECTIVES,
+    "sh": [r"shellcheck\s", r"clearLog=", r"description=", r"argumentDescription=", r"argumentDefault="],
+    "dockerfile": [r"hadolint\s", r"syntax=", r"escape=", r"check="],
+    "yaml": [r"yamllint\s", r"yaml-language-server:", r"zizmor:"],
+    "perl": [r"#*\s*(?:no|use)\s+critic\b"],
+    "php": [r"phpcs:", r"@phpstan-", r"@psalm-"],
+    "css": [r"stylelint-", r"prettier-ignore", r"!"],
+}
+JS_BLOCK_GLOBAL = re.compile(r"^(?:global|globals)\s")
+TODO = re.compile(r"^TODO\(#\d+\)")
+WHY = re.compile(r"^WHY:\s*\S")
+GHA_PIN_VERSION = re.compile(r"^v\d+(?:\.\d+)*$")
+GHA_PIN_LINE = re.compile(r"@[0-9a-f]{40}\b")
+
+TEMPLATE_COMMENT = re.compile(
+    r"\{#(.*?)#\}|\{%\s*comment(?:\s+\"[^\"]*\")?\s*%\}(.*?)\{%\s*endcomment\s*%\}|<!--(.*?)-->", re.S)
+HTML_COMMENT = re.compile(r"<!--(.*?)-->", re.S)
+JSX_COMMENT = re.compile(r"\{\s*/\*(.*?)\*/\s*\}", re.S)
+SCRIPT_BLOCK = re.compile(r"(<script\b[^>]*>)(.*?)</script\s*>", re.S | re.I)
+ASTRO_FRONTMATTER = re.compile(r"\A---[ \t]*\n(.*?\n)?---[ \t]*(?:\n|\Z)", re.S)
+SUFFIX_LANGUAGE = {
+    **dict.fromkeys((".js", ".mjs", ".cjs", ".ts", ".mts", ".cts", ".tsx", ".jsx"), "js"),
+    ".py": "python", ".pyi": "python", ".html": "template", ".astro": "astro", ".sh": "sh", ".bash": "sh",
+    ".yml": "yaml", ".yaml": "yaml", ".css": "css", ".php": "php", ".pl": "perl", ".pm": "perl",
+}
+NOT_DOCKERFILE_SUFFIXES = {".md", ".txt", ".rst", ".adoc", ".json", ".toml", ".ini", ".cfg", ".lock", ".orig",
+                           *SUFFIX_LANGUAGE}
+DOCKERFILE_NAME = re.compile(r"^(?:Dockerfile|Containerfile)(?:[.-].*)?$")
+SHELL_INTERPRETERS = re.compile(r"\b(?:ba|da|z|k)?sh\b")
+PERL_INTERPRETER = re.compile(r"\bperl\b")
+JS_INTERPRETERS = re.compile(r"\b(?:node|deno|bun|tsx|ts-node)\b")
+REGEX_KEYWORDS = {"return", "case", "throw", "in", "of", "typeof", "void", "delete", "new", "await", "yield", "else",
+                  "do"}
+HEREDOC = re.compile(r"""^(-?)\s*(?:'([^']+)'|"([^"]+)"|\\([A-Za-z0-9_.-]+)|([A-Za-z0-9_.-]+))""")
+YAML_BLOCK_SCALAR = re.compile(r"(?:^|\s|:\s*|-\s*)[|>](?:\d+[+-]?|[+-]?\d*)$")
+YAML_SEQUENCE_KEY = re.compile(r"^([ ]*-\s+)[^:\s][^:]*:")
+
+
+class Comment(NamedTuple):
+    line: int
+    body: str
+    joins: bool = False
+    standalone: bool = True
+    raw: str = ""
+    block: bool = False
+
+
+class Policy:
+    def __init__(self, data: dict | None = None):
+        data = data or {}
+        self.enabled = bool(data.get("enabled", True))
+        self.include = [str(p) for p in data.get("include", [])]
+        self.exclude = [str(p) for p in data.get("exclude", DEFAULT_EXCLUDE)]
+        self.jsdoc_export_dirs = tuple(str(p) for p in data.get("jsdoc_export_dirs", []))
+        self.baseline_file = str(data.get("baseline_file", DEFAULT_BASELINE))
+        extra = [str(p) for p in data.get("extra_directives", [])]
+        self.directives = {kind: re.compile("^(?:" + "|".join([*COMMON_DIRECTIVES, *own, *extra]) + ")")
+                           for kind, own in LANG_DIRECTIVES.items()}
+        self._include = [path_matcher(p) for p in self.include]
+        self._exclude = [path_matcher(p) for p in self.exclude]
+
+    def in_scope(self, path: str) -> bool:
+        if self._include and not any(m(path) for m in self._include):
+            return False
+        return not any(m(path) for m in self._exclude)
+
+    def jsdoc_exports(self, path: str) -> bool:
+        return bool(self.jsdoc_export_dirs) and path.startswith(self.jsdoc_export_dirs)
+
+
+def path_matcher(entry: str):
+    """`dir/` = a directory at any depth; anything else = a regular expression searched in the path."""
+    if entry.endswith("/") and not any(ch in entry for ch in "^$*+?()[]{}|\\"):
+        prefix = entry.lstrip("/")
+        return lambda path: path.startswith(prefix) or f"/{prefix}" in path
+    regex = re.compile(entry)
+    return lambda path: bool(regex.search(path))
+
+
+def load_policy(repo: Path) -> Policy:
+    path = repo / POLICY_FILE
+    if not path.is_file():
+        return Policy()
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("not a JSON object")
+        return Policy(data)
+    except (ValueError, re.error) as exc:
+        raise RuntimeError(f"{POLICY_FILE}: {exc}") from exc
+
+
+def block_body(raw: str) -> str:
+    return " ".join(p for p in (part.strip().lstrip("*").strip() for part in raw.splitlines()) if p).strip()
+
+
+def python_comments(text: str) -> list[Comment]:
+    comments: list[Comment] = []
+    try:
+        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+    except (tokenize.TokenError, SyntaxError, IndentationError):
+        return hash_line_comments(text)
+    previous_line = None
+    for token in tokens:
+        if token.type != tokenize.COMMENT:
+            continue
+        line = token.start[0]
+        if line == 1 and token.start[1] == 0 and token.string.startswith("#!"):
+            continue
+        standalone = not token.line[: token.start[1]].strip()
+        comments.append(Comment(line, token.string[1:].strip(), standalone and previous_line == line - 1, standalone))
+        previous_line = line if standalone else None
+    return comments
+
+
+def _can_start_regex(kind: str, value: str) -> bool:
+    if kind == "start":
+        return True
+    if kind == "keyword":
+        return value in REGEX_KEYWORDS
+    if kind == "punct":
+        return value not in (")", "]", "++", "--")
+    return False
+
+
+def js_comments(text: str, jsdoc_exports: bool = False, line_offset: int = 0) -> list[Comment]:
+    comments: list[Comment] = []
+    n = len(text)
+    state = {"line": 1 + line_offset, "code": False, "kind": "start", "value": ""}
+    previous_standalone = -1
+    template_depth: list[int] = []
+
+    def template_tail(i: int) -> int:
+        while i < n:
+            ch = text[i]
+            if ch == "\\":
+                if text[i + 1: i + 2] == "\n":
+                    state["line"] += 1
+                i += 2
+                continue
+            if ch == "$" and text[i + 1: i + 2] == "{":
+                template_depth.append(0)
+                state["kind"], state["value"] = "punct", "{"
+                return i + 2
+            if ch == "`":
+                state["kind"], state["value"] = "value", "`"
+                return i + 1
+            if ch == "\n":
+                state["line"] += 1
+            i += 1
+        return i
+
+    i = 0
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1: i + 2]
+        if ch == "\n":
+            state["line"] += 1
+            state["code"] = False
+            i += 1
+            continue
+        if ch in " \t\r":
+            i += 1
+            continue
+        if i == 0 and ch == "#" and nxt == "!":
+            end = text.find("\n")
+            i = n if end < 0 else end
+            continue
+        if ch == "/" and nxt == "/":
+            end = text.find("\n", i + 2)
+            end = n if end < 0 else end
+            standalone = not state["code"]
+            line = state["line"]
+            comments.append(Comment(line, text[i + 2: end].strip(), standalone and previous_standalone == line - 1,
+                                    standalone))
+            previous_standalone = line if standalone else -1
+            i = end
+            continue
+        if ch == "/" and nxt == "*":
+            close = text.find("*/", i + 2)
+            end = n if close < 0 else close + 2
+            body = block_body(text[i + 2: n if close < 0 else close])
+            if jsdoc_exports and text.startswith("/**", i) and text[end:].lstrip().startswith("export "):
+                body = "WHY: (exported JSDoc)"
+            comments.append(Comment(state["line"], body, False, not state["code"], block=True))
+            previous_standalone = -1
+            newlines = text.count("\n", i, end)
+            if newlines:
+                state["line"] += newlines
+                state["code"] = False
+            i = end
+            continue
+        state["code"] = True
+        previous_standalone = -1
+        if ch in "'\"":
+            i += 1
+            while i < n and text[i] != ch and text[i] != "\n":
+                if text[i] == "\\":
+                    if text[i + 1: i + 2] == "\n":
+                        state["line"] += 1
+                    i += 2
+                else:
+                    i += 1
+            if i < n and text[i] == ch:
+                i += 1
+            state["kind"], state["value"] = "value", ch
+            continue
+        if ch == "`":
+            i = template_tail(i + 1)
+            continue
+        if ch == "}" and template_depth and template_depth[-1] == 0:
+            template_depth.pop()
+            i = template_tail(i + 1)
+            continue
+        if ch == "/" and _can_start_regex(state["kind"], state["value"]):
+            i += 1
+            in_class = False
+            while i < n and text[i] != "\n":
+                c = text[i]
+                if c == "\\":
+                    i += 2
+                    continue
+                if c == "[":
+                    in_class = True
+                elif c == "]":
+                    in_class = False
+                elif c == "/" and not in_class:
+                    i += 1
+                    while i < n and text[i].isalpha():
+                        i += 1
+                    break
+                i += 1
+            state["kind"], state["value"] = "value", "/"
+            continue
+        if ch == "{" and template_depth:
+            template_depth[-1] += 1
+        elif ch == "}" and template_depth:
+            template_depth[-1] -= 1
+        if ch.isalpha() or ch in "_$":
+            start = i
+            while i < n and (text[i].isalnum() or text[i] in "_$"):
+                i += 1
+            word = text[start:i]
+            state["kind"], state["value"] = ("keyword" if word in REGEX_KEYWORDS else "ident"), word
+            continue
+        if ch.isdigit():
+            while i < n and (text[i].isalnum() or text[i] in "._"):
+                i += 1
+            state["kind"], state["value"] = "value", "0"
+            continue
+        if ch in "+-" and nxt == ch:
+            state["kind"], state["value"] = "punct", ch * 2
+            i += 2
+            continue
+        state["kind"], state["value"] = "punct", ch
+        i += 1
+    return comments
+
+
+def shell_comments(text: str) -> list[Comment]:
+    comments: list[Comment] = []
+    heredocs: list[tuple[str, bool]] = []
+    previous_standalone = -1
+    active_quote: str | None = None
+    for number, raw in enumerate(text.split("\n"), start=1):
+        if number == 1 and raw.startswith("#!"):
+            continue
+        if heredocs:
+            delim, strip_tabs = heredocs[0]
+            if (raw.lstrip("\t") if strip_tabs else raw) == delim:
+                heredocs.pop(0)
+            previous_standalone = -1
+            continue
+        stripped = raw.strip()
+        if active_quote is None and stripped.startswith("#"):
+            comments.append(Comment(number, stripped[1:].strip(), previous_standalone == number - 1, True, raw))
+            previous_standalone = number
+            continue
+        previous_standalone = -1
+        quotes: list[str | None] = [active_quote] if active_quote else []
+        command_subs = 0
+        arithmetic = 0
+        comment_start = -1
+        i = 0
+        while i < len(raw):
+            ch = raw[i]
+            top = quotes[-1] if quotes else None
+            if top == "'":
+                if ch == "'":
+                    quotes.pop()
+                i += 1
+                continue
+            if top == '"':
+                if ch == "\\":
+                    i += 2
+                    continue
+                if raw.startswith("$(", i) and not raw.startswith("$((", i):
+                    command_subs += 1
+                    quotes.append(None)
+                    i += 2
+                    continue
+                if ch == '"':
+                    quotes.pop()
+                i += 1
+                continue
+            if ch == "\\":
+                i += 2
+                continue
+            if raw.startswith("$'", i):
+                i += 2
+                while i < len(raw) and raw[i] != "'":
+                    i += 2 if raw[i] == "\\" else 1
+                i += 1
+                continue
+            if raw.startswith("$((", i) or raw.startswith("((", i):
+                arithmetic += 1
+                i += 3 if ch == "$" else 2
+                continue
+            if arithmetic and raw.startswith("))", i):
+                arithmetic -= 1
+                i += 2
+                continue
+            if ch == ")" and command_subs and quotes and quotes[-1] is None:
+                quotes.pop()
+                command_subs -= 1
+                i += 1
+                continue
+            if ch in "'\"":
+                quotes.append(ch)
+                i += 1
+                continue
+            if raw.startswith("<<<", i):
+                i += 3
+                continue
+            if not arithmetic and raw.startswith("<<", i):
+                match = HEREDOC.match(raw[i + 2:])
+                if match:
+                    heredocs.append((next(g for g in match.groups()[1:] if g), match.group(1) == "-"))
+                    i += 2 + len(match.group(0))
+                    continue
+            if ch == "#" and not command_subs and (i == 0 or raw[i - 1] in " \t;&|("):
+                comment_start = i
+                break
+            i += 1
+        top = quotes[-1] if quotes else None
+        active_quote = top if top in ("'", '"') else None
+        if comment_start >= 0:
+            comments.append(Comment(number, raw[comment_start + 1:].strip(), False, False, raw))
+    return comments
+
+
+def yaml_comments(text: str) -> list[Comment]:
+    comments: list[Comment] = []
+    previous_standalone = -1
+    block_indent: int | None = None
+    for number, raw in enumerate(text.split("\n"), start=1):
+        indent = len(raw) - len(raw.lstrip(" "))
+        stripped = raw.strip()
+        if block_indent is not None:
+            if not stripped or indent > block_indent:
+                previous_standalone = -1
+                continue
+            block_indent = None
+        if stripped.startswith("#"):
+            comments.append(Comment(number, stripped[1:].strip(), previous_standalone == number - 1, True, raw))
+            previous_standalone = number
+            continue
+        previous_standalone = -1
+        quote: str | None = None
+        comment_start = -1
+        i = 0
+        while i < len(raw):
+            ch = raw[i]
+            if quote == "'":
+                if ch == "'":
+                    if raw[i + 1: i + 2] == "'":
+                        i += 2
+                        continue
+                    quote = None
+            elif quote == '"':
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == '"':
+                    quote = None
+            elif ch in "'\"" and raw[:i].rstrip()[-1:] in ("", ":", "-", "[", "{", ",", "?"):
+                quote = ch
+            elif ch == "#" and (i == 0 or raw[i - 1] in " \t"):
+                comment_start = i
+                break
+            i += 1
+        code = (raw[:comment_start] if comment_start >= 0 else raw).rstrip()
+        if YAML_BLOCK_SCALAR.search(code):
+            sequence_key = YAML_SEQUENCE_KEY.match(raw)
+            block_indent = len(sequence_key.group(1)) if sequence_key else indent
+        if comment_start >= 0:
+            comments.append(Comment(number, raw[comment_start + 1:].strip(), False, False, raw))
+    return comments
+
+
+def php_comments(text: str) -> list[Comment]:
+    comments: list[Comment] = []
+    n = len(text)
+    line, code, previous_standalone = 1, False, -1
+    i = 0
+    while i < n:
+        ch = text[i]
+        nxt = text[i + 1: i + 2]
+        if ch == "\n":
+            line, code = line + 1, False
+            i += 1
+            continue
+        if ch in " \t\r":
+            i += 1
+            continue
+        if (ch == "/" and nxt == "/") or (ch == "#" and nxt != "["):
+            end = text.find("\n", i)
+            end = n if end < 0 else end
+            standalone = not code
+            comments.append(Comment(line, text[i + (1 if ch == "#" else 2): end].strip(),
+                                    standalone and previous_standalone == line - 1, standalone))
+            previous_standalone = line if standalone else -1
+            i = end
+            continue
+        if ch == "/" and nxt == "*":
+            close = text.find("*/", i + 2)
+            end = n if close < 0 else close + 2
+            comments.append(Comment(line, block_body(text[i + 2: n if close < 0 else close]), False, not code,
+                                    block=True))
+            previous_standalone = -1
+            newlines = text.count("\n", i, end)
+            if newlines:
+                line, code = line + newlines, False
+            i = end
+            continue
+        code = True
+        previous_standalone = -1
+        if ch in "'\"":
+            i += 1
+            while i < n and text[i] != ch:
+                if text[i] == "\\":
+                    line += text[i + 1: i + 2] == "\n"
+                    i += 2
+                    continue
+                line += text[i] == "\n"
+                i += 1
+            i += 1
+            continue
+        i += 1
+    return comments
+
+
+def css_comments(text: str) -> list[Comment]:
+    comments: list[Comment] = []
+    n = len(text)
+    i = 0
+    while i < n:
+        ch = text[i]
+        if ch in "'\"":
+            i += 1
+            while i < n and text[i] != ch and text[i] != "\n":
+                i += 2 if text[i] == "\\" else 1
+            i += 1
+            continue
+        if ch == "/" and text[i + 1: i + 2] == "*":
+            close = text.find("*/", i + 2)
+            end = n if close < 0 else close + 2
+            line = text.count("\n", 0, i) + 1
+            comments.append(Comment(line, block_body(text[i + 2: n if close < 0 else close]), block=True))
+            i = end
+            continue
+        i += 1
+    return comments
+
+
+def regex_comments(pattern: re.Pattern[str], text: str) -> list[Comment]:
+    return [Comment(text.count("\n", 0, m.start()) + 1, next(g for g in m.groups() if g is not None).strip(),
+                    block=True) for m in pattern.finditer(text)]
+
+
+def astro_comments(text: str, jsdoc_exports: bool) -> list[Comment]:
+    comments: list[Comment] = []
+    template, offset = text, 0
+    front = ASTRO_FRONTMATTER.match(text)
+    if front:
+        comments += js_comments(front.group(1) or "", jsdoc_exports, line_offset=1)
+        offset = front.end()
+        template = " " * offset + text[offset:]
+    scripts = []
+    for m in SCRIPT_BLOCK.finditer(template):
+        start = m.start(2)
+        comments += js_comments(m.group(2), jsdoc_exports, line_offset=text.count("\n", 0, start))
+        scripts.append((start, m.end(2)))
+
+    def outside_scripts(m: re.Match[str]) -> bool:
+        return not any(a <= m.start() < b for a, b in scripts)
+
+    for pattern in (HTML_COMMENT, JSX_COMMENT):
+        for m in pattern.finditer(template):
+            if outside_scripts(m):
+                comments.append(Comment(text.count("\n", 0, m.start()) + 1, m.group(1).strip(), block=True))
+    return sorted(comments, key=lambda c: c.line)
+
+
+def hash_line_comments(text: str) -> list[Comment]:
+    """Full-line # comments (Dockerfile, Perl, unreadable Python); a first-line shebang is not a comment."""
+    comments: list[Comment] = []
+    previous_line = None
+    for line, content in enumerate(text.splitlines(), start=1):
+        stripped = content.strip()
+        if not stripped.startswith("#") or (line == 1 and stripped.startswith("#!")):
+            continue
+        comments.append(Comment(line, stripped[1:].strip(), previous_line == line - 1, True, content))
+        previous_line = line
+    return comments
+
+
+def language(path: str, text: str | None = None) -> str | None:
+    name = path.rsplit("/", 1)[-1]
+    suffix = os.path.splitext(name)[1].lower()
+    if suffix == ".dockerfile" or (DOCKERFILE_NAME.match(name) and suffix not in NOT_DOCKERFILE_SUFFIXES):
+        return "dockerfile"
+    if suffix:
+        return SUFFIX_LANGUAGE.get(suffix)
+    first_line = (text or "").split("\n", 1)[0]
+    if not first_line.startswith("#!"):
+        return None
+    if "python" in first_line:
+        return "python"
+    if PERL_INTERPRETER.search(first_line):
+        return "perl"
+    if JS_INTERPRETERS.search(first_line):
+        return "js"
+    if SHELL_INTERPRETERS.search(first_line):
+        return "sh"
+    return None
+
+
+def extract_comments(kind: str, path: str, text: str, policy: Policy) -> list[Comment]:
+    if kind == "python":
+        return python_comments(text)
+    if kind == "js":
+        return js_comments(text, policy.jsdoc_exports(path))
+    if kind == "template":
+        return regex_comments(TEMPLATE_COMMENT, text)
+    if kind == "astro":
+        return astro_comments(text, policy.jsdoc_exports(path))
+    if kind == "sh":
+        return shell_comments(text)
+    if kind == "yaml":
+        return yaml_comments(text)
+    if kind == "php":
+        return php_comments(text)
+    if kind == "css":
+        return css_comments(text)
+    return hash_line_comments(text)
+
+
+def disallowed_comments(path: str, text: str, policy: Policy | None = None) -> list[tuple[int, str]]:
+    """[(line, normalized text)] of comments the policy does not allow."""
+    policy = policy or Policy()
+    kind = language(path, text)
+    if kind is None:
+        return []
+    directive = policy.directives[kind]
+    found = []
+    in_why_block = False
+    for comment in extract_comments(kind, path, text, policy):
+        body = " ".join(comment.body.split())
+        if WHY.match(body):
+            in_why_block = True
+            continue
+        if comment.joins and in_why_block and body:
+            continue
+        in_why_block = False
+        if body and (directive.match(body) or TODO.match(body)):
+            continue
+        if kind in ("js", "astro") and comment.block and JS_BLOCK_GLOBAL.match(body):
+            continue
+        if (kind == "yaml" and not comment.standalone and GHA_PIN_VERSION.match(body)
+                and GHA_PIN_LINE.search(comment.raw)):
+            continue
+        found.append((comment.line, body or "(empty comment)"))
+    return found
+
+
+def git(repo: Path, *args: str, check: bool = True) -> str:
+    result = subprocess.run(["git", "-C", str(repo), "-c", "core.quotePath=false", *args],
+                            capture_output=True, text=True, check=False)
+    if check and result.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)}: {result.stderr.strip()}")
+    return result.stdout
+
+
+def list_files(repo: Path, untracked: bool = True) -> list[str]:
+    """Tracked (+ untracked non-ignored) files that still exist."""
+    args = ["ls-files", "-z", "--cached"] + (["--others", "--exclude-standard"] if untracked else [])
+    out = git(repo, *args)
+    return sorted({f for f in out.split("\0") if f and (repo / f).is_file() and not (repo / f).is_symlink()})
+
+
+def changed_files(repo: Path, base: str) -> set[str]:
+    """Files changed since the merge-base of BASE and HEAD, working tree and untracked files included."""
+    if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{base}^{{commit}}"],
+                      capture_output=True, check=False).returncode != 0:
+        raise RuntimeError(f"base {base!r} is not a commit here - check out with fetch-depth: 0")
+    merge_base = git(repo, "merge-base", base, "HEAD").strip()
+    out = git(repo, "diff", "--name-only", "--no-renames", "-z", merge_base)
+    out += git(repo, "ls-files", "-z", "--others", "--exclude-standard")
+    return {f for f in out.split("\0") if f}
+
+
+def read_text(path: Path) -> str | None:
+    try:
+        if path.stat().st_size > MAX_FILE_BYTES:
+            return None
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+
+
+def candidates(repo: Path, policy: Policy, files: list[str]) -> dict[str, str]:
+    """{path: text} of the files in scope written in a supported language."""
+    result = {}
+    for rel in files:
+        if not policy.in_scope(rel):
+            continue
+        name = rel.rsplit("/", 1)[-1]
+        if "." in name.lstrip(".") and language(rel) is None:
+            continue
+        text = read_text(repo / rel)
+        if text is not None and language(rel, text):
+            result[rel] = text
+    return result
+
+
+def scan(repo: Path, policy: Policy, files: list[str]) -> dict[str, Counter]:
+    found = {}
+    for rel, text in candidates(repo, policy, files).items():
+        texts = Counter(t for _, t in disallowed_comments(rel, text, policy))
+        if texts:
+            found[rel] = texts
+    return found
+
+
+def load_baseline(repo: Path, policy: Policy) -> dict[str, Counter]:
+    path = repo / policy.baseline_file
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise RuntimeError(f"{policy.baseline_file}: {exc}") from exc
+    if not isinstance(data, dict) or not all(isinstance(v, list) for v in data.values()):
+        raise RuntimeError(f"{policy.baseline_file}: expected {{\"path\": [\"comment\", ...]}}")
+    return {p: Counter(str(t) for t in texts) for p, texts in data.items()}
+
+
+def save_baseline(repo: Path, policy: Policy, baseline: dict[str, Counter]) -> None:
+    data = {p: sorted(texts.elements()) for p, texts in sorted(baseline.items()) if +texts}
+    (repo / policy.baseline_file).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def prune(repo: Path, policy: Policy, scopes: list[str]) -> int:
+    baseline = load_baseline(repo, policy)
+    current = scan(repo, policy, list_files(repo, untracked=False))
+    prefixes = tuple(Path(s).as_posix().rstrip("/") for s in scopes)
+
+    def selected(path: str) -> bool:
+        return not prefixes or any(path == p or path.startswith(p + "/") for p in prefixes)
+
+    pruned = {p: (texts & current.get(p, Counter())) if selected(p) else texts for p, texts in baseline.items()}
+    dropped = sum(sum(t.values()) for t in baseline.values()) - sum(sum(t.values()) for t in pruned.values())
+    save_baseline(repo, policy, pruned)
+    print(f"comments: pruned {dropped} baseline entr{'y' if dropped == 1 else 'ies'}")
+    return 0
+
+
+def move(repo: Path, policy: Policy, old: str, new: str) -> int:
+    baseline = load_baseline(repo, policy)
+    old, new = Path(old).as_posix(), Path(new).as_posix()
+    baseline[new] = baseline.get(new, Counter()) + baseline.pop(old, Counter())
+    save_baseline(repo, policy, baseline)
+    print(f"comments: moved baseline entries {old} -> {new}")
+    return 0
+
+
+def init(repo: Path, policy: Policy) -> int:
+    found = scan(repo, policy, list_files(repo, untracked=False))
+    save_baseline(repo, policy, found)
+    total = sum(sum(t.values()) for t in found.values())
+    print(f"comments: {policy.baseline_file} written - {total} comment(s) in {len(found)} file(s)")
+    return 0
+
+
+def escape(value: str, prop: bool = False) -> str:
+    value = value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return value.replace(":", "%3A").replace(",", "%2C") if prop else value
+
+
+def run(repo: Path, base: str | None, mode: str, github: bool, out=sys.stdout) -> int:
+    policy = load_policy(repo)
+    has_baseline = (repo / policy.baseline_file).is_file()
+    if mode == "off" or not policy.enabled:
+        print(f"comments: skipped ({'mode off' if mode == 'off' else POLICY_FILE + ' enabled: false'})", file=out)
+        return 0
+    if mode == "auto":
+        if not has_baseline and not (repo / POLICY_FILE).is_file():
+            text = (f"comments: skipped - no {DEFAULT_BASELINE} or {POLICY_FILE}; opt in with "
+                    "`check_comments.py --init` (or comments-mode: observe)")
+            print(f"::notice title=comments::{escape(text)}" if github else text, file=out)
+            return 0
+        mode = "observe"
+    baseline = load_baseline(repo, policy)
+    changed: set[str] | None = None
+    if base:
+        try:
+            changed = changed_files(repo, base)
+        except RuntimeError as exc:
+            if mode == "enforce":
+                raise
+            text = f"{exc} - whole tree, report only (observe mode)"
+            print(f"::warning title=comments::{escape(text)}" if github else f"warning: {text}", file=out)
+            base = None
+    touched: list[tuple[str, int, str]] = []
+    other: dict[str, int] = {}
+    for rel, text in candidates(repo, policy, list_files(repo)).items():
+        allowed = Counter(baseline.get(rel, Counter()))
+        for line, comment in disallowed_comments(rel, text, policy):
+            if allowed[comment] > 0:
+                allowed[comment] -= 1
+            elif changed is None or rel in changed:
+                touched.append((rel, line, comment))
+            else:
+                other[rel] = other.get(rel, 0) + 1
+
+    hint = "say it in code (names, types, tests) or write `WHY: <reason>` / `TODO(#issue)`"
+    level = "error" if mode == "enforce" else "warning"
+    for n, (rel, line, comment) in enumerate(touched):
+        message = f"new comment: {comment[:120]} - {hint}"
+        if mode == "observe":
+            message += " (observe mode - would fail in enforce mode)"
+        if github and n >= ANNOTATION_LIMIT:
+            continue
+        if github:
+            print(f"::{level} file={escape(rel, True)},line={line},title=comments::{escape(message)}", file=out)
+        else:
+            print(f"{level}: {rel}:{line}: {message}", file=out)
+    for n, (rel, count) in enumerate(sorted(other.items())):
+        message = (f"{count} comment(s) outside {policy.baseline_file} (not touched by this change - fix when you "
+                   "edit it, or run --init/--prune)")
+        if github and n >= ANNOTATION_LIMIT:
+            continue
+        if github:
+            print(f"::notice file={escape(rel, True)},title=comments::{escape(message)}", file=out)
+        else:
+            print(f"notice: {rel}: {message}", file=out)
+    hidden = max(0, len(touched) - ANNOTATION_LIMIT) + max(0, len(other) - ANNOTATION_LIMIT)
+    if github and hidden:
+        print(f"comments: {hidden} more annotation(s) not shown - see the job summary", file=out)
+    scope = f"base {base}" if base else "whole tree"
+    status = "ok" if not touched and not other else f"{len(touched)} new, {sum(other.values())} in untouched files"
+    baseline_note = "" if has_baseline else f", no {policy.baseline_file}"
+    print(f"comments: {status} (mode {mode}, {scope}{baseline_note})", file=out)
+
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if github and summary:
+        with open(summary, "a", encoding="utf-8") as fh:
+            fh.write("### Komentarze w kodzie (polityka komentarzy)\n\n")  # i18n-pl
+            if not touched and not other:
+                fh.write("Bez uwag.\n\n")  # i18n-pl
+            else:
+                fh.write(f"Tryb `{mode}`. Dozwolone: dyrektywy narzędzi, licencje, `TODO(#issue)`, "  # i18n-pl
+                         "`WHY: <powód>`. Stare komentarze: `.comment-baseline.json`.\n\n")  # i18n-pl
+                if touched:
+                    fh.write("| | Plik | Komentarz |\n|---|---|---|\n")
+                    icon = ":x:" if mode == "enforce" else ":warning:"
+                    for rel, line, comment in touched[:200]:
+                        shown = comment[:120].replace("|", "/").replace("`", "'")
+                        fh.write(f"| {icon} | `{rel}:{line}` | {shown} |\n")
+                    if len(touched) > 200:
+                        fh.write(f"\n… i {len(touched) - 200} więcej.\n")  # i18n-pl
+                    fh.write("\n")
+                if other:
+                    fh.write(f":information_source: {sum(other.values())} komentarz(y) w {len(other)} "  # i18n-pl
+                             "niezmienionych plikach (kto dotyka, ten naprawia).\n\n")  # i18n-pl
+    return 1 if touched and mode == "enforce" else 0
+
+
+def self_test() -> int:
+    """Sensitivity test: each case must give the expected exit code and output fragment."""
+    env = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+           "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid",
+           "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+    baseline = json.dumps({"app/old.py": ["legacy note"]})
+    pin = "actions/checkout@" + "a" * 40
+    cases = [
+        ("narration comment", {"app/a.py": "# save the invoice\nx = 1\n"}, 1, "app/a.py:1"),
+        ("WHY with continuation", {"app/a.py": "# WHY: KSeF rejects 7E+1.\n# It wants fixed-point.\nx = 1\n"}, 0,
+         "comments: ok"),
+        ("bare WHY", {"app/a.py": "# WHY:\nx = 1\n"}, 1, "new comment: WHY:"),
+        ("empty comment", {"app/a.py": "#\nx = 1\n"}, 1, "(empty comment)"),
+        ("TODO with issue", {"app/a.py": "x = 1  # TODO(#1) map rates\n"}, 0, "comments: ok"),
+        ("TODO without issue", {"app/a.py": "x = 1  # TODO map rates\n"}, 1, "TODO map rates"),
+        ("noqa directive", {"app/a.py": "import os  # noqa: F401\n"}, 0, "comments: ok"),
+        ("directive of another language", {"app/a.py": "# shellcheck disable=SC2086\n"}, 1, "app/a.py:1"),
+        ("baseline entry", {"app/old.py": "# legacy note\nx = 1\n", ".comment-baseline.json": baseline}, 0,
+         "comments: ok"),
+        ("beyond the baseline", {"app/old.py": "# legacy note\n# legacy note\nx = 1\n",
+                                 ".comment-baseline.json": baseline}, 1, "app/old.py:2"),
+        ("js line comment", {"web/a.ts": "// loop over rows\nfor (const r of rows) {}\n"}, 1, "loop over rows"),
+        ("js regex literal", {"web/a.js": "const re = /^https?:\\/\\/[^/]+\\//;\n"}, 0, "comments: ok"),
+        ("shell script", {"bin/run": "#!/bin/sh\n# install packages\nnpm ci\n"}, 1, "bin/run:2"),
+        ("shell inline", {"a.sh": "x=1 # set x\n"}, 1, "a.sh:1"),
+        ("shell strings and heredoc", {"a.sh": "echo \"${#a[@]}\" $# '# q'\ncat <<EOF\n# data\nEOF\n"}, 0,
+         "comments: ok"),
+        ("yaml prose", {"ci.yml": "on: push # trigger\n"}, 1, "ci.yml:1"),
+        ("yaml pin and block scalar", {"ci.yml": f"steps:\n  - uses: {pin} # v4.2.2\n  - run: |\n      # sh\n"}, 0,
+         "comments: ok"),
+        ("dockerfile", {"Dockerfile": "# syntax=docker/dockerfile:1\n# base image\nFROM x\n"}, 1, "Dockerfile:2"),
+        ("Dockerfile.md is docs", {"Dockerfile.md": "# Heading\n"}, 0, "comments: ok"),
+        ("css", {"a.css": "a { color: red; } /* brand red */\n"}, 1, "brand red"),
+        ("php", {"a.php": "<?php\n#[Attr]\n$u = 'http://x//y'; // set url\n"}, 1, "a.php:3"),
+        ("perl", {"bin/x": "#!/usr/bin/env perl\n# strip tokens\nprint 1;\n"}, 1, "bin/x:2"),
+        ("html comment", {"t/a.html": "{# show the total #}\n"}, 1, "show the total"),
+    ]
+    failures = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, (name, files, expected, fragment) in enumerate(cases):
+            repo = Path(tmp) / str(n)
+            repo.mkdir()
+            subprocess.run(["git", "-C", str(repo), "init", "-q", "-b", "main"], env=env, check=True,
+                           capture_output=True)
+            for rel, text in files.items():
+                (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+                (repo / rel).write_text(text, encoding="utf-8")
+            buf = io.StringIO()
+            code = run(repo, None, "enforce", False, buf)
+            output = buf.getvalue()
+            if code != expected or fragment not in output:
+                failures += 1
+                print(f"FAIL {name}: exit {code} (expected {expected}), fragment {fragment!r}\n{output}")
+            else:
+                print(f"ok   {name}")
+    if failures:
+        print(f"comments self-test: {failures} case(s) FAILED - the check is not sensitive, do not trust its result")
+        return 2
+    print("comments self-test: OK")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument("repo", nargs="?", default=".", help="repository directory (default: .)")
+    parser.add_argument("--base", help="base commit/branch of the change (PR base); without it: the whole tree")
+    parser.add_argument("--mode", choices=("auto", "off", "observe", "enforce"), default="observe")
+    parser.add_argument("--github", action="store_true", help="GitHub annotations and $GITHUB_STEP_SUMMARY")
+    parser.add_argument("--self-test", action="store_true", help="sensitivity test on synthetic files")
+    helpers = parser.add_mutually_exclusive_group()
+    helpers.add_argument("--init", action="store_true", help="write the baseline from all tracked files")
+    helpers.add_argument("--prune", nargs="*", metavar="PATH", help="drop baseline entries that are gone")
+    helpers.add_argument("--move", nargs=2, metavar=("OLD", "NEW"), help="carry a renamed file's baseline entries")
+    args = parser.parse_args(argv)
+    if args.self_test:
+        return self_test()
+    repo = Path(args.repo)
+    if not repo.is_dir():
+        parser.error(f"not a directory: {repo}")
+    try:
+        policy = load_policy(repo)
+        if args.init:
+            return init(repo, policy)
+        if args.prune is not None:
+            return prune(repo, policy, args.prune)
+        if args.move:
+            return move(repo, policy, *args.move)
+        return run(repo, args.base or None, args.mode, args.github)
+    except RuntimeError as exc:
+        print(f"comments: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

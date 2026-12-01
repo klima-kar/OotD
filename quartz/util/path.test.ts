@@ -176,17 +176,14 @@ describe("transforms", () => {
     assert.strictEqual(path.joinSegments("a", "b/"), "a/b/")
     assert.strictEqual(path.joinSegments("a/", "b/"), "a/b/")
 
-    // preserve leading and trailing slashes
     assert.strictEqual(path.joinSegments("/a", "b"), "/a/b")
     assert.strictEqual(path.joinSegments("/a/", "b"), "/a/b")
     assert.strictEqual(path.joinSegments("/a", "b/"), "/a/b/")
     assert.strictEqual(path.joinSegments("/a/", "b/"), "/a/b/")
 
-    // lone slash
     assert.strictEqual(path.joinSegments("/a/", "b", "/"), "/a/b/")
     assert.strictEqual(path.joinSegments("a/", "b" + "/"), "a/b/")
 
-    // works with protocol specifiers
     assert.strictEqual(path.joinSegments("https://example.com", "a"), "https://example.com/a")
     assert.strictEqual(path.joinSegments("https://example.com/", "a"), "https://example.com/a")
     assert.strictEqual(path.joinSegments("https://example.com", "a/"), "https://example.com/a/")
@@ -257,7 +254,6 @@ describe("link strategies", () => {
       assert.strictEqual(path.transformLink(cur, "index.png", opts), "../../index.png")
       assert.strictEqual(path.transformLink(cur, "test.png", opts), "../../a/test.png")
       assert.strictEqual(path.transformLink(cur, "index#abc", opts), "../../#abc")
-      // file-relative links stay relative to the source file
       assert.strictEqual(path.transformLink(cur, "../../e/g/h.png", opts), "../../e/g/h.png")
       assert.strictEqual(path.transformLink(cur, "../test.png", opts), "../test.png")
       assert.strictEqual(path.transformLink(cur, "./d", opts), "./d")

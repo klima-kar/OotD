@@ -58,7 +58,6 @@
                 overflow-x: hidden;
             }
 
-            /* ─── BACKGROUND CANVAS ─────────────────────────────── */
             #bg-canvas {
                 position: fixed;
                 inset: 0;
@@ -66,13 +65,11 @@
                 pointer-events: none;
             }
 
-            /* ─── LAYOUT ─────────────────────────────────────────── */
             .page-wrapper {
                 position: relative;
                 z-index: 1;
             }
 
-            /* ─── NAV ────────────────────────────────────────────── */
             nav {
                 position: fixed;
                 top: 0;
@@ -112,7 +109,6 @@
                 border-bottom-color: var(--gold);
             }
 
-            /* ─── HERO ────────────────────────────────────────────── */
             .hero {
                 min-height: 100vh;
                 display: flex;
@@ -180,14 +176,12 @@
                 animation: fadeIn 1s ease 0.8s both;
             }
 
-            /* ─── MAIN CONTENT ───────────────────────────────────── */
             main {
                 max-width: 1100px;
                 margin: 0 auto;
                 padding: 0 2rem 6rem;
             }
 
-            /* ─── SECTIONS ───────────────────────────────────────── */
             section {
                 margin-bottom: 5rem;
                 scroll-margin-top: 70px;
@@ -242,7 +236,6 @@
                 font-weight: 600;
             }
 
-            /* ─── CARD / PANEL ───────────────────────────────────── */
             .card {
                 background: linear-gradient(135deg, var(--marble-light) 0%, var(--marble-surface) 100%);
                 border: 1px solid var(--border);
@@ -283,7 +276,6 @@
                 border-radius: 0 0 4px 0;
             }
 
-            /* ─── STAT CARDS ─────────────────────────────────────── */
             .stat-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -397,7 +389,6 @@
                 top: 0.42rem;
             }
 
-            /* ─── TABLES ─────────────────────────────────────────── */
             .table-wrap {
                 overflow-x: auto;
                 margin: 1rem 0;
@@ -496,7 +487,6 @@
                 background: rgba(128, 128, 128, 0.08);
             }
 
-            /* ─── FLOWCHART CONTAINER ─────────────────────────────── */
             .mermaid-wrap {
                 background: rgba(13, 15, 20, 0.6);
                 border: 1px solid var(--border);
@@ -511,7 +501,6 @@
                 justify-content: center;
             }
 
-            /* ─── PHASE BADGES ───────────────────────────────────── */
             .phases-list {
                 list-style: none;
                 display: flex;
@@ -560,7 +549,6 @@
                 color: #d4bc98;
             }
 
-            /* ─── AFTERMATH GRID ─────────────────────────────────── */
             .aftermath-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -614,7 +602,6 @@
                 color: var(--vitality-light);
             }
 
-            /* ─── TAG CARDS ──────────────────────────────────────── */
             .tag-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -667,7 +654,6 @@
                 line-height: 1.65;
             }
 
-            /* ─── INFO BOXES ─────────────────────────────────────── */
             .callout {
                 border-left: 3px solid;
                 padding: 1rem 1.4rem;
@@ -708,7 +694,6 @@
                 color: var(--wit-light);
             }
 
-            /* ─── MANEUVER BENEFITS ──────────────────────────────── */
             .benefit-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -737,7 +722,6 @@
                 color: var(--text-secondary);
             }
 
-            /* ─── COUNTER TABLE ──────────────────────────────────── */
             .counter-visual {
                 display: flex;
                 flex-wrap: wrap;
@@ -777,7 +761,6 @@
                 color: var(--text-secondary);
             }
 
-            /* ─── PC DEPLOY ──────────────────────────────────────── */
             .deploy-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -819,7 +802,6 @@
                 color: var(--text-secondary);
             }
 
-            /* ─── MIRACLE SECTION ────────────────────────────────── */
             .miracle-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -856,7 +838,6 @@
                 margin-top: 0.4rem;
             }
 
-            /* ─── FOOTER ─────────────────────────────────────────── */
             footer {
                 border-top: 1px solid var(--border);
                 text-align: center;
@@ -868,7 +849,6 @@
                 text-transform: uppercase;
             }
 
-            /* ─── ANIMATIONS ─────────────────────────────────────── */
             @keyframes fadeInDown {
                 from {
                     opacity: 0;
@@ -898,7 +878,6 @@
                 }
             }
 
-            /* ─── SCROLLBAR ───────────────────────────────────────── */
             ::-webkit-scrollbar {
                 width: 6px;
                 height: 6px;
@@ -911,7 +890,6 @@
                 border-radius: 3px;
             }
 
-            /* ─── DEATH TOLL TABLE ───────────────────────────────── */
             .death-grid {
                 display: grid;
                 grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -938,7 +916,6 @@
                 color: var(--text-secondary);
             }
 
-            /* ─── RECON TABLE ────────────────────────────────────── */
             .recon-steps {
                 display: flex;
                 flex-direction: column;
@@ -968,7 +945,6 @@
                 color: var(--text-secondary);
             }
 
-            /* ─── MAJOR EVENT CARDS ──────────────────────────────── */
             .event-grid {
                 display: flex;
                 flex-direction: column;
@@ -1012,7 +988,6 @@
                 white-space: nowrap;
             }
 
-            /* ─── EXAMPLE BOX ────────────────────────────────────── */
             .example-box {
                 background: rgba(0, 0, 0, 0.25);
                 border: 1px solid var(--border);
@@ -1032,7 +1007,6 @@
         <canvas id="bg-canvas"></canvas>
 
         <div class="page-wrapper">
-            <!-- ───── NAV ───── -->
             <nav>
                 <a href="#stats">Stats</a>
                 <a href="#tags">Tags</a>
@@ -1046,7 +1020,6 @@
                 <a href="#events">Major Events</a>
             </nav>
 
-            <!-- ───── HERO ───── -->
             <header class="hero">
                 <div class="hero-ornament">⚔ ✦ ⚔</div>
                 <h1>The Battle of Mytros</h1>
@@ -1058,9 +1031,7 @@
                 <div class="hero-divider"></div>
             </header>
 
-            <!-- ───── MAIN ───── -->
             <main>
-                <!-- ══════════════ STATS ══════════════ -->
                 <section id="stats">
                     <div class="section-header">
                         <span class="section-number">I</span>
@@ -1080,7 +1051,6 @@
                     </div>
 
                     <div class="stat-grid">
-                        <!-- Vitality -->
                         <div class="stat-card stat-vitality">
                             <div class="stat-name">⚔ Vitality</div>
                             <span class="stat-keyword">Stat of Survival</span>
@@ -1096,7 +1066,6 @@
                             </div>
                         </div>
 
-                        <!-- Morale -->
                         <div class="stat-card stat-morale">
                             <div class="stat-name">🔥 Morale</div>
                             <span class="stat-keyword">Stat of Momentum</span>
@@ -1118,7 +1087,6 @@
                             </div>
                         </div>
 
-                        <!-- Wit -->
                         <div class="stat-card stat-wit">
                             <div class="stat-name">🧠 Wit</div>
                             <span class="stat-keyword">Stat of Control</span>
@@ -1141,7 +1109,6 @@
                     </div>
                 </section>
 
-                <!-- ══════════════ COMMANDER TAGS ══════════════ -->
                 <section id="tags">
                     <div class="section-header">
                         <span class="section-number">II</span>
@@ -1405,7 +1372,6 @@
                     </div>
                 </section>
 
-                <!-- ══════════════ ROUND STRUCTURE ══════════════ -->
                 <section id="round">
                     <div class="section-header">
                         <span class="section-number">III</span>
@@ -1536,7 +1502,6 @@ flowchart TD
                     </div>
                 </section>
 
-                <!-- ══════════════ BATTLE RESOLUTION ══════════════ -->
                 <section id="battle">
                     <div class="section-header">
                         <span class="section-number">IV</span>
@@ -1632,7 +1597,6 @@ flowchart LR
                     </p>
                 </section>
 
-                <!-- ══════════════ AFTERMATH ══════════════ -->
                 <section id="aftermath">
                     <div class="section-header">
                         <span class="section-number">V</span>
@@ -1811,7 +1775,6 @@ flowchart TD
                     </div>
                 </section>
 
-                <!-- ══════════════ PLAYER CHARACTERS ══════════════ -->
                 <section id="pcs">
                     <div class="section-header">
                         <span class="section-number">VI</span>
@@ -1896,7 +1859,6 @@ flowchart TD
                     </p>
                 </section>
 
-                <!-- ══════════════ MIRACLES ══════════════ -->
                 <section id="miracles">
                     <div class="section-header">
                         <span class="section-number">VII</span>
@@ -1948,7 +1910,6 @@ flowchart TD
                     </p>
                 </section>
 
-                <!-- ══════════════ STRATEGIC OBJECTIVES ══════════════ -->
                 <section id="objectives">
                     <div class="section-header">
                         <span class="section-number">VIII</span>
@@ -2018,7 +1979,6 @@ flowchart TD
                     </div>
                 </section>
 
-                <!-- ══════════════ CIVILIAN DEATH TOLL ══════════════ -->
                 <section id="death">
                     <div class="section-header">
                         <span class="section-number">IX</span>
@@ -2063,7 +2023,6 @@ flowchart TD
                     </div>
                 </section>
 
-                <!-- ══════════════ MAJOR EVENTS ══════════════ -->
                 <section id="events">
                     <div class="section-header">
                         <span class="section-number">X</span>
@@ -2109,10 +2068,8 @@ flowchart TD
                 remain with their respective owners
             </footer>
         </div>
-        <!-- end page-wrapper -->
 
         <script>
-            // ─── BACKGROUND CANVAS — REPULSION PARTICLES ──────────────────
             const canvas = document.getElementById("bg-canvas");
             const ctx = canvas.getContext("2d");
 
@@ -2235,7 +2192,6 @@ flowchart TD
             }
             draw();
 
-            // ─── MERMAID INIT ──────────────────────────────────────────────
             mermaid.initialize({
                 startOnLoad: true,
                 theme: "base",

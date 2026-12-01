@@ -14,11 +14,8 @@ export interface SessionAssetGroup {
   files: SessionAssetLink[]
 }
 
-// Ordered category buckets (site.json strings `asset_<key>`). The order here is the order
-// they render in.
 const CATEGORY_ORDER = ["transcripts", "chat_logs", "data", "images", "prompts", "other"]
 
-// rpgnotes' session package: exact file name -> [category, label key]
 const KNOWN_FILES: Record<string, { category: string; label: string }> = {
   "transcript.txt": { category: "transcripts", label: "transcript_txt" },
   "transcript.json": { category: "transcripts", label: "transcript_json" },
@@ -32,9 +29,6 @@ const KNOWN_FILES: Record<string, { category: string; label: string }> = {
 
 const SESSION_FILE = new RegExp(escapeRegex(layout.session_word) + "\\s+(\\d+)")
 
-// rpgnotes' working files and bookkeeping: they sit in the session's asset
-// folder but are not listed (and quartz.config.ts's ignorePatterns keeps them
-// off the site).
 const NEVER_PUBLISHED = [
   /^draft/,
   /^validation_report/,
@@ -44,7 +38,6 @@ const NEVER_PUBLISHED = [
   /^\./,
 ]
 
-// Determine which category a file belongs to and how to label it.
 function categorize(filename: string): { category: string; label: string } {
   const known = KNOWN_FILES[filename]
   if (known) {
@@ -60,7 +53,6 @@ function categorize(filename: string): { category: string; label: string } {
   return { category: "other", label: filename }
 }
 
-// Build the ordered, grouped asset structure for a session's asset directory.
 function buildGroups(assetsDir: string, assetsUrl: string): SessionAssetGroup[] {
   const entries = fs
     .readdirSync(assetsDir, { withFileTypes: true })
@@ -113,13 +105,11 @@ export const SessionAssets: QuartzTransformerPlugin = () => {
             }
 
             const sessionId = match[1].padStart(3, "0")
-            // OotD: content/01-Sessions/<file>.md -> content/assets/sessions/<NNN>
             const assetsDir = path.join(ctx.argv.directory, layout.session_assets_dir, sessionId)
             if (!fs.existsSync(assetsDir)) {
               return
             }
 
-            // linked from the note's own folder, like the browser resolves it
             const noteDir = path.posix.dirname(file.data.relativePath ?? fullFp)
             const assetsUrl = path.posix.relative(
               noteDir,

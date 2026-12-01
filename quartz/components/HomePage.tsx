@@ -14,22 +14,11 @@ import { FullSlug, resolveRelative } from "../util/path"
 import { layout, plural, t } from "../util/site"
 import { QuartzPluginData } from "../plugins/vfile"
 
-// The home page: banner hero with live counts, the latest session with an excerpt, the
-// party's portraits and the section tiles. The structure is shared. The tiles are the layout's
-// `home_sections` (site.json, from the manifest): a folder's tile takes its title, description
-// and cover from its index.md, a single note's (Timeline) from home_sections and `covers`. The
-// headings and the closing paragraph are the wiki's own, passed in from quartz.layout.ts.
-
 export interface HomePageOptions {
-  /** section tiles in display order (default: the layout's home_sections) */
   sections: string[]
-  /** tile images, relative to the content root, for notes that have no cover of their own */
   covers: Record<string, string>
-  /** heading over the party's portraits */
   partyTitle: string
-  /** heading over the section tiles */
   sectionsTitle: string
-  /** closing paragraph under the tiles, as HTML (none when empty) */
   footerHtml: string
 }
 
@@ -37,7 +26,6 @@ function isPage(file: QuartzPluginData, prefix: string): boolean {
   return !!file.slug?.startsWith(prefix) && !file.slug.endsWith("index")
 }
 
-// How each section counts its pages; anything else counts entries
 const NOUNS: Record<string, string> = {
   [layout.sessions_dir]: "session",
   [layout.people_dir]: "person",

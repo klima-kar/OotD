@@ -1,5 +1,3 @@
-// Shared building blocks for card listings: folder pages, the people overview and the
-// people catalog. Cards carry `data-search` / `data-tags` for cardFilter.inline.ts.
 import { JSX } from "preact"
 import { Card } from "./Card"
 import {
@@ -97,7 +95,7 @@ export function FolderCard({ l, node }: { l: Listing; node: TrieNode }) {
   )
 }
 
-// Pages elsewhere in the same top-level section that list `name` in `also_in`.
+/** Pages elsewhere in the same top-level section that list `name` in `also_in`. */
 export function guestsOf(l: Listing, name: string, section: string): QuartzPluginData[] {
   return l.allFiles
     .filter(
@@ -129,8 +127,10 @@ interface Group {
   nodes: TrieNode[]
 }
 
-// A folder's children in sections by their `group:` frontmatter, ordered by the
-// folder's own `groups:` list; ungrouped children come last.
+/**
+ * A folder's children in sections by their `group:` frontmatter, ordered by the
+ * folder's own `groups:` list; ungrouped children come last.
+ */
 export function groupChildren(l: Listing, folder: TrieNode): Group[] | undefined {
   const children = [...folder.children].sort((a, b) => {
     if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
@@ -200,7 +200,6 @@ export function GroupSections({
   )
 }
 
-// subfolders first, then pages, each alphabetically
 export function sortedChildren(l: Listing, folder: TrieNode): TrieNode[] {
   return [...folder.children].sort((a, b) => {
     if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1

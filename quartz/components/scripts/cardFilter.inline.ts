@@ -1,10 +1,3 @@
-// Live filtering of card listings: any element with `data-ootd-filter` holding an
-// `input.ootd-filter-input`, optional `button.ootd-chip[data-tag]` chips and
-// `.ootd-card[data-search]` cards. Text must match `data-search` (folded the same way
-// as fold() in components/rpg/data.ts); an active chip must be in `data-tags`.
-// Sections marked `data-ootd-section` hide when none of their cards match.
-// The "N z M" count is still Polish: a label from site.json would change the shipped script.
-
 function fold(text: string): string {
   return text
     .toLowerCase()
@@ -13,7 +6,7 @@ function fold(text: string): string {
     .replace(/ł/g, "l")
 }
 
-// several components ship this script; register the listener only once
+// WHY: several Quartz components ship this same inline script
 const w = window as Window & { __ootdFilter?: boolean }
 if (!w.__ootdFilter) {
   w.__ootdFilter = true

@@ -35,7 +35,7 @@ Then open `http://localhost:8080` in your browser.
   - `07-Handouts/`: Collected handouts and images.
   - `assets/`: Images and videos used in the wiki.
 - **`templates/`**: Note templates (the session note is filled from `templates/Session.md` on import).
-- **`quartz/`**: Quartz framework source files.
+- **`quartz/`**: Quartz core and the shared components, synced from rpg-tools ([Site internals](#site-internals)), plus this wiki's theme styles.
 - **`quartz.config.ts`**: Configuration for the site (plugins, theme, etc.).
 - **`quartz.layout.ts`**: Page layout definitions.
 
@@ -43,28 +43,7 @@ Then open `http://localhost:8080` in your browser.
 
 Session logging and wiki maintenance run through agent skills and the `rpg-tools` command line from the (private) [rpg-tools](https://github.com/klima-kar/rpg-tools) toolkit, which also runs the notes pipeline (rpgnotes). The inputs that pipeline learns from (phonetic corrections, learned rules, Whisper hotwords) are kept outside this public repo. `AGENTS.md` here holds this wiki's rules for agents (Claude Code reads it directly, Gemini CLI through `.gemini/settings.json`). Skills split into two roles: pipeline skills (multi-step, user-facing entry points) and capability skills (focused jobs invoked by the pipelines).
 
-### Pipeline skills
-
-- **`/import-session`**: The only way a new session enters the wiki. Imports the session package rpgnotes left in its outbox, or the copy rpgnotes' `./run.sh` already staged and pushed to `content/assets/sessions/{000}/` (transcripts, chat log, the validated draft, its title and detail lists, quotes), assembles the session note from `templates/Session.md`, then **verifies** the draft against the transcript, chat log and wiki without asking questions: what the evidence cannot settle is marked for the user to check while reading, and ASR errors are cleaned out of the quotes. A pristine `draft_pre_edit.md` snapshot is saved next to `draft0.md` (off the site) for the learning loop.
-- **`/finalize-session-recap`**: Adds wikilinks, image prompts, and timeline events to a user-reviewed draft, then refreshes the campaign context for rpgnotes. Starts by harvesting the user's edits (see `/harvest-corrections`).
-- **`/harvest-corrections`**: Learning loop — diffs the pristine `draft_pre_edit.md` against the user's edited recap and folds each correction back into what rpgnotes reads (name fixes → the phonetic corrections, repeated deletions and style edits → the learned rules, entity facts → wiki files). All writes are confirmed by the user first. Runs automatically as Step 0 of `/finalize-session-recap`, or on-demand.
-- **`/iterate-recap`**: Targeted fix pass for an existing recap — give it a session number and a free-form complaint; it greps the transcript for the relevant names/keywords, re-reads only those slices, and rewrites only the affected sections, never the rest of the file. Tool-agnostic (usable from any agent).
-
-### Capability skills
-
-- **`rpg-wiki-manager`**: Extracts entities (NPCs, Locations, Items, Lore, Handouts) from RPG session recaps and input files, updating the wiki structure.
-- **`rpg-illustrator`**: Generates detailed image prompts and renders images using Nano Banana Pro.
-- **`rpg-timeline-manager`**: Appends session events to the campaign timeline.
-- **`rpg-chatlog-analyst`**: Answers precise mechanics questions (exact damage, who cast what) by grepping the session's timeline-anchored FoundryVTT chat events imported from rpgnotes.
-
-### Rules
-
-The agent follows specific rules for:
-
-- **Auto-updating index files**: Run `rpg-tools wiki update-indexes` after content changes.
-- **Wikilink standards**: Simplified Obsidian-compatible wikilinks without paths or extensions.
-
-The skills are installed from rpg-tools with `rpg-tools skills install`; see `AGENTS.md` for this wiki's rules.
+What each skill does: [Skills in detail](#skills-in-detail). The skills are installed from rpg-tools with `rpg-tools skills install`; `AGENTS.md` holds this wiki's rules for them (index files, wikilinks, prose).
 
 ## 📝 Available Scripts
 
@@ -104,7 +83,7 @@ The skills come from rpg-tools; `AGENTS.md` lists them and says when the agent r
 | `import-session`         | Part 1: the only way a new session enters the wiki. Imports the package, settles open points from the evidence, marks the rest `UNVERIFIED`, edits structure and prose, weaves in the quotes, snapshots `draft_pre_edit.md`. |
 | `finalize-session-recap` | Part 2, once the text is approved: harvest, wikilinks and entity pages, image prompts, timeline, context export, render, commit.                                                                                             |
 | `iterate-recap`          | Targeted fix of a recap from a complaint: greps the transcript, rewrites only the affected sections, carries the fix into the wiki.                                                                                          |
-| `harvest-corrections`    | Learning loop: diffs `draft_pre_edit.md` against the edited note into the campaign files and entity pages.                                                                                                                   |
+| `harvest-corrections`    | Learning loop: diffs `draft_pre_edit.md` against the edited note into the campaign files and entity pages; the user confirms every write (step 0 of `finalize-session-recap`).                                               |
 | `rpg-wiki-manager`       | Entity extraction, linking, page creation and updates.                                                                                                                                                                       |
 | `rpg-illustrator`        | Image prompts and rendering (modes: `Session Recap - Prompts Only`, `Session Recap - Generate Images`, `Single Image`, `Prompt Generation`).                                                                                 |
 | `rpg-timeline-manager`   | `Timeline.md` and `Campaign_Context.md`.                                                                                                                                                                                     |
@@ -137,5 +116,7 @@ Frontmatter fields they read (all hidden from the Metadane table):
 The site icon is `quartz/static/icon.svg` (also used for the favicon and the generated preview images).
 
 **Quartz version.** Quartz core (upstream `jackyzha0/quartz` v4, pinned in rpg-tools) and the shared plugins and components (the components above, `SessionAssets`, `OgImageExtractor`, `FrontmatterTable`, `QuoteBubbles`, the relative-link and GitHub Pages fixes, og-image paths) come from rpg-tools: `rpg-tools site sync` copies them here and records them in `.rpg-site.lock`, and refuses to overwrite a file edited here. Change those files in rpg-tools (`site/`, see its README), never here; upstream Quartz bumps happen there too. This repo owns the theme: `quartz.config.ts`, `quartz.layout.ts`, `quartz/styles/custom.scss`, `quartz/components/styles/theme.scss`, icons and the home-page texts. `site.json` is generated by the sync from the campaign's settings.
+
+**Guards.** `check.yml` runs the vendored platform-ci guards (`.github/scripts/`, the base branch's copy) in enforce mode: agent files, comments and the docs budget (each `.md` at most 15 000 B). `.github/comment-policy.json` mirrors rpg-tools' policy for `site/core/` and `site/shared/`: it excludes exactly the files identical to upstream Quartz at the `upstream` commit of `.rpg-site.lock` and allows JSDoc on exports in the shared files. After an upstream bump or a new shared file in rpg-tools, update both lists in the same sync PR.
 
 **Session "Metadane" list.** The `SessionAssets` transformer (`quartz/plugins/transformers/sessionAssets.ts`) scans `content/assets/sessions/{000}/` at build time for any recap file named `Sesja {N} - …` and lists every file in that directory — grouped into categories (Transkrypty, Logi czatu, Dane, Wideo, Obrazki, Prompty) — under the **Metadane** section rendered by `quartz/components/FrontmatterTable.tsx`. Do **not** add `transcript_*` / `chat_log` / `video_script` links to session frontmatter by hand; drop a file in the asset directory and it appears automatically. rpgnotes' working files (`draft*`, `validation_report*`, `details.json`, `manifest.json`) sit in the same folder but are never listed, and `quartz.config.ts`'s `ignorePatterns` keep them off the site.

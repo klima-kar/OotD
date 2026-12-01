@@ -41,10 +41,6 @@ import { trieFromAllFiles } from "../../util/ctx"
 import { FullSlug, resolveRelative } from "../../util/path"
 import { t } from "../../util/site"
 
-// A folder page: the index.md prose (minus the bullet list of links that the cards
-// replace — update_indexes.py keeps that list for Obsidian), then an image card per page.
-// The sessions folder groups its cards by the story arcs in the campaign context file.
-
 function textOutsideLinks(node: ElementContent): string {
   if (node.type === "text") return node.value
   if (node.type !== "element" || node.tagName === "a") return ""
@@ -83,7 +79,6 @@ function groupByArc(sessions: SessionEntry[], arcs: Arc[]) {
       sessions: rest,
     })
   }
-  // newest first, both the arcs and the sessions inside them
   return groups.sort((a, b) => b.arc.to - a.arc.to)
 }
 
@@ -192,8 +187,6 @@ export default (() => {
       </section>
     )
 
-    // `expand: [Bohaterowie, Factions, NPCs]`: show those subfolders' contents right here,
-    // one section each, so the overview page is a directory rather than three doors
     const expand = stringList(fileData.frontmatter?.expand)
     if (expand.length > 0) {
       const subs = expand

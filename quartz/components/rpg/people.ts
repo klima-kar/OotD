@@ -1,7 +1,3 @@
-// Links between NPC folders and the faction/location pages of the same name (OotD:
-// 02-People/NPCs/Kult Węża/ <-> 02-People/Factions/Kult Węża.md, NPCs/Mytros/ <-> 03-Locations/.../Mytros).
-// A page whose name differs from its NPC folder sets `people: <folder name>`.
-// The folder names come from site.json.
 import path from "path"
 import { alsoIn, folderName, pageTitle } from "./data"
 import { QuartzPluginData } from "../../plugins/vfile"
@@ -13,7 +9,7 @@ export const NPC_ROOT = PEOPLE_ROOT + layout.npcs_subdir + "/"
 const FACTIONS_ROOT = PEOPLE_ROOT + layout.factions_subdir + "/"
 const BRIDGED = [FACTIONS_ROOT, layout.locations_dir + "/"]
 
-// The NPC folder name a faction/location page or folder pairs with.
+/** The NPC folder name a faction/location page or folder pairs with (`people:` frontmatter, else its name). */
 export function peopleKey(file: QuartzPluginData): string | undefined {
   const explicit = file.frontmatter?.people
   if (typeof explicit === "string" && explicit.trim()) return explicit.trim()
@@ -26,14 +22,14 @@ function isIndex(file: QuartzPluginData): boolean {
   return path.posix.basename(file.relativePath ?? "") === "index.md"
 }
 
-// The index.md of the NPC folder called `name`, at any depth under NPCs/.
+/** The index.md of the NPC folder called `name`, at any depth under NPCs/. */
 export function npcFolder(l: Listing, name: string): QuartzPluginData | undefined {
   return l.allFiles.find(
     (f) => f.relativePath?.startsWith(NPC_ROOT) && isIndex(f) && folderName(f) === name,
   )
 }
 
-// Everyone in that NPC folder (and its subfolders), then those who list it in `also_in`.
+/** Everyone in that NPC folder (and its subfolders), then those who list it in `also_in`. */
 export function membersOf(
   l: Listing,
   name: string,
@@ -53,7 +49,6 @@ export function membersOf(
   return { members, guests }
 }
 
-// Faction and location pages paired with the NPC folder `name`.
 export function pagesAbout(l: Listing, name: string): QuartzPluginData[] {
   return l.allFiles.filter(
     (f) =>
@@ -63,7 +58,7 @@ export function pagesAbout(l: Listing, name: string): QuartzPluginData[] {
   )
 }
 
-// a folder (…/Mytros/index.md) holding a page of its own name (…/Mytros/Mytros.md) defers to it
+/** A folder (…/X/index.md) holding a page of its own name (…/X/X.md) defers to it. */
 export function hasOwnPage(allFiles: QuartzPluginData[], file: QuartzPluginData): boolean {
   if (!isIndex(file)) return false
   const dir = path.posix.dirname(file.relativePath!)

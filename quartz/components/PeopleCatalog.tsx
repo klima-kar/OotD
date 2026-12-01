@@ -8,12 +8,8 @@ import { QuartzPluginData } from "../plugins/vfile"
 import { FullSlug } from "../util/path"
 import { layout, t } from "../util/site"
 
-// A page with `catalog: true` lists every person under the people folder in one grid. Folders
-// act as filter chips instead of places: a card matches its home folder and its `also_in`
-// folders, and each chip group (the NPC folders' `group:`) filters the whole group.
 const ROOT = layout.people_dir + "/"
 const NPCS = layout.npcs_subdir
-// a folder directly under the people folder (the party, the factions) is in the top group
 const TOP_DEPTH = ROOT.split("/").length + 1
 const TOP_GROUP = t("catalog_top_group")
 const GROUP_TAG = t("group_tag_prefix")
@@ -42,7 +38,6 @@ const PeopleCatalog: QuartzComponent = ({ fileData, allFiles, ctx, cfg }: Quartz
     .filter((f) => inPeople(f) && !isIndex(f) && f.frontmatter?.catalog !== true)
     .sort((a, b) => sort(pageTitle(a), pageTitle(b)))
 
-  // every folder on the way down (Tytani for Dzieci Tytanów) plus `also_in`
   const foldersOf = (f: QuartzPluginData) =>
     f
       .relativePath!.split("/")
@@ -54,7 +49,6 @@ const PeopleCatalog: QuartzComponent = ({ fileData, allFiles, ctx, cfg }: Quartz
     return [...names, ...groups.map((g) => GROUP_TAG + g)]
   }
 
-  // chips: every folder someone is tagged with, under its group, groups in NPC order
   const used = new Set(people.flatMap((f) => [...foldersOf(f), ...alsoIn(f)]))
   const npcOrder = stringList(folders.get(NPCS)?.frontmatter?.groups)
   const chipGroups = new Map<string, string[]>()

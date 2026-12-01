@@ -2,11 +2,10 @@ import { slug as slugAnchor } from "github-slugger"
 import type { Element as HastElement } from "hast"
 import { clone } from "./clone"
 
-// this file must be isomorphic so it can't use node libs (e.g. path)
+// WHY: this file also runs in the browser, so it cannot import node libs (e.g. path).
 
 export const QUARTZ = "quartz"
 
-/// Utility type to simulate nominal types in TypeScript
 type SlugLike<T> = string & { __brand: T }
 
 /** Cannot be relative and must have a file extension. */
@@ -65,7 +64,7 @@ function sluggify(s: string): string {
         .replace(/\?/g, "")
         .replace(/#/g, ""),
     )
-    .join("/") // always use / as sep
+    .join("/")
     .replace(/\/$/, "")
 }
 
@@ -79,7 +78,6 @@ export function slugifyFilePath(fp: FilePath, excludeExt?: boolean): FullSlug {
 
   let slug = sluggify(withoutFileExt)
 
-  // treat _index as index
   if (endsWith(slug, "_index")) {
     slug = slug.replace(/_index$/, "index")
   }
@@ -100,7 +98,6 @@ export function transformInternalLink(link: string): RelativeURL {
   let prefix = segments.filter(isRelativeSegment).join("/")
   let fp = segments.filter((seg) => !isRelativeSegment(seg) && seg !== "").join("/")
 
-  // manually add ext here as we want to not strip 'index' if it has an extension
   const simpleSlug = simplifySlug(slugifyFilePath(fp as FilePath))
   const joined = joinSegments(stripSlashes(prefix), stripSlashes(simpleSlug))
   const trail = folderPath ? "/" : ""
@@ -108,8 +105,6 @@ export function transformInternalLink(link: string): RelativeURL {
   return res
 }
 
-// from micromorph/src/utils.ts
-// https://github.com/natemoo-re/micromorph/blob/main/src/utils.ts#L5
 const _rebaseHtmlElement = (el: Element, attr: string, newBase: string | URL) => {
   const rebased = new URL(el.getAttribute(attr)!, newBase)
   el.setAttribute(attr, rebased.pathname + rebased.hash)
@@ -140,7 +135,7 @@ const _rebaseHastElement = (
 }
 
 export function normalizeHastElement(rawEl: HastElement, curBase: FullSlug, newBase: FullSlug) {
-  const el = clone(rawEl) // clone so we dont modify the original page
+  const el = clone(rawEl)
   _rebaseHastElement(el, "src", curBase, newBase)
   _rebaseHastElement(el, "href", curBase, newBase)
   if (el.children) {
@@ -152,7 +147,6 @@ export function normalizeHastElement(rawEl: HastElement, curBase: FullSlug, newB
   return el
 }
 
-// resolve /a/b/c to ../..
 export function pathToRoot(slug: FullSlug): RelativeURL {
   let rootPath = slug
     .split("/")
@@ -199,12 +193,10 @@ export function joinSegments(...args: string[]): string {
     .map((segment) => stripSlashes(segment))
     .join("/")
 
-  // if the first segment starts with a slash, add it back
   if (args[0].startsWith("/")) {
     joined = "/" + joined
   }
 
-  // if the last segment is a folder, add a trailing slash
   if (args[args.length - 1].endsWith("/")) {
     joined = joined + "/"
   }
@@ -229,9 +221,8 @@ export interface TransformOptions {
 export function transformLink(src: FullSlug, target: string, opts: TransformOptions): RelativeURL {
   let targetSlug = transformInternalLink(target)
 
-  // explicitly relative links (./x, ../x) resolve against the source file whatever the strategy;
-  // a page's URL has the same directory as its file, so the browser resolves them the same way
-  if (opts.strategy === "relative" || /^\.\.?\//.test(target)) {
+  const explicitlyRelative = target.startsWith("./") || target.startsWith("../")
+  if (opts.strategy === "relative" || explicitlyRelative) {
     return targetSlug as RelativeURL
   } else {
     const folderTail = isFolderPath(targetSlug) ? "/" : ""
@@ -239,26 +230,22 @@ export function transformLink(src: FullSlug, target: string, opts: TransformOpti
     let [targetCanonical, targetAnchor] = splitAnchor(canonicalSlug)
 
     if (opts.strategy === "shortest") {
-      // if the file name is unique, then it's just the filename
       const matchingFileNames = opts.allSlugs.filter((slug) => {
         const parts = slug.split("/")
         const fileName = parts.at(-1)
         return targetCanonical === fileName
       })
 
-      // only match, just use it
       if (matchingFileNames.length === 1) {
         const targetSlug = matchingFileNames[0]
         return (resolveRelative(src, targetSlug) + targetAnchor) as RelativeURL
       }
     }
 
-    // if it's not unique, then it's the absolute path from the vault root
     return (joinSegments(pathToRoot(src), canonicalSlug) + folderTail) as RelativeURL
   }
 }
 
-// path helpers
 export function isFolderPath(fplike: string): boolean {
   return (
     fplike.endsWith("/") ||
