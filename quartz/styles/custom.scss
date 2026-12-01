@@ -1,8 +1,6 @@
 @use "./base.scss";
 @use "./variables.scss" as *;
 
-// "Brąz i Patyna": marble ground, cast-bronze headings, verdigris links.
-// Base palette and fonts are in quartz.config.ts; these are the extra tokens.
 :root {
   --ootd-surface: #f8f7f3;
   --ootd-glow: rgba(148, 99, 42, 0.55);
@@ -11,7 +9,6 @@
   --ootd-kicker-on-art: #e9c27e;
   --ootd-monogram: rgba(148, 99, 42, 0.55);
   --ootd-monogram-bg: linear-gradient(160deg, #e3ddcf, #cfc6b3);
-  // darker in light mode so small bronze titles (sidebar) keep their contrast on marble
   --ootd-metal: linear-gradient(180deg, #8f5a22 0%, #6b3f14 46%, #47280b 54%, #7a4a1a 100%);
   --ootd-meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 22.5H24M0 1.5H24M2.5 22.5V5H19.5V18H7V9.5H15V13.5' fill='none' stroke='black' stroke-width='2.4'/%3E%3C/svg%3E");
   --ootd-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f877a' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E");
@@ -41,7 +38,6 @@
   color: transparent;
 }
 
-// ---------- typography ----------
 h1,
 h2,
 h3,
@@ -67,7 +63,6 @@ h1.article-title {
   color: transparent;
 }
 
-// a meander band closes every page header
 .page .page-header::after {
   content: "";
   display: block;
@@ -86,15 +81,12 @@ h1.article-title {
   color: transparent;
 }
 
-// art inside recaps and entity pages gets a thin bronze frame
 .page article img {
   border-radius: 4px;
   border: 1px solid var(--lightgray);
   box-shadow: 0 6px 24px -14px rgba(0, 0, 0, 0.45);
 }
 
-// the "[Prompt](….txt)" link under a session image becomes a small pencil badge
-// in the image's bottom-right corner, shown on hover (always faint on touch screens)
 .page article p:has(> img + a[href$=".txt"]) {
   position: relative;
   width: fit-content;
@@ -103,7 +95,8 @@ h1.article-title {
 .page article p > img + a[href$=".txt"] {
   position: absolute;
   right: 0.6rem;
-  bottom: calc(1rem + 0.6rem); // the image's bottom margin
+  $image-margin-bottom: 1rem;
+  bottom: calc($image-margin-bottom + 0.6rem);
   overflow: hidden;
   width: 2rem;
   height: 2rem;
@@ -115,8 +108,7 @@ h1.article-title {
   text-decoration: none;
   opacity: 0;
   transition: opacity 0.2s ease;
-  // the pencil is pinned to the centre: the hidden "Prompt" text still has a line height,
-  // which pushed an in-flow icon (or a ✎ glyph) to the top of the circle
+  // WHY: the hidden "Prompt" text keeps a line height that pushes an in-flow icon to the top of the circle
   &::before {
     content: "";
     position: absolute;
@@ -143,8 +135,6 @@ h1.article-title {
   }
 }
 
-// ---------- home and folder pages use the full width ----------
-// (they have no right-hand sidebar, so its column is dropped)
 body[data-slug="index"],
 body[data-slug$="/index"] {
   .page > #quartz-body {
@@ -154,7 +144,6 @@ body[data-slug$="/index"] {
   }
 }
 
-// the home page renders HomePage instead of index.md's link list (kept for Obsidian)
 body[data-slug="index"] {
   .page .page-header {
     margin-top: 2rem;
@@ -168,7 +157,6 @@ body[data-slug="index"] {
   }
 }
 
-// the people catalog needs the whole width too
 body:has(.ootd-catalog) {
   .page > #quartz-body {
     @media all and ($desktop) {
@@ -180,8 +168,6 @@ body:has(.ootd-catalog) {
   }
 }
 
-// ---------- quotes in session recaps: `> [!quote] Speaker` (QuoteBubbles transformer) ----------
-// portrait of the speaker beside a bubble; consecutive quotes alternate sides
 .callout.ootd-voice {
   --voice-size: 58px;
   display: grid;

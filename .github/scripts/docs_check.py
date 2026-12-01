@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Vendored copy of klima-kar/platform-ci@94e0980caaac2ec557e62df3fe69726d0f23b1f1 actions/docs-budget/docs_check.py (infra#681).
+# Vendored copy of klima-kar/platform-ci@5991439665927b0ddb826be495a0dff8f85b6cc1 actions/docs-budget/docs_check.py (infra#681).
 # Do not edit here: change platform-ci first, then copy again and update the SHA above. CI runs the base-branch copy.
 """Docs budget: Markdown stays small and durable, so agents do not grow documentation on every commit
 (klima-kar/infra#681).
