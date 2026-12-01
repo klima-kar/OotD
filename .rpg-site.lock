@@ -50,7 +50,7 @@
   "quartz/components/pages/TagContent.tsx": "1a2f0b254a558c7032f792351caefba49ef00e96ba69c3e484b2faa382703019",
   "quartz/components/renderPage.tsx": "7e55b265e1b5d14eba37b1a627f0b24ccefe405d58c7415d0469b6411cffb24d",
   "quartz/components/rpg/Card.tsx": "9e35020c00e42171fe5cb2e8d8854766da0d2e4e9ffb3d31399c030bec11552b",
-  "quartz/components/rpg/data.ts": "4e78fcd8868a9db7909547becde6149e169162e2dfa6f3ea1eba574c74fbb726",
+  "quartz/components/rpg/data.ts": "783e4a27d86413c97c1bb092ff9aa236144975c4b0f1bb873b59db4d496d3eee",
   "quartz/components/rpg/listing.tsx": "87fcfb351c544b4e2eebfb2da03632f6ecf3aeab3fc842e753cd46d42e1050bb",
   "quartz/components/rpg/people.ts": "6a4a5ce78b29356702b77651ae251a63858ba479eab73ef802425ff81480e8ce",
   "quartz/components/scripts/callout.inline.ts": "b8955a8a2ff6bb2107587690d665fc04d3ea9acd869e342e27d550cab27ff458",

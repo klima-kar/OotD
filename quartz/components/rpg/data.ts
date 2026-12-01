@@ -133,8 +133,10 @@ export function excerpt(
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:—–-]$/, "") + "…"
 }
 
-// A hero's class and epic path from the two italic lines under their portrait:
-// `_Elf Druid, [[...|The Seeking One]]_` and `_**Poszukujący**, który ..._`
+/**
+ * A hero's class and epic path from the two italic lines under their portrait:
+ * `_Elf Druid, [[...|The Seeking One]]_` and `_**Poszukujący**, który ..._`
+ */
 export function heroTagline(ctx: BuildCtx, file: QuartzPluginData): string | undefined {
   if (!file.relativePath) return undefined
   const raw = readContent(ctx, file.relativePath)
@@ -149,8 +151,10 @@ export function heroTagline(ctx: BuildCtx, file: QuartzPluginData): string | und
   return [heroClass, epithet].filter(Boolean).join(" · ") || undefined
 }
 
-// Folders a page also belongs to besides the one it lives in, from frontmatter
-// `also_in: [Mytros, "[[Bohaterowie]]"]`; matched by folder name within the same section.
+/**
+ * Folders a page also belongs to besides the one it lives in, from frontmatter
+ * `also_in: [Mytros, "[[Bohaterowie]]"]`; matched by folder name within the same section.
+ */
 export function alsoIn(file: QuartzPluginData): string[] {
   const raw = file.frontmatter?.also_in
   const values = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : []
@@ -172,8 +176,10 @@ export function folderName(file: QuartzPluginData): string | undefined {
 
 const summaryCache = new Map<string, { mtime: number; summary: string | undefined }>()
 
-// The one-line "who is this" under a page's portrait: its first italic line
-// (`_Złodziejka i członkini Kultu Węża._`), else the first prose sentence.
+/**
+ * The one-line "who is this" under a page's portrait: its first italic line
+ * (`_Złodziejka i członkini Kultu Węża._`), else the first prose sentence.
+ */
 export function summaryLine(
   ctx: BuildCtx,
   file: QuartzPluginData,
