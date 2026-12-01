@@ -15,7 +15,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "pl-PL",
-    baseUrl: "karpiq24.github.io/OotD",
+    baseUrl: "ootd.klima-kar.pl",
     ignorePatterns: [
       "templates",
       ".obsidian",
