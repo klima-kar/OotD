@@ -60,8 +60,9 @@ Pipelines: `import-session` (part 1, the only way a new session enters), `finali
 
 ## Process
 
-- Notes from the rpg-tools skills go straight to `master` (it deploys to GitHub Pages). Anything else (the theme, `quartz.config.ts`, `quartz.layout.ts`, `battle.html`) goes on a branch with a PR: the `check` workflow runs `npm run check` and `npx quartz build`; merge when it is green.
+- Notes from the rpg-tools skills go straight to `master` (it deploys to GitHub Pages). Anything else (the theme, `quartz.config.ts`, `quartz.layout.ts`, `battle.html`) goes on a branch with a PR: the `platform` workflow (one job) runs `npm run check`, `npx quartz build` and the platform-ci guards (AGENTS.md budget, gate files, comment policy, docs budget); merge when it is green.
 - Before pushing: skill `verify` (`.agents/skills/verify`): which check proves which change and the flows on the built site; at least `rpg-tools wiki check-links`, and `npx quartz build` after a theme or config change.
+- Guards locally: `git clone -q https://github.com/klima-kar/platform-ci ~/.cache/platform-ci 2>/dev/null || git -C ~/.cache/platform-ci pull -q --ff-only; ~/.cache/platform-ci/actions/guards/guards . --base origin/master`
 - A PR says how it was checked; `brak (<powód>)` is allowed when nothing could be run.
 
 ## Content structure
