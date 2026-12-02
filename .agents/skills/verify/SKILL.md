@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Use before pushing to master or opening a PR in the OotD wiki - which check proves which change (the build is the run) and the flows to walk through on the built site.
+description: Use before pushing a branch or opening a PR in the OotD wiki - which check proves which change (the build is the run) and the flows to walk through on the built site.
 ---
 
 # Verify a change in the wiki
@@ -17,7 +17,7 @@ the config and `battle.html`.
 | `npx quartz build`              | the whole site builds into `public/` (the PR check and the deploy)  | before every push                                          |
 | platform-ci guards (AGENTS.md)  | agent files, gate files, comments, docs budget (the PR guards step) | before every PR                                            |
 
-Before pushing to `master` or opening a PR: the rows that apply are green, and the flows your change
+Before pushing a branch or opening a PR (nothing is pushed to `master`): the rows that apply are green, and the flows your change
 touches pass. A PR says how it was checked; when nothing could be run, write `brak (<powód>)`.
 
 ## Feature map: flows on the built site
