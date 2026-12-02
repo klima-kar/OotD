@@ -9,12 +9,13 @@ This repo is content: running it means building it. Quartz code under `quartz/` 
 `rpg-tools site sync` (change it in rpg-tools, not here), so a check here proves the notes, the theme,
 the config and `battle.html`.
 
-| Command                         | Proves                                                             | When                                                       |
-| ------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------- |
-| `rpg-tools wiki check-links`    | no broken wikilinks, alias collisions or duplicate note names      | every change to `content/`                                 |
-| `rpg-tools wiki update-indexes` | the section indexes list every note (a second run changes nothing) | notes added, moved or removed                              |
-| `npm run check`                 | types and formatting of the theme and config (the PR check)        | theme, `quartz.config.ts`, `quartz.layout.ts`, `*.md` docs |
-| `npx quartz build`              | the whole site builds into `public/` (the PR check and the deploy) | before every push                                          |
+| Command                         | Proves                                                              | When                                                       |
+| ------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `rpg-tools wiki check-links`    | no broken wikilinks, alias collisions or duplicate note names       | every change to `content/`                                 |
+| `rpg-tools wiki update-indexes` | the section indexes list every note (a second run changes nothing)  | notes added, moved or removed                              |
+| `npm run check`                 | types and formatting of the theme and config (the PR check)         | theme, `quartz.config.ts`, `quartz.layout.ts`, `*.md` docs |
+| `npx quartz build`              | the whole site builds into `public/` (the PR check and the deploy)  | before every push                                          |
+| platform-ci guards (AGENTS.md)  | agent files, gate files, comments, docs budget (the PR guards step) | before every PR                                            |
 
 Before pushing to `master` or opening a PR: the rows that apply are green, and the flows your change
 touches pass. A PR says how it was checked; when nothing could be run, write `brak (<powód>)`.

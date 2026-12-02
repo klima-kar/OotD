@@ -8,7 +8,6 @@
     "vendor/",
     "static/",
     "\\.min\\.js$",
-    ".github/scripts/",
     "^globals\\.d\\.ts$",
     "^index\\.d\\.ts$",
     "^quartz/bootstrap-cli\\.mjs$",
