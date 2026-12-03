@@ -3,40 +3,39 @@ name: platform
 # WHY: public repo - GitHub-hosted runners only; a self-hosted runner would run code from fork PRs.
 on:
   pull_request:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: platform-${{ github.ref }}
-  cancel-in-progress: true
+  group: wiki-${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  wiki:
+    uses: klima-kar/rpg-site/.github/workflows/wiki.yml@main
+    with:
+      refresh: ${{ github.event_name == 'schedule' }}
+      extra-files: battle.html
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
   check:
+    needs: wiki
+    if: ${{ always() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
+    permissions: {}
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0 # WHY: page dates come from git history.
-          persist-credentials: false
-
-      - name: Setup Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 22
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Type and format check
-        run: npm run check
-
-      - name: Build Quartz
-        run: npx quartz build
-
-      - name: Guards
-        uses: klima-kar/platform-ci/actions/guards@main
-        if: ${{ !cancelled() }}
+      - name: wiki result
+        env:
+          RESULT: ${{ needs.wiki.result }}
+        run: |
+          echo "wiki: $RESULT"
+          [[ $RESULT == success ]]
