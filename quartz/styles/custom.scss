@@ -157,8 +157,7 @@ body[data-slug="index"] {
   }
 }
 
-// TODO(#26): drop .ootd-catalog once the site is built with the rpg- names of rpg-site.
-body:has(.rpg-catalog, .ootd-catalog) {
+body:has(.rpg-catalog) {
   .page > #quartz-body {
     @media all and ($desktop) {
       grid-template-columns: #{$sidePanelWidth} minmax(0, 1fr) 0;
@@ -264,12 +263,5 @@ body:has(.rpg-catalog, .ootd-catalog) {
   @media (max-width: 480px) {
     --voice-size: 44px;
     gap: 0.6rem;
-  }
-}
-
-// TODO(#26): drop the old names once the site is built with the rpg- names of rpg-site.
-@each $name in metal, voice, voice-bubble, voice-noportrait, voice-portrait, voice-right {
-  .ootd-#{$name} {
-    @extend .rpg-#{$name};
   }
 }
