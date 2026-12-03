@@ -5,9 +5,9 @@ A campaign wiki for the **Odyssey of the Dragonlords** D&D campaign (in Polish),
 ## Commands
 
 ```bash
-npx quartz build --serve           # local dev server (http://localhost:8080)
-npm run check                      # type-check + formatting check
-npm run format                     # auto-format
+../rpg-site/build.sh . -- --serve  # local dev server (http://localhost:8080); rpg-site cloned next to this repo
+../rpg-site/build.sh .             # typecheck + theme format check + build into public/
+../rpg-site/build.sh . --check-only   # typecheck + theme format check only
 
 rpg-tools wiki update-indexes      # regenerate every index.md after adding/moving/deleting content
 rpg-tools wiki status              # where each rpgnotes session stands (staged / draft / rendering)
@@ -56,12 +56,12 @@ Pipelines: `import-session` (part 1, the only way a new session enters), `finali
 - **Wikilinks.** Simplified Obsidian format: no paths (`[[Zephyrus]]`, not `[[content/02-People/NPCs/Zephyrus.md|Zephyrus]]`), no `.md` (`[[Lutheria]]`), anchors allowed (`[[History of Thylea#The First War]]`). Heroes always by their full file name with an alias, even when the text uses the first name: `[[Felicjan Janus Twardowski|Felicjan]]`, `[[Arevon Elorrenthi|Arevon]]`, `[[Orion Xul|Orion]]`, never `[[Felicjan]]`.
 - **Prose.** Polish prose in this repo (session recaps, wiki pages, `Timeline.md`, `Campaign_Context.md`) follows the campaign's prose rules, `files.prose_rules` from `rpg-tools campaign show --json`: section A applies to all prose, B to session recaps, C to wiki pages. The most important rule (A2): when the user corrects or rejects something, write only the corrected version; never echo the rejected version as a denial ("Melania budzi się, w ręku nie ma żadnego listu"). Also avoid closing quips and aphorisms, stock similes ("jakby…", "jak ktoś, kto…"), and narrator commentary that carries no fact. Sections A and B also reach rpgnotes' summary prompt through `rpg-tools wiki export-context`, so run the export after editing the prose rules.
 - **Python.** `uv` only: never bare `python` / `python3`, `pip`, or `python3 -m venv`; `uvx <tool>` for a one-off tool. The wiki tools are `rpg-tools` commands, not scripts in this repo.
-- **Site code.** Quartz core and the shared components come from `rpg-tools site sync` (listed in `.rpg-site.lock`): change them in rpg-tools, never here. Session asset links are never added to frontmatter by hand; a person has one home folder (other folders through `also_in`). The theme, components and frontmatter fields: [README.md › Site internals](README.md#site-internals).
+- **Site code.** Quartz core, its dependencies and the shared components live in the public `klima-kar/rpg-site`: change them there, never here (no `package.json`, no Quartz code; `build.sh` refuses other files under `quartz/`). Session asset links are never added to frontmatter by hand; a person has one home folder (other folders through `also_in`). The theme, components and frontmatter fields: [README.md › Site internals](README.md#site-internals).
 
 ## Process
 
-- Nothing is pushed to `master` (it deploys to GitHub Pages): every change goes on a branch with a PR, and the owner merges it; agents and rpg-tools never merge. Session notes: one branch per session, `session/NNN`, one PR (End session and `rpg-tools session rebuild` push "N init" there; skills `import-session` and `finalize-session-recap` work on it with `rpg-tools session branch N` and publish with `rpg-tools session publish N`). Site syncs: `rpg-tools site sync --pr` (a `site-sync/<time>` branch). Anything else (the theme, `quartz.config.ts`, `quartz.layout.ts`, `battle.html`): a branch of its own. The `platform` workflow (one job) runs `npm run check`, `npx quartz build` and the platform-ci guards (AGENTS.md budget, gate files, comment policy, docs budget); the site changes only after the merge.
-- Before pushing: skill `verify` (`.agents/skills/verify`): which check proves which change and the flows on the built site; at least `rpg-tools wiki check-links`, and `npx quartz build` after a theme or config change.
+- Nothing is pushed to `master` (it deploys to GitHub Pages): every change goes on a branch with a PR, and the owner merges it; agents and rpg-tools never merge. Session notes: one branch per session, `session/NNN`, one PR (End session and `rpg-tools session rebuild` push "N init" there; skills `import-session` and `finalize-session-recap` work on it with `rpg-tools session branch N` and publish with `rpg-tools session publish N`). Anything else (the theme, `quartz.config.ts`, `quartz.layout.ts`, `battle.html`): a branch of its own. The `platform` workflow calls `klima-kar/rpg-site/.github/workflows/wiki.yml@main`: on a PR it builds (typecheck, theme format check, Quartz build) and runs the platform-ci guards (AGENTS.md budget, gate files, comment policy, docs budget); job `check` is the required check. A push to `master` or "Run workflow" deploys; the nightly run (03:17 UTC) deploys only when rpg-site or the wiki changed since the live build. The site changes only after a merge.
+- Before pushing: skill `verify` (`.agents/skills/verify`): which check proves which change and the flows on the built site; at least `rpg-tools wiki check-links`, and `../rpg-site/build.sh .` after a theme or config change.
 - Guards locally: `git clone -q https://github.com/klima-kar/platform-ci ~/.cache/platform-ci 2>/dev/null || git -C ~/.cache/platform-ci pull -q --ff-only; ~/.cache/platform-ci/actions/guards/guards . --base origin/master`
 - A PR says how it was checked; `brak (<powód>)` is allowed when nothing could be run.
 
