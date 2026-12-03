@@ -1,25 +1,25 @@
 @use "../../styles/variables.scss" as *;
 
-.ootd-grid {
+.rpg-grid {
   display: grid;
   gap: clamp(0.75rem, 1.6vw, 1.1rem);
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
 
-  &.ootd-grid-sections {
+  &.rpg-grid-sections {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  &.ootd-grid-heroes {
+  &.rpg-grid-heroes {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  &.ootd-grid-sessions {
+  &.rpg-grid-sessions {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
   }
 
   @media all and ($mobile) {
-    &.ootd-grid-sections {
+    &.rpg-grid-sections {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    &.ootd-grid-heroes {
+    &.rpg-grid-heroes {
       grid-template-columns: none;
       grid-auto-flow: column;
       grid-auto-columns: 42%;
@@ -34,14 +34,14 @@
   }
 }
 
-.ootd-card {
+.rpg-card {
   position: relative;
   display: block;
   overflow: hidden;
   border-radius: 6px;
   border: 1px solid var(--lightgray);
-  background: var(--ootd-surface);
-  color: var(--ootd-on-art);
+  background: var(--rpg-surface);
+  color: var(--rpg-on-art);
   text-decoration: none;
   isolation: isolate;
   transition:
@@ -54,14 +54,14 @@
     border-color: var(--tertiary);
     box-shadow:
       0 0 0 1px var(--tertiary),
-      0 12px 32px -14px var(--ootd-glow);
+      0 12px 32px -14px var(--rpg-glow);
     transform: translateY(-3px);
     outline: none;
   }
 
-  .ootd-card-media {
+  .rpg-card-media {
     aspect-ratio: 4 / 3;
-    background: var(--ootd-monogram-bg);
+    background: var(--rpg-monogram-bg);
 
     img {
       display: block;
@@ -73,104 +73,104 @@
       transition: transform 0.6s ease;
     }
   }
-  &:hover .ootd-card-media img {
+  &:hover .rpg-card-media img {
     transform: scale(1.04);
   }
 
-  &.ootd-card-wide .ootd-card-media {
+  &.rpg-card-wide .rpg-card-media {
     aspect-ratio: 16 / 10;
   }
-  &.ootd-card-square .ootd-card-media {
+  &.rpg-card-square .rpg-card-media {
     aspect-ratio: 1;
   }
-  &.ootd-card-portrait .ootd-card-media {
+  &.rpg-card-portrait .rpg-card-media {
     aspect-ratio: 3 / 4;
     img {
       object-position: top;
     }
   }
 
-  .ootd-card-monogram {
+  .rpg-card-monogram {
     display: grid;
     place-items: center;
     height: 100%;
     font-family: var(--headerFont);
     font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: 700;
-    color: var(--ootd-monogram);
-    background-image: var(--ootd-meander-faint);
+    color: var(--rpg-monogram);
+    background-image: var(--rpg-meander-faint);
   }
 
-  .ootd-card-text {
+  .rpg-card-text {
     position: absolute;
     inset: auto 0 0;
     z-index: 1;
     display: grid;
     gap: 0.1rem;
     padding: 2.4rem 0.8rem 0.7rem;
-    background: linear-gradient(transparent, var(--ootd-scrim) 55%);
+    background: linear-gradient(transparent, var(--rpg-scrim) 55%);
   }
 
-  .ootd-card-kicker {
+  .rpg-card-kicker {
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ootd-kicker-on-art);
+    color: var(--rpg-kicker-on-art);
   }
 
-  .ootd-card-title {
+  .rpg-card-title {
     font-family: var(--headerFont);
     font-weight: 700;
     font-size: 1.05rem;
     line-height: 1.15;
-    color: var(--ootd-on-art);
+    color: var(--rpg-on-art);
     text-wrap: balance;
   }
 
-  .ootd-card-meta {
+  .rpg-card-meta {
     font-size: 0.8rem;
     line-height: 1.3;
-    color: var(--ootd-on-art);
+    color: var(--rpg-on-art);
     opacity: 0.8;
     font-variant-numeric: tabular-nums;
   }
 
-  &.ootd-card-plain {
-    .ootd-card-monogram {
+  &.rpg-card-plain {
+    .rpg-card-monogram {
       align-items: start;
       padding-top: 12%;
     }
-    .ootd-card-text {
-      background: linear-gradient(transparent, var(--ootd-surface) 45%);
+    .rpg-card-text {
+      background: linear-gradient(transparent, var(--rpg-surface) 45%);
     }
-    .ootd-card-title {
+    .rpg-card-title {
       color: var(--dark);
     }
-    .ootd-card-kicker {
+    .rpg-card-kicker {
       color: var(--tertiary);
     }
-    .ootd-card-meta {
+    .rpg-card-meta {
       color: var(--darkgray);
     }
   }
 }
 
-.ootd-home {
+.rpg-home {
   display: grid;
   gap: 2.6rem;
   margin-bottom: 2rem;
 }
 
-.ootd-hero {
+.rpg-hero {
   position: relative;
   overflow: hidden;
   border-radius: 8px;
   aspect-ratio: 16 / 7.5;
   min-height: 260px;
-  background: var(--ootd-surface);
+  background: var(--rpg-surface);
 
-  .ootd-hero-art {
+  .rpg-hero-art {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -178,7 +178,7 @@
     object-fit: cover;
     margin: 0;
     border-radius: 0;
-    animation: ootd-drift 32s ease-in-out infinite alternate;
+    animation: rpg-drift 32s ease-in-out infinite alternate;
   }
 
   &::after {
@@ -193,7 +193,7 @@
     );
   }
 
-  .ootd-hero-text {
+  .rpg-hero-text {
     position: absolute;
     inset: auto 0 0;
     z-index: 1;
@@ -212,7 +212,7 @@
     text-wrap: balance;
   }
 
-  .ootd-hero-stats {
+  .rpg-hero-stats {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -236,7 +236,7 @@
     display: grid;
     background: none;
 
-    .ootd-hero-art {
+    .rpg-hero-art {
       position: static;
       height: auto;
       aspect-ratio: 16 / 10;
@@ -246,14 +246,14 @@
     &::after {
       display: none;
     }
-    .ootd-hero-text {
+    .rpg-hero-text {
       position: static;
       padding: 0.9rem 0 0;
     }
   }
 }
 
-@keyframes ootd-drift {
+@keyframes rpg-drift {
   from {
     transform: scale(1.02);
   }
@@ -263,21 +263,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ootd-hero .ootd-hero-art {
+  .rpg-hero .rpg-hero-art {
     animation: none;
   }
-  .ootd-card,
-  .ootd-card .ootd-card-media img {
+  .rpg-card,
+  .rpg-card .rpg-card-media img {
     transition: none;
   }
 }
 
-.ootd-section {
+.rpg-section {
   display: grid;
   gap: 1rem;
 }
 
-.ootd-label {
+.rpg-label {
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -293,12 +293,12 @@
     height: 10px;
     background: var(--tertiary);
     opacity: 0.45;
-    mask: var(--ootd-meander) repeat-x 0 50% / auto 100%;
-    -webkit-mask: var(--ootd-meander) repeat-x 0 50% / auto 100%;
+    mask: var(--rpg-meander) repeat-x 0 50% / auto 100%;
+    -webkit-mask: var(--rpg-meander) repeat-x 0 50% / auto 100%;
   }
 }
 
-.ootd-kicker {
+.rpg-kicker {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -306,13 +306,13 @@
   color: var(--secondary);
 }
 
-.ootd-latest {
+.rpg-latest {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   overflow: hidden;
   border-radius: 6px;
   border: 1px solid var(--lightgray);
-  background: var(--ootd-surface);
+  background: var(--rpg-surface);
   text-decoration: none;
   transition:
     border-color 0.25s ease,
@@ -323,13 +323,13 @@
     border-color: var(--tertiary);
     box-shadow:
       0 0 0 1px var(--tertiary),
-      0 14px 40px -16px var(--ootd-glow);
+      0 14px 40px -16px var(--rpg-glow);
     outline: none;
   }
 
-  .ootd-latest-media {
+  .rpg-latest-media {
     aspect-ratio: 16 / 9;
-    background: var(--ootd-monogram-bg);
+    background: var(--rpg-monogram-bg);
     img {
       display: block;
       width: 100%;
@@ -340,7 +340,7 @@
     }
   }
 
-  .ootd-latest-text {
+  .rpg-latest-text {
     display: grid;
     align-content: center;
     gap: 0.5rem;
@@ -359,7 +359,7 @@
     }
   }
 
-  .ootd-more {
+  .rpg-more {
     font-weight: 700;
     color: var(--secondary);
   }
@@ -369,7 +369,7 @@
   }
 }
 
-.ootd-folder {
+.rpg-folder {
   display: grid;
   gap: 1.6rem;
   margin-block: 1.4rem 2rem;
@@ -379,7 +379,7 @@
   }
 }
 
-.ootd-arc-nav {
+.rpg-arc-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -388,7 +388,7 @@
     padding: 0.25rem 0.8rem;
     border: 1px solid var(--lightgray);
     border-radius: 999px;
-    background: var(--ootd-surface);
+    background: var(--rpg-surface);
     color: var(--darkgray);
     font-size: 0.85rem;
     text-decoration: none;
@@ -402,13 +402,13 @@
   }
 }
 
-.ootd-arc {
+.rpg-arc {
   display: grid;
   gap: 0.9rem;
   scroll-margin-top: 1rem;
 }
 
-.ootd-arc-head {
+.rpg-arc-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -429,24 +429,24 @@
   }
 }
 
-.ootd-card[hidden],
-[data-ootd-section][hidden] {
+.rpg-card[hidden],
+[data-rpg-section][hidden] {
   display: none !important;
 }
 
-.ootd-card .ootd-card-meta {
+.rpg-card .rpg-card-meta {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.ootd-filter {
+.rpg-filter {
   display: flex;
   align-items: center;
   gap: 0.8rem;
 
-  .ootd-filter-input {
+  .rpg-filter-input {
     appearance: none;
     -webkit-appearance: none;
     box-sizing: border-box;
@@ -457,7 +457,7 @@
     padding: 0 0.9rem 0 2.4rem;
     border: 1px solid var(--lightgray);
     border-radius: 6px;
-    background: var(--ootd-surface) var(--ootd-search-icon) no-repeat 0.8rem 50% / 1rem;
+    background: var(--rpg-surface) var(--rpg-search-icon) no-repeat 0.8rem 50% / 1rem;
     color: var(--dark);
     font: inherit;
     font-size: 0.95rem;
@@ -478,30 +478,30 @@
     }
   }
 
-  .ootd-filter-count {
+  .rpg-filter-count {
     font-size: 0.85rem;
     color: var(--gray);
     font-variant-numeric: tabular-nums;
   }
 }
 
-.ootd-facets {
+.rpg-facets {
   display: grid;
   gap: 0.5rem;
 }
 
-.ootd-facet-group {
+.rpg-facet-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
 }
 
-.ootd-chip {
+.rpg-chip {
   padding: 0.2rem 0.7rem;
   border: 1px solid var(--lightgray);
   border-radius: 999px;
-  background: var(--ootd-surface);
+  background: var(--rpg-surface);
   color: var(--darkgray);
   font: inherit;
   font-size: 0.82rem;
@@ -519,7 +519,7 @@
     color: var(--light);
   }
 
-  &.ootd-chip-group {
+  &.rpg-chip-group {
     font-family: var(--headerFont);
     font-weight: 700;
     color: var(--tertiary);
@@ -533,23 +533,23 @@
   }
 }
 
-.ootd-catalog {
+.rpg-catalog {
   display: grid;
   gap: 1.2rem;
   margin-block: 1rem 2rem;
 }
 
-.ootd-feature {
+.rpg-feature {
   display: grid;
   gap: 0.2rem;
   padding: 0.9rem 1.1rem;
   border: 1px solid var(--tertiary);
   border-radius: 6px;
-  background: var(--ootd-surface);
+  background: var(--rpg-surface);
   text-decoration: none;
   color: var(--darkgray);
 
-  .ootd-feature-title {
+  .rpg-feature-title {
     font-family: var(--headerFont);
     font-weight: 700;
     font-size: 1.15rem;
@@ -558,42 +558,58 @@
 
   &:hover,
   &:focus-visible {
-    box-shadow: 0 10px 30px -16px var(--ootd-glow);
+    box-shadow: 0 10px 30px -16px var(--rpg-glow);
     outline: none;
   }
 }
 
-.ootd-see-also {
+.rpg-see-also {
   margin: 0;
   color: var(--gray);
 }
 
-.ootd-expanded {
+.rpg-expanded {
   display: grid;
   gap: 1rem;
   scroll-margin-top: 1rem;
 
-  & > .ootd-arc-head h2 {
+  & > .rpg-arc-head h2 {
     font-size: 1.8rem;
   }
 
-  .ootd-arc-head h3 {
+  .rpg-arc-head h3 {
     margin: 0;
     font-size: 1.15rem;
     color: var(--dark);
   }
 }
 
-.ootd-related {
+.rpg-related {
   display: grid;
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
 
-.ootd-repo {
+.rpg-repo {
   margin: 0;
   padding-top: 1rem;
   border-top: 1px solid var(--lightgray);
   font-size: 0.92rem;
   color: var(--gray);
+}
+
+// TODO(#26): drop the old names once the site is built with the rpg- names of rpg-site.
+@each $name in arc, arc-head, arc-nav, card, card-kicker, card-media, card-meta, card-monogram,
+  card-plain, card-portrait, card-square, card-text, card-title, card-wide, catalog, chip,
+  chip-group, expanded, facet-group, facets, feature, feature-title, filter, filter-count,
+  filter-input, folder, grid, grid-heroes, grid-sections, grid-sessions, hero, hero-art, hero-stats,
+  hero-text, home, kicker, label, latest, latest-media, latest-text, more, related, repo, section,
+  see-also
+{
+  .ootd-#{$name} {
+    @extend .rpg-#{$name};
+  }
+}
+[data-ootd-section] {
+  @extend [data-rpg-section];
 }
