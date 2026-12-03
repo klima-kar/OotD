@@ -597,19 +597,3 @@
   font-size: 0.92rem;
   color: var(--gray);
 }
-
-// TODO(#26): drop the old names once the site is built with the rpg- names of rpg-site.
-@each $name in arc, arc-head, arc-nav, card, card-kicker, card-media, card-meta, card-monogram,
-  card-plain, card-portrait, card-square, card-text, card-title, card-wide, catalog, chip,
-  chip-group, expanded, facet-group, facets, feature, feature-title, filter, filter-count,
-  filter-input, folder, grid, grid-heroes, grid-sections, grid-sessions, hero, hero-art, hero-stats,
-  hero-text, home, kicker, label, latest, latest-media, latest-text, more, related, repo, section,
-  see-also
-{
-  .ootd-#{$name} {
-    @extend .rpg-#{$name};
-  }
-}
-[data-ootd-section] {
-  @extend [data-rpg-section];
-}
