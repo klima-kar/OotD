@@ -1,0 +1,2318 @@
+[
+  {
+    "offset_secs": 7545.149,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 11 = 20"
+  },
+  {
+    "offset_secs": 7686.083,
+    "speaker": "Orion Xul",
+    "kind": "chat",
+    "text": "(OOC) Shield Buster Class Starting at 15th level, your attacks score a critical hit on a roll of 19 or 20. When you score a critical hit with a melee weapon, you knock away your target’s shield if they are wielding one. The shield lands in a free space up to 10 ft. away. If your target is not wielding a shield, then they suffer an additional d6 d6 damage from the sheer force of your weapon attack."
+  },
+  {
+    "offset_secs": 7899.43,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 0 = 9"
+  },
+  {
+    "offset_secs": 8887.681,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "chat",
+    "text": "(OOC) Transport via Plants Legacy • 6th Level Conjuration (Cast at 6th Level) Casting Time 1 action Duration 1 round Components V, S Range 10ft. This spell creates a magical link between a Large or larger inanimate plant within range and another plant, at any distance, on the same plane of existence. You must have seen or touched the destination plant at least once before. For the duration, any creature can step into the target plant and exit from the destination plant by using 5 feet of movement."
+  },
+  {
+    "offset_secs": 8974.14,
+    "speaker": "Scena",
+    "kind": "event",
+    "text": "aktywna scena: Arezja"
+  },
+  {
+    "offset_secs": 9164.974,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: Hiero, Wielki Mistrz Miecza"
+  },
+  {
+    "offset_secs": 10172.836,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: bez tytułu"
+  },
+  {
+    "offset_secs": 10178.935,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: Jocasta"
+  },
+  {
+    "offset_secs": 10431.677,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: Leandros"
+  },
+  {
+    "offset_secs": 10447.328,
+    "speaker": "Scena",
+    "kind": "event",
+    "text": "aktywna scena: Rezydencja Heleny"
+  },
+  {
+    "offset_secs": 10792.869,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  -  1 = 4; 1d20  -  1 = 17"
+  },
+  {
+    "offset_secs": 10811.824,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  6 = 22"
+  },
+  {
+    "offset_secs": 10824.181,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 - 1 = 4"
+  },
+  {
+    "offset_secs": 10830.64,
+    "speaker": "Versir",
+    "kind": "chat",
+    "text": "Passive Ability. You gain proficiency in the Persuasion skill. If you are already proficient, you can instead add double your proficiency bonus to checks made with this skill. Your beauty is so striking that it is difficult to lie to you; you have advantage on Wisdom (Insight) checks to detect a lie."
+  },
+  {
+    "offset_secs": 10833.373,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 1 = 18"
+  },
+  {
+    "offset_secs": 10954.846,
+    "speaker": "Queen Helen",
+    "kind": "roll",
+    "text": "rzuty: 1d20 = 4"
+  },
+  {
+    "offset_secs": 12084.261,
+    "speaker": "Scena",
+    "kind": "event",
+    "text": "aktywna scena: Arezja"
+  },
+  {
+    "offset_secs": 12669.091,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "chat",
+    "text": "(OOC) Antipathy/Sympathy Legacy • 8th Level Enchantment (Cast at 8th Level) Casting Time 1 hour Duration 10 days Components V, S, M(either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect) Range 60ft. Area of Effect 200ft. AoE Shape Cube This spell attracts or repels creatures of your choice. You target something within range, either a Huge or smaller object or creature or an area that is no larger than a 200-foot cube. Then specify a kind of intell…"
+  },
+  {
+    "offset_secs": 12865.864,
+    "speaker": "Scena",
+    "kind": "event",
+    "text": "aktywna scena: Thylea"
+  },
+  {
+    "offset_secs": 17790.294,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: Kurhany Karpathosa (dziennik: Rozdział 8: Półwysep Arezyjski)"
+  },
+  {
+    "offset_secs": 18191.555,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: Yosfor"
+  },
+  {
+    "offset_secs": 18271.345,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "chat",
+    "text": "(OOC) Horn of the True Hart Wondrous item, Artifact This magnificent horn, crafted from the single, spiraled antler of a celestial stag, gleams with an inner light. Intricate silver and moonstone carvings of protective runes and depictions of noble beasts adorn its surface. The horn feels warm to the touch and emits a faint, reassuring hum. It is said that the horn was a gift from a benevolent nature deity, intended to be a beacon of hope in times of overwhelming darkness. As an action, you can sound…"
+  },
+  {
+    "offset_secs": 18306.159,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 2d10 = 13"
+  },
+  {
+    "offset_secs": 18414.24,
+    "speaker": "Versir",
+    "kind": "chat",
+    "text": "Feast of the Gods (3 charges). Over 10 minutes (or during a Short Rest), you pour the nectar into goblets for up to six creatures, casting Heroes' Feast without material components. For the next 24 hours, each creature that partakes also has Advantage on its first Charisma (Persuasion) check made toward each creature it meets for the first time."
+  },
+  {
+    "offset_secs": 18490.979,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 2d20 = 22"
+  },
+  {
+    "offset_secs": 18514.221,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20 = 8"
+  },
+  {
+    "offset_secs": 18664.957,
+    "speaker": "Scena",
+    "kind": "event",
+    "text": "aktywna scena: Kurhany Karpathosa"
+  },
+  {
+    "offset_secs": 18686.584,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d4 + 4 = 8"
+  },
+  {
+    "offset_secs": 19347.973,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: Vampire Spawn"
+  },
+  {
+    "offset_secs": 19876.333,
+    "speaker": "Vampire Spawn",
+    "kind": "roll",
+    "text": "rzuty: 6d20 = 62"
+  },
+  {
+    "offset_secs": 19949.789,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "Versir rolls for Initiative! | rzuty: 1d20 - 1 + 0.08 = 14.08"
+  },
+  {
+    "offset_secs": 19959.063,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "Orion Xul rolls for Initiative! | rzuty: 1d20 + 0 + 0.11 = 16.11"
+  },
+  {
+    "offset_secs": 19962.793,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "Felicjan Janus Twardowski rolls for Initiative! | rzuty: 1d20 + 2 + 0.14 = 5.14"
+  },
+  {
+    "offset_secs": 19964.717,
+    "speaker": "Hoooooooobert",
+    "kind": "roll",
+    "text": "Hoooooooobert rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 18.13"
+  },
+  {
+    "offset_secs": 19966.526,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Kairos rolls for Initiative! | rzuty: 1d20 + 0 + 3 + 0.1 = 6.1"
+  },
+  {
+    "offset_secs": 19994.428,
+    "speaker": "The B Team",
+    "kind": "roll",
+    "text": "rzuty: 6d20 = 67"
+  },
+  {
+    "offset_secs": 20060.649,
+    "speaker": "Vampire Spawn",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Vampire Spawn rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 7.16"
+  },
+  {
+    "offset_secs": 20060.649,
+    "speaker": "Vampire Spawn",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Vampire Spawn rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 23.16"
+  },
+  {
+    "offset_secs": 20066.936,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "Arevon Elorrenthi rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 4.16"
+  },
+  {
+    "offset_secs": 20076.138,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "Orestes rolls for Initiative! | rzuty: 2d20adv + 2 + 0.14 = 10.14"
+  },
+  {
+    "offset_secs": 20173.674,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "początek walki: Vampire Spawn, Hoooooooobert, Orion Xul, Versir, Orestes, Vampire Spawn, Kairos, Felicjan Janus Twardowski, Arevon Elorrenthi"
+  },
+  {
+    "offset_secs": 20173.881,
+    "speaker": "karpiq",
+    "kind": "chat",
+    "text": "Round Start"
+  },
+  {
+    "offset_secs": 20192.155,
+    "speaker": "Vampire Spawn",
+    "kind": "event",
+    "text": "używa: Claws (Attack)"
+  },
+  {
+    "offset_secs": 20192.155,
+    "speaker": "Vampire Spawn",
+    "kind": "roll",
+    "text": "Claws - Attack Roll | rzuty: 1d20 + 3 + 3 = 18"
+  },
+  {
+    "offset_secs": 20214.758,
+    "speaker": "Vampire Spawn",
+    "kind": "event",
+    "text": "używa: Bite (Attack)"
+  },
+  {
+    "offset_secs": 20214.758,
+    "speaker": "Vampire Spawn",
+    "kind": "roll",
+    "text": "Bite - Attack Roll | rzuty: 1d20 + 3 + 3 = 25 (ST 19)"
+  },
+  {
+    "offset_secs": 20236.485,
+    "speaker": "Vampire Spawn",
+    "kind": "roll",
+    "text": "Claws - Damage Roll | rzuty: 2d4 + 3 = 8 slashing"
+  },
+  {
+    "offset_secs": 20281.909,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 18"
+  },
+  {
+    "offset_secs": 20289.077,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 12; 2d6 = 7"
+  },
+  {
+    "offset_secs": 20295.521,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 32"
+  },
+  {
+    "offset_secs": 20295.521,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 17; 2d6 = 7; 1d8 = 2; 2d6 = 8; 1d8 = 4"
+  },
+  {
+    "offset_secs": 20308.064,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d6 = 4"
+  },
+  {
+    "offset_secs": 20325.989,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 25"
+  },
+  {
+    "offset_secs": 20325.989,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 16; 2d6 = 8"
+  },
+  {
+    "offset_secs": 20335.364,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Vampire Spawn pada (0 PW)"
+  },
+  {
+    "offset_secs": 20341.969,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 16"
+  },
+  {
+    "offset_secs": 20349.684,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 2"
+  },
+  {
+    "offset_secs": 20349.684,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d4  +  9 = 12"
+  },
+  {
+    "offset_secs": 20363.265,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 2d6 = 6"
+  },
+  {
+    "offset_secs": 20402.636,
+    "speaker": "Versir",
+    "kind": "chat",
+    "text": "(OOC) Mounted Combatant Feat You are a dangerous foe to face while mounted. While you are mounted and aren't incapacitated, you gain the following benefits: You have advantage on melee attack rolls against any unmounted creature that is smaller than your mount. You can force an attack targeted at your mount to target you instead. If your mount is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, it instead takes no damage if it succeeds on the saving thr…"
+  },
+  {
+    "offset_secs": 20409.858,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 31; 1d20  +  11 = 25"
+  },
+  {
+    "offset_secs": 20409.858,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 31; 1d20  +  11 = 19"
+  },
+  {
+    "offset_secs": 20425.998,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d10  +  6 = 9; 4d6 = 14; 1d10 = 10; 4d6 = 15"
+  },
+  {
+    "offset_secs": 20425.998,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d10  +  6 = 9; 4d6 = 17; 1d10 = 1; 4d6 = 16"
+  },
+  {
+    "offset_secs": 20438.493,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Vampire Spawn pada (0 PW)"
+  },
+  {
+    "offset_secs": 20455.336,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "koniec walki po 1 rundach"
+  },
+  {
+    "offset_secs": 20455.446,
+    "speaker": "karpiq",
+    "kind": "chat",
+    "text": "Round End"
+  },
+  {
+    "offset_secs": 20455.633,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Lightning Breath recharge check - failure! | rzuty: 1d6 = 3 (ST 5)"
+  },
+  {
+    "offset_secs": 20595.973,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 20; 1d20  +  11 = 26"
+  },
+  {
+    "offset_secs": 21097.366,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "Versir rolls for Initiative! | rzuty: 1d20 - 1 + 0.08 = 3.08"
+  },
+  {
+    "offset_secs": 21100.602,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "Arevon Elorrenthi rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 19.16"
+  },
+  {
+    "offset_secs": 21103.52,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "Orion Xul rolls for Initiative! | rzuty: 1d20 + 0 + 0.11 = 19.11"
+  },
+  {
+    "offset_secs": 21105.141,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "Orestes rolls for Initiative! | rzuty: 2d20adv + 2 + 0.14 = 19.14"
+  },
+  {
+    "offset_secs": 21106.477,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "Felicjan Janus Twardowski rolls for Initiative! | rzuty: 1d20 + 2 + 0.14 = 15.14"
+  },
+  {
+    "offset_secs": 21108.286,
+    "speaker": "Hoooooooobert",
+    "kind": "roll",
+    "text": "Hoooooooobert rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 13.13"
+  },
+  {
+    "offset_secs": 21110.076,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Kairos rolls for Initiative! | rzuty: 1d20 + 0 + 3 + 0.1 = 4.1"
+  },
+  {
+    "offset_secs": 21122.832,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 13.13"
+  },
+  {
+    "offset_secs": 21122.832,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 11.13"
+  },
+  {
+    "offset_secs": 21122.832,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 16.13"
+  },
+  {
+    "offset_secs": 21122.832,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 20.13"
+  },
+  {
+    "offset_secs": 21207.909,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 24"
+  },
+  {
+    "offset_secs": 21207.909,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 19"
+  },
+  {
+    "offset_secs": 21209.173,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  10 = 27"
+  },
+  {
+    "offset_secs": 21213.197,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 0 = 3"
+  },
+  {
+    "offset_secs": 21213.197,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 0 = 15"
+  },
+  {
+    "offset_secs": 21219.345,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 6 = 22; 1d20 + 6 = 24"
+  },
+  {
+    "offset_secs": 21223.92,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 9; 1d20 + 2 = 8"
+  },
+  {
+    "offset_secs": 21223.92,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 7; 1d20 + 2 = 14"
+  },
+  {
+    "offset_secs": 21227.0,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  10 = 13"
+  },
+  {
+    "offset_secs": 21228.152,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 6 = 12; 1d20 + 6 = 11"
+  },
+  {
+    "offset_secs": 21237.535,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 2"
+  },
+  {
+    "offset_secs": 21240.25,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 4"
+  },
+  {
+    "offset_secs": 21285.522,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 24"
+  },
+  {
+    "offset_secs": 21285.522,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 12"
+  },
+  {
+    "offset_secs": 21294.522,
+    "speaker": "karpiq",
+    "kind": "roll",
+    "text": "rzuty: 8d6 = 25"
+  },
+  {
+    "offset_secs": 21295.489,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 9"
+  },
+  {
+    "offset_secs": 21295.489,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 12"
+  },
+  {
+    "offset_secs": 21295.926,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 3"
+  },
+  {
+    "offset_secs": 21331.612,
+    "speaker": "Hoooooooobert",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 = 2 PORAŻKA"
+  },
+  {
+    "offset_secs": 21343.353,
+    "speaker": "karpiq",
+    "kind": "roll",
+    "text": "rzuty: 8d6 = 21"
+  },
+  {
+    "offset_secs": 21348.815,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Hoooooooobert pada (0 PW)"
+  },
+  {
+    "offset_secs": 21374.143,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "początek walki: Keledone, Arevon Elorrenthi, Orestes, Orion Xul, Keledone, Felicjan Janus Twardowski, Hoooooooobert, Keledone, Keledone, Kairos, Versir"
+  },
+  {
+    "offset_secs": 21374.427,
+    "speaker": "karpiq",
+    "kind": "chat",
+    "text": "Round Start"
+  },
+  {
+    "offset_secs": 21405.907,
+    "speaker": "Handout",
+    "kind": "event",
+    "text": "pokazano graczom obraz: Keledone"
+  },
+  {
+    "offset_secs": 21440.017,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 21440.017,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 22"
+  },
+  {
+    "offset_secs": 21453.217,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Damage Roll | rzuty: 1d6 + 2 = 7 bludgeoning; 2d6 = 4 thunder"
+  },
+  {
+    "offset_secs": 21474.033,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Shrill Note (Save)"
+  },
+  {
+    "offset_secs": 21525.191,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 21"
+  },
+  {
+    "offset_secs": 21538.318,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Shrill Note - Damage Roll | rzuty: 3d6 = 13 thunder"
+  },
+  {
+    "offset_secs": 21553.496,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 2"
+  },
+  {
+    "offset_secs": 21578.247,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Song of Weariness (Save)"
+  },
+  {
+    "offset_secs": 21599.679,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  14 = 32"
+  },
+  {
+    "offset_secs": 21601.764,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  8 = 22"
+  },
+  {
+    "offset_secs": 21601.977,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 11 = 27; 1d20 + 11 = 19"
+  },
+  {
+    "offset_secs": 21602.793,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 8 = 12; 1d20 + 8 = 15"
+  },
+  {
+    "offset_secs": 21609.156,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 9 = 22"
+  },
+  {
+    "offset_secs": 21609.156,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 9 = 19"
+  },
+  {
+    "offset_secs": 21609.972,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Constitution Saving Throw | rzuty: 1d20 + 2 + 0 + max(1,6) = 15"
+  },
+  {
+    "offset_secs": 21613.869,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 1"
+  },
+  {
+    "offset_secs": 21622.913,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 2"
+  },
+  {
+    "offset_secs": 21625.431,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Constitution Saving Throw | rzuty: 1d20 + 4 = 14"
+  },
+  {
+    "offset_secs": 21633.954,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 4"
+  },
+  {
+    "offset_secs": 21735.988,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "chat",
+    "text": "(OOC) Wall of Fire Legacy • 4th Level Evocation (Cast at 4th Level) Casting Time 1 action Duration up to 1 minute Components V, S, M(a small piece of phosphorus) Range 120ft. Concentration Requires Concentration You create a wall of fire on a solid surface within range. You can make the wall up to 60 feet long, 20 feet high, and 1 foot thick, or a ringed wall up to 20 feet in diameter, 20 feet high, and 1 foot thick. The wall is opaque and lasts for the duration. When the wall appears, each creature …"
+  },
+  {
+    "offset_secs": 21790.941,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 21877.808,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 17.13"
+  },
+  {
+    "offset_secs": 21877.808,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 15.13"
+  },
+  {
+    "offset_secs": 21902.295,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw | rzuty: 1d20 + 1 + 0 = 19"
+  },
+  {
+    "offset_secs": 21902.295,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 13"
+  },
+  {
+    "offset_secs": 21923.038,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "rzuty: 1d20 = 10"
+  },
+  {
+    "offset_secs": 21942.477,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 24"
+  },
+  {
+    "offset_secs": 21972.471,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 21"
+  },
+  {
+    "offset_secs": 21972.471,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 2d8  +  6 = 18"
+  },
+  {
+    "offset_secs": 22056.598,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 13 = 32; 1d20 + 13 = 29; 1d12 + 8 = 14; 2d6 = 7; 1d6 = 6"
+  },
+  {
+    "offset_secs": 22097.735,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 13 = 30; 1d20 + 13 = 24; 1d12 + 8 = 17; 2d6 = 8; 1d6 = 6"
+  },
+  {
+    "offset_secs": 22133.856,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 31"
+  },
+  {
+    "offset_secs": 22168.867,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 2d8 = 12"
+  },
+  {
+    "offset_secs": 22168.867,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 4d6 = 11"
+  },
+  {
+    "offset_secs": 22223.814,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 2d8 = 8"
+  },
+  {
+    "offset_secs": 22251.916,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d6 = 2"
+  },
+  {
+    "offset_secs": 22298.5,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8 = 3"
+  },
+  {
+    "offset_secs": 22345.033,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 2d6 = 6"
+  },
+  {
+    "offset_secs": 22345.458,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw | rzuty: 1d20 + 2 = 4"
+  },
+  {
+    "offset_secs": 22370.799,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 14; 1d20 + 12 = 15"
+  },
+  {
+    "offset_secs": 22370.799,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 2"
+  },
+  {
+    "offset_secs": 22393.472,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 11; 2d6 = 3"
+  },
+  {
+    "offset_secs": 22408.957,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 14; 1d20 + 12 = 26"
+  },
+  {
+    "offset_secs": 22408.957,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 17; 2d6 = 8"
+  },
+  {
+    "offset_secs": 22428.66,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 26; 1d20 + 12 = 24"
+  },
+  {
+    "offset_secs": 22428.66,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d4  +  9 = 11"
+  },
+  {
+    "offset_secs": 22438.395,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 2d6 = 7"
+  },
+  {
+    "offset_secs": 22500.132,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 22500.132,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 27"
+  },
+  {
+    "offset_secs": 22519.526,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 22519.526,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 18"
+  },
+  {
+    "offset_secs": 22527.654,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 22527.654,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 17"
+  },
+  {
+    "offset_secs": 22546.183,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Song of Pain (Save)"
+  },
+  {
+    "offset_secs": 22563.087,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  10 = 14"
+  },
+  {
+    "offset_secs": 22563.528,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 28"
+  },
+  {
+    "offset_secs": 22566.287,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 9 = 27"
+  },
+  {
+    "offset_secs": 22570.183,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 6 = 10; 1d20 + 6 = 25"
+  },
+  {
+    "offset_secs": 22570.183,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 6 = 23; 1d20 + 6 = 15"
+  },
+  {
+    "offset_secs": 22571.032,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 16"
+  },
+  {
+    "offset_secs": 22578.62,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 19"
+  },
+  {
+    "offset_secs": 22578.62,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 22"
+  },
+  {
+    "offset_secs": 22579.533,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 5; 1d20 + 2 = 16"
+  },
+  {
+    "offset_secs": 22587.063,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain - Damage Roll | rzuty: 8d6 = 19 thunder"
+  },
+  {
+    "offset_secs": 22601.147,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 1"
+  },
+  {
+    "offset_secs": 22613.207,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Versir pada (0 PW)"
+  },
+  {
+    "offset_secs": 22615.287,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "chat",
+    "text": "(OOC) Absorb Elements 1st Level Abjuration Casting Time 1 reaction, which you take when you take acid, cold, fire, lightning, or thunder damage Duration 1 round Components S Range Self The spell captures some of the incoming energy, lessening its effect on you and storing it for your next melee attack. You have resistance to the triggering damage type until the start of your next turn. Also, the first time you hit with a melee attack on your next turn, the target takes an extra 1d6 1d6 damage of the …"
+  },
+  {
+    "offset_secs": 22625.27,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d6 = 3"
+  },
+  {
+    "offset_secs": 22633.053,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)"
+  },
+  {
+    "offset_secs": 22637.597,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "Constitution Saving Throw (Advantage) | rzuty: 2d20adv + 3 + 5 = 15 (ST 10)"
+  },
+  {
+    "offset_secs": 22646.728,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 22646.728,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 23"
+  },
+  {
+    "offset_secs": 22661.215,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 22661.215,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 12"
+  },
+  {
+    "offset_secs": 22668.397,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d6 = 2"
+  },
+  {
+    "offset_secs": 22674.361,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Damage Roll | rzuty: 1d6 + 2 = 7 bludgeoning; 2d6 = 3 thunder"
+  },
+  {
+    "offset_secs": 22690.149,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Song of Weariness (Save)"
+  },
+  {
+    "offset_secs": 22701.878,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  14 = 33"
+  },
+  {
+    "offset_secs": 22710.904,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Constitution Saving Throw | rzuty: 1d20 + 2 + 0 + max(1,6) = 14"
+  },
+  {
+    "offset_secs": 22712.761,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 9 = 22"
+  },
+  {
+    "offset_secs": 22724.933,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 11 = 13"
+  },
+  {
+    "offset_secs": 22724.933,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d6 = 1"
+  },
+  {
+    "offset_secs": 22802.969,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "event",
+    "text": "używa: Fireball (Legacy) (Save)"
+  },
+  {
+    "offset_secs": 22830.97,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "Fireball (Legacy) - Damage Roll | rzuty: 8d6 = 27 fire"
+  },
+  {
+    "offset_secs": 22837.228,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 10 (ST 18)"
+  },
+  {
+    "offset_secs": 22837.228,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 11 (ST 18)"
+  },
+  {
+    "offset_secs": 22837.228,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 20 (ST 18)"
+  },
+  {
+    "offset_secs": 22837.228,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 19 (ST 18)"
+  },
+  {
+    "offset_secs": 22837.228,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 19 (ST 18)"
+  },
+  {
+    "offset_secs": 22837.228,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 9 (ST 18)"
+  },
+  {
+    "offset_secs": 22902.763,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw (Advantage) | rzuty: 2d20adv + 2 = 4"
+  },
+  {
+    "offset_secs": 22908.179,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 21"
+  },
+  {
+    "offset_secs": 22908.179,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 22955.758,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 26"
+  },
+  {
+    "offset_secs": 22955.758,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 22977.069,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 22977.069,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 12"
+  },
+  {
+    "offset_secs": 22977.069,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 22977.069,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 22"
+  },
+  {
+    "offset_secs": 22992.588,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Damage Roll | rzuty: 1d6 + 2 = 3 bludgeoning; 2d6 = 8 thunder"
+  },
+  {
+    "offset_secs": 23003.444,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Song of Pain (Save)"
+  },
+  {
+    "offset_secs": 23037.928,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  10 = 26"
+  },
+  {
+    "offset_secs": 23043.448,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 24"
+  },
+  {
+    "offset_secs": 23049.566,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 9 = 26"
+  },
+  {
+    "offset_secs": 23050.095,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 6 = 17; 1d20 + 6 = 20"
+  },
+  {
+    "offset_secs": 23050.095,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 6 = 26; 1d20 + 6 = 15"
+  },
+  {
+    "offset_secs": 23051.659,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 20"
+  },
+  {
+    "offset_secs": 23058.813,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 12"
+  },
+  {
+    "offset_secs": 23058.813,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 18"
+  },
+  {
+    "offset_secs": 23072.545,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 1"
+  },
+  {
+    "offset_secs": 23075.03,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 13; 1d20 + 2 = 9"
+  },
+  {
+    "offset_secs": 23075.03,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 3"
+  },
+  {
+    "offset_secs": 23083.841,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain - Damage Roll | rzuty: 8d6 = 27 thunder"
+  },
+  {
+    "offset_secs": 23109.298,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 4 (ST 5)"
+  },
+  {
+    "offset_secs": 23129.144,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 23129.144,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 10"
+  },
+  {
+    "offset_secs": 23142.523,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Shrill Note (Save)"
+  },
+  {
+    "offset_secs": 23151.903,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 3"
+  },
+  {
+    "offset_secs": 23158.009,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Shrill Note - Damage Roll | rzuty: 3d6 = 12 thunder"
+  },
+  {
+    "offset_secs": 23200.368,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Weariness recharge check - success! | rzuty: 1d6 = 5 (ST 5)"
+  },
+  {
+    "offset_secs": 23200.651,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq, Claude) rzuty: 1d6 = 5 (ST 5)"
+  },
+  {
+    "offset_secs": 23232.924,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)"
+  },
+  {
+    "offset_secs": 23241.385,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 4d4 + 4 = 15"
+  },
+  {
+    "offset_secs": 23244.706,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 23261.605,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 23261.605,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 10"
+  },
+  {
+    "offset_secs": 23261.605,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 23261.605,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 19"
+  },
+  {
+    "offset_secs": 23282.3,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Damage Roll | rzuty: 1d6 + 2 = 8 bludgeoning; 2d6 = 3 thunder"
+  },
+  {
+    "offset_secs": 23290.346,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Song of Pain (Save)"
+  },
+  {
+    "offset_secs": 23313.312,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  10 = 24"
+  },
+  {
+    "offset_secs": 23318.307,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 11"
+  },
+  {
+    "offset_secs": 23318.481,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 22"
+  },
+  {
+    "offset_secs": 23324.69,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 9 = 17"
+  },
+  {
+    "offset_secs": 23326.446,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 6 = 11; 1d20 + 6 = 15"
+  },
+  {
+    "offset_secs": 23327.269,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 4"
+  },
+  {
+    "offset_secs": 23331.818,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 20"
+  },
+  {
+    "offset_secs": 23342.777,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 16; 1d20 + 2 = 22"
+  },
+  {
+    "offset_secs": 23342.936,
+    "speaker": "karpiq",
+    "kind": "roll",
+    "text": "rzuty: 8d6 = 26"
+  },
+  {
+    "offset_secs": 23387.734,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Lightning Breath recharge check - failure! | rzuty: 1d6 = 1 (ST 5)"
+  },
+  {
+    "offset_secs": 23418.802,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 23418.802,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 21"
+  },
+  {
+    "offset_secs": 23418.802,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 23418.802,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 25"
+  },
+  {
+    "offset_secs": 23431.222,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 23431.222,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 17"
+  },
+  {
+    "offset_secs": 23446.624,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 15 slashing"
+  },
+  {
+    "offset_secs": 23446.624,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 12 slashing"
+  },
+  {
+    "offset_secs": 23456.439,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Keledone pada (0 PW)"
+  },
+  {
+    "offset_secs": 23471.313,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Repulsion Breath (Save)"
+  },
+  {
+    "offset_secs": 23485.908,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw | rzuty: 1d20 + 2 = 4 (ST 15)"
+  },
+  {
+    "offset_secs": 23485.908,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw | rzuty: 1d20 + 2 = 3 (ST 15) PORAŻKA"
+  },
+  {
+    "offset_secs": 23485.908,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw | rzuty: 1d20 + 2 = 20 (ST 15)"
+  },
+  {
+    "offset_secs": 23515.821,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 23532.537,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 34"
+  },
+  {
+    "offset_secs": 23572.37,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 3d6 = 8"
+  },
+  {
+    "offset_secs": 23573.19,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Intelligence Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 15"
+  },
+  {
+    "offset_secs": 23573.19,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Intelligence Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 13"
+  },
+  {
+    "offset_secs": 23592.153,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 3d6 = 11"
+  },
+  {
+    "offset_secs": 23649.578,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 18"
+  },
+  {
+    "offset_secs": 23649.578,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 20 KRYTYK"
+  },
+  {
+    "offset_secs": 23649.578,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Wisdom Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 18"
+  },
+  {
+    "offset_secs": 23676.853,
+    "speaker": "karpiq",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 2"
+  },
+  {
+    "offset_secs": 23692.885,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "runda 2"
+  },
+  {
+    "offset_secs": 23693.091,
+    "speaker": "karpiq",
+    "kind": "chat",
+    "text": "Round 2"
+  },
+  {
+    "offset_secs": 23778.868,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 27"
+  },
+  {
+    "offset_secs": 23778.868,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 2d8  +  6 = 14"
+  },
+  {
+    "offset_secs": 23789.722,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  13 = 22"
+  },
+  {
+    "offset_secs": 23789.722,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 4d6 = 11"
+  },
+  {
+    "offset_secs": 23853.983,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 11 = 15; 1d20 + 11 = 28"
+  },
+  {
+    "offset_secs": 23858.825,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Ability Check | rzuty: 1d20 + 2 = 20"
+  },
+  {
+    "offset_secs": 23868.158,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 23868.158,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 26"
+  },
+  {
+    "offset_secs": 23905.903,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 13 = 32; 1d20 + 13 = 22; 1d12 + 8 = 15; 2d6 = 4; 1d6 = 6"
+  },
+  {
+    "offset_secs": 23931.347,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d6 = 5"
+  },
+  {
+    "offset_secs": 23945.945,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw | rzuty: 1d20 + 2 = 9"
+  },
+  {
+    "offset_secs": 23971.266,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 13 = 17; 1d20 + 13 = 23; 1d12 + 8 = 12; 2d6 = 7; 1d6 = 3"
+  },
+  {
+    "offset_secs": 24021.396,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 26"
+  },
+  {
+    "offset_secs": 24021.396,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 15; 2d6 = 6"
+  },
+  {
+    "offset_secs": 24035.127,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 23"
+  },
+  {
+    "offset_secs": 24041.923,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 10; 2d6 = 7"
+  },
+  {
+    "offset_secs": 24050.694,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8 = 2"
+  },
+  {
+    "offset_secs": 24062.63,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 22"
+  },
+  {
+    "offset_secs": 24062.63,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 17; 2d6 = 6"
+  },
+  {
+    "offset_secs": 24080.468,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 27"
+  },
+  {
+    "offset_secs": 24080.468,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d4  +  9 = 13"
+  },
+  {
+    "offset_secs": 24113.225,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 4 (ST 5)"
+  },
+  {
+    "offset_secs": 24122.606,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 24122.606,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 27"
+  },
+  {
+    "offset_secs": 24170.715,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Song of Weariness (Save)"
+  },
+  {
+    "offset_secs": 24173.914,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  8 = 12"
+  },
+  {
+    "offset_secs": 24180.104,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 3"
+  },
+  {
+    "offset_secs": 24189.725,
+    "speaker": "Trąba",
+    "kind": "roll",
+    "text": "Constitution Saving Throw | rzuty: 1d20 + 2 + 0 + max(1,6) = 21"
+  },
+  {
+    "offset_secs": 24194.659,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 8 = 14; 1d20 + 8 = 9"
+  },
+  {
+    "offset_secs": 24198.674,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 11 = 19"
+  },
+  {
+    "offset_secs": 24207.524,
+    "speaker": "Keledone",
+    "kind": "chat",
+    "text": "Applied conditions: &Reference[prone]"
+  },
+  {
+    "offset_secs": 24207.785,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - success! | rzuty: 1d6 = 6 (ST 5)"
+  },
+  {
+    "offset_secs": 24207.785,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Weariness recharge check - success! | rzuty: 1d6 = 5 (ST 5)"
+  },
+  {
+    "offset_secs": 24208.337,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "(szept do: karpiq, Claude) rzuty: 1d6 = 6 (ST 5); 1d6 = 5 (ST 5)"
+  },
+  {
+    "offset_secs": 24217.68,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Constitution Saving Throw | rzuty: 1d20 + 4 = 6"
+  },
+  {
+    "offset_secs": 24233.052,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 22"
+  },
+  {
+    "offset_secs": 24249.471,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 24277.705,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 13 = 16; 1d20 + 13 = 20; 1d12 + 8 = 13; 2d6 = 10; 1d6 = 5"
+  },
+  {
+    "offset_secs": 24287.274,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Keledone pada (0 PW)"
+  },
+  {
+    "offset_secs": 24324.132,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "event",
+    "text": "używa: Telekinesis (Legacy) (Move Creature or Object)"
+  },
+  {
+    "offset_secs": 24357.313,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw (Advantage) | rzuty: 2d20adv + 2 = 21 (ST 18)"
+  },
+  {
+    "offset_secs": 24359.356,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 10 = 15"
+  },
+  {
+    "offset_secs": 24399.218,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Saving Throw | rzuty: 1d20 + 2 = 9 (ST 18)"
+  },
+  {
+    "offset_secs": 24399.218,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)"
+  },
+  {
+    "offset_secs": 24421.168,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 29"
+  },
+  {
+    "offset_secs": 24421.168,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 24462.295,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 24462.295,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 25 KRYTYK"
+  },
+  {
+    "offset_secs": 24462.295,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 24462.295,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 7"
+  },
+  {
+    "offset_secs": 24476.525,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Damage Roll | rzuty: 2d6 + 2 = 10 bludgeoning KRYTYK; 4d6 = 16 thunder KRYTYK"
+  },
+  {
+    "offset_secs": 24487.106,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 2 (ST 5)"
+  },
+  {
+    "offset_secs": 24493.469,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 17"
+  },
+  {
+    "offset_secs": 24500.779,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Keledone pada (0 PW)"
+  },
+  {
+    "offset_secs": 24503.132,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 24506.177,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)"
+  },
+  {
+    "offset_secs": 24511.633,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 23"
+  },
+  {
+    "offset_secs": 24511.633,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 24526.639,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 16; 1d20  +  11 = 31"
+  },
+  {
+    "offset_secs": 24534.06,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 16"
+  },
+  {
+    "offset_secs": 24547.653,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d8 + 6 = 8"
+  },
+  {
+    "offset_secs": 24559.206,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 2d10 + 6 = 23"
+  },
+  {
+    "offset_secs": 24601.769,
+    "speaker": "Kairos",
+    "kind": "chat",
+    "text": "Applied conditions: &Reference[exhaustion]"
+  },
+  {
+    "offset_secs": 24601.918,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Lightning Breath recharge check - failure! | rzuty: 1d6 = 4 (ST 5)"
+  },
+  {
+    "offset_secs": 24631.11,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 24639.869,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 24"
+  },
+  {
+    "offset_secs": 24639.869,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 24639.869,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 15"
+  },
+  {
+    "offset_secs": 24639.869,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 24639.869,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 26"
+  },
+  {
+    "offset_secs": 24659.356,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d4 = 3"
+  },
+  {
+    "offset_secs": 24668.853,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 16 slashing"
+  },
+  {
+    "offset_secs": 24668.853,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 19 slashing"
+  },
+  {
+    "offset_secs": 24668.853,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 15 slashing"
+  },
+  {
+    "offset_secs": 24709.303,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 27; 1d20  +  11 = 15"
+  },
+  {
+    "offset_secs": 24709.303,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 20; 1d20  +  11 = 17"
+  },
+  {
+    "offset_secs": 24722.584,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 2d10 + 12 = 18"
+  },
+  {
+    "offset_secs": 24752.9,
+    "speaker": "Versir",
+    "kind": "roll",
+    "text": "rzuty: 4d8 + 6 = 27"
+  },
+  {
+    "offset_secs": 24770.778,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "runda 3"
+  },
+  {
+    "offset_secs": 24771.024,
+    "speaker": "karpiq",
+    "kind": "chat",
+    "text": "Round 3"
+  },
+  {
+    "offset_secs": 24781.993,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  11 = 23"
+  },
+  {
+    "offset_secs": 24781.993,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 2d8  +  6 = 14"
+  },
+  {
+    "offset_secs": 24793.556,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 1d20  +  13 = 25"
+  },
+  {
+    "offset_secs": 24793.556,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 3d8 = 11"
+  },
+  {
+    "offset_secs": 24805.659,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Keledone pada (0 PW)"
+  },
+  {
+    "offset_secs": 24835.358,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 13 = 26; 1d20 + 13 = 26; 1d12 + 8 = 9; 2d6 = 2; 1d6 = 2"
+  },
+  {
+    "offset_secs": 24863.121,
+    "speaker": "Orestes",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 13 = 24; 1d20 + 13 = 18; 1d12 + 8 = 10; 2d6 = 7; 1d6 = 4"
+  },
+  {
+    "offset_secs": 24871.589,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Keledone pada (0 PW)"
+  },
+  {
+    "offset_secs": 24949.712,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Song of Pain recharge check - failure! | rzuty: 1d6 = 1 (ST 5)"
+  },
+  {
+    "offset_secs": 24953.366,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "roll",
+    "text": "rzuty: 5d8 = 20"
+  },
+  {
+    "offset_secs": 24953.366,
+    "speaker": "Arevon Elorrenthi",
+    "kind": "event",
+    "text": "używa: Wall of Fire (Damage)"
+  },
+  {
+    "offset_secs": 24961.128,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 12 = 29"
+  },
+  {
+    "offset_secs": 24961.128,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8  +  9 = 10; 2d6 = 7"
+  },
+  {
+    "offset_secs": 24961.128,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d8 = 4"
+  },
+  {
+    "offset_secs": 24974.516,
+    "speaker": "Felicjan Janus Twardowski",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 10 = 25"
+  },
+  {
+    "offset_secs": 24985.982,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Strength Ability Check | rzuty: 1d20 + 2 = 15"
+  },
+  {
+    "offset_secs": 25012.069,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Slam (Attack)"
+  },
+  {
+    "offset_secs": 25012.069,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 23"
+  },
+  {
+    "offset_secs": 25021.951,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Slam - Damage Roll | rzuty: 1d6 + 2 = 8 bludgeoning; 2d6 = 5 thunder"
+  },
+  {
+    "offset_secs": 25042.711,
+    "speaker": "Keledone",
+    "kind": "event",
+    "text": "używa: Shrill Note (Save)"
+  },
+  {
+    "offset_secs": 25047.285,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d20 + 2 = 14"
+  },
+  {
+    "offset_secs": 25047.285,
+    "speaker": "Orion Xul",
+    "kind": "roll",
+    "text": "rzuty: 1d6 = 1"
+  },
+  {
+    "offset_secs": 25057.798,
+    "speaker": "Keledone",
+    "kind": "roll",
+    "text": "Shrill Note - Damage Roll | rzuty: 3d6 = 9 thunder"
+  },
+  {
+    "offset_secs": 25064.547,
+    "speaker": "Kairos",
+    "kind": "chat",
+    "text": "Applied conditions: &Reference[exhaustion]"
+  },
+  {
+    "offset_secs": 25078.313,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 25078.313,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 19"
+  },
+  {
+    "offset_secs": 25078.313,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 25078.313,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 25"
+  },
+  {
+    "offset_secs": 25078.313,
+    "speaker": "Kairos",
+    "kind": "event",
+    "text": "używa: Rend (Attack)"
+  },
+  {
+    "offset_secs": 25078.313,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 18"
+  },
+  {
+    "offset_secs": 25099.725,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 17 slashing"
+  },
+  {
+    "offset_secs": 25099.725,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 24 slashing"
+  },
+  {
+    "offset_secs": 25099.725,
+    "speaker": "Kairos",
+    "kind": "roll",
+    "text": "Rend - Damage Roll | rzuty: 2d10 + 5 = 18 slashing"
+  },
+  {
+    "offset_secs": 25113.62,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "Keledone pada (0 PW)"
+  },
+  {
+    "offset_secs": 25124.47,
+    "speaker": "Walka",
+    "kind": "event",
+    "text": "koniec walki po 3 rundach"
+  },
+  {
+    "offset_secs": 25124.567,
+    "speaker": "karpiq",
+    "kind": "chat",
+    "text": "Round End"
+  },
+  {
+    "offset_secs": 25186.993,
+    "speaker": "maciek",
+    "kind": "chat",
+    "text": "(OOC) TELEKINEZA TRWA 10 MINUT"
+  }
+]
