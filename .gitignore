@@ -9,7 +9,4 @@ tsconfig.tsbuildinfo
 .replit
 replit.nix
 *.pyc
-
-
-# Old work folders of the image renderer (rpg-tools keeps them in its state dir now)
 .cache/
