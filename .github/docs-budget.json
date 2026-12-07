@@ -1,0 +1,5 @@
+{
+  "extra_forbidden_patterns": ["*.md"],
+  "allow_names": ["/README.md", "/AGENTS.md", "/.agents/skills/verify/SKILL.md", "/content/**", "/templates/**"],
+  "max_total_bytes": 27000
+}
