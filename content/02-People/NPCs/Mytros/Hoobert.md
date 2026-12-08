@@ -33,3 +33,5 @@ W [[Sesja 36 - Królowa, Dziedzic i Generał]], już jako Hoooobert, zwiadował 
 W [[Sesja 51 - Desant na Yonder]] (zapisany jako Hubert) zwiadował [[Wyspa Yonder|Yonder]].
 
 W [[Sesja 52 - Infiltracja Yonder]] (w recapie Hooobert) przyniósł wieść o powrocie [[Gaius|Gaiusa]] na wyspę.
+
+W [[Sesja 89 - Wyznanie Królowej]] zginął w [[Kurhany Karpathosa|Kurhanach Karpathosa]], zabity bolesnym śpiewem przebudzonych [[Keledone]].

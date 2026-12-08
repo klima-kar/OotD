@@ -1,0 +1,386 @@
+[02:05:45] Orestes (rzut): rzuty: 1d20 + 11 = 20
+[02:08:06] Orion Xul: (OOC) Shield Buster Class Starting at 15th level, your attacks score a critical hit on a roll of 19 or 20. When you score a critical hit with a melee weapon, you knock away your target’s shield if they are wielding one. The shield lands in a free space up to 10 ft. away. If your target is not wielding a shield, then they suffer an additional d6 d6 damage from the sheer force of your weapon attack.
+[02:11:39] Orion Xul (rzut): rzuty: 1d20 + 0 = 9
+[02:28:07] Arevon Elorrenthi: (OOC) Transport via Plants Legacy • 6th Level Conjuration (Cast at 6th Level) Casting Time 1 action Duration 1 round Components V, S Range 10ft. This spell creates a magical link between a Large or larger inanimate plant within range and another plant, at any distance, on the same plane of existence. You must have seen or touched the destination plant at least once before. For the duration, any creature can step into the target plant and exit from the destination plant by using 5 feet of movement.
+[02:29:34] Scena: aktywna scena: Arezja
+[02:32:44] Handout: pokazano graczom obraz: Hiero, Wielki Mistrz Miecza
+[02:49:32] Handout: pokazano graczom obraz: bez tytułu
+[02:49:38] Handout: pokazano graczom obraz: Jocasta
+[02:53:51] Handout: pokazano graczom obraz: Leandros
+[02:54:07] Scena: aktywna scena: Rezydencja Heleny
+[02:59:52] Versir (rzut): rzuty: 1d20  -  1 = 4; 1d20  -  1 = 17
+[03:00:11] Arevon Elorrenthi (rzut): rzuty: 1d20  +  6 = 22
+[03:00:24] Orestes (rzut): rzuty: 1d20 - 1 = 4
+[03:00:30] Versir: Passive Ability. You gain proficiency in the Persuasion skill. If you are already proficient, you can instead add double your proficiency bonus to checks made with this skill. Your beauty is so striking that it is difficult to lie to you; you have advantage on Wisdom (Insight) checks to detect a lie.
+[03:00:33] Orion Xul (rzut): rzuty: 1d20 + 1 = 18
+[03:02:34] Queen Helen (rzut): rzuty: 1d20 = 4
+[03:21:24] Scena: aktywna scena: Arezja
+[03:31:09] Arevon Elorrenthi: (OOC) Antipathy/Sympathy Legacy • 8th Level Enchantment (Cast at 8th Level) Casting Time 1 hour Duration 10 days Components V, S, M(either a lump of alum soaked in vinegar for the antipathy effect or a drop of honey for the sympathy effect) Range 60ft. Area of Effect 200ft. AoE Shape Cube This spell attracts or repels creatures of your choice. You target something within range, either a Huge or smaller object or creature or an area that is no larger than a 200-foot cube. Then specify a kind of intell…
+[03:34:25] Scena: aktywna scena: Thylea
+[04:56:30] Handout: pokazano graczom obraz: Kurhany Karpathosa (dziennik: Rozdział 8: Półwysep Arezyjski)
+[05:03:11] Handout: pokazano graczom obraz: Yosfor
+[05:04:31] Felicjan Janus Twardowski: (OOC) Horn of the True Hart Wondrous item, Artifact This magnificent horn, crafted from the single, spiraled antler of a celestial stag, gleams with an inner light. Intricate silver and moonstone carvings of protective runes and depictions of noble beasts adorn its surface. The horn feels warm to the touch and emits a faint, reassuring hum. It is said that the horn was a gift from a benevolent nature deity, intended to be a beacon of hope in times of overwhelming darkness. As an action, you can sound…
+[05:05:06] Versir (rzut): rzuty: 2d10 = 13
+[05:06:54] Versir: Feast of the Gods (3 charges). Over 10 minutes (or during a Short Rest), you pour the nectar into goblets for up to six creatures, casting Heroes' Feast without material components. For the next 24 hours, each creature that partakes also has Advantage on its first Charisma (Persuasion) check made toward each creature it meets for the first time.
+[05:08:10] Versir (rzut): rzuty: 2d20 = 22
+[05:08:34] Versir (rzut): rzuty: 1d20 = 8
+[05:11:04] Scena: aktywna scena: Kurhany Karpathosa
+[05:11:26] Felicjan Janus Twardowski (rzut): rzuty: 1d4 + 4 = 8
+[05:22:27] Handout: pokazano graczom obraz: Vampire Spawn
+[05:31:16] Vampire Spawn (rzut): rzuty: 6d20 = 62
+[05:32:29] Versir (rzut): Versir rolls for Initiative! | rzuty: 1d20 - 1 + 0.08 = 14.08
+[05:32:39] Orion Xul (rzut): Orion Xul rolls for Initiative! | rzuty: 1d20 + 0 + 0.11 = 16.11
+[05:32:42] Felicjan Janus Twardowski (rzut): Felicjan Janus Twardowski rolls for Initiative! | rzuty: 1d20 + 2 + 0.14 = 5.14
+[05:32:44] Hoooooooobert (rzut): Hoooooooobert rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 18.13
+[05:32:46] Kairos (rzut): Kairos rolls for Initiative! | rzuty: 1d20 + 0 + 3 + 0.1 = 6.1
+[05:33:14] The B Team (rzut): rzuty: 6d20 = 67
+[05:34:20] Vampire Spawn (rzut): (szept do: karpiq) Vampire Spawn rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 7.16
+[05:34:20] Vampire Spawn (rzut): (szept do: karpiq) Vampire Spawn rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 23.16
+[05:34:26] Arevon Elorrenthi (rzut): Arevon Elorrenthi rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 4.16
+[05:34:36] Orestes (rzut): Orestes rolls for Initiative! | rzuty: 2d20adv + 2 + 0.14 = 10.14
+[05:36:13] Walka: początek walki: Vampire Spawn, Hoooooooobert, Orion Xul, Versir, Orestes, Vampire Spawn, Kairos, Felicjan Janus Twardowski, Arevon Elorrenthi
+[05:36:13] karpiq: Round Start
+[05:36:32] Vampire Spawn: używa: Claws (Attack)
+[05:36:32] Vampire Spawn (rzut): Claws - Attack Roll | rzuty: 1d20 + 3 + 3 = 18
+[05:36:54] Vampire Spawn: używa: Bite (Attack)
+[05:36:54] Vampire Spawn (rzut): Bite - Attack Roll | rzuty: 1d20 + 3 + 3 = 25 (ST 19)
+[05:37:16] Vampire Spawn (rzut): Claws - Damage Roll | rzuty: 2d4 + 3 = 8 slashing
+[05:38:01] Orion Xul (rzut): rzuty: 1d20 + 12 = 18
+[05:38:09] Orion Xul (rzut): rzuty: 1d8  +  9 = 12; 2d6 = 7
+[05:38:15] Orion Xul (rzut): rzuty: 1d20 + 12 = 32
+[05:38:15] Orion Xul (rzut): rzuty: 1d8  +  9 = 17; 2d6 = 7; 1d8 = 2; 2d6 = 8; 1d8 = 4
+[05:38:28] Orion Xul (rzut): rzuty: 1d6 = 4
+[05:38:45] Orion Xul (rzut): rzuty: 1d20 + 12 = 25
+[05:38:45] Orion Xul (rzut): rzuty: 1d8  +  9 = 16; 2d6 = 8
+[05:38:55] Walka: Vampire Spawn pada (0 PW)
+[05:39:01] Orion Xul (rzut): rzuty: 1d20 + 12 = 16
+[05:39:09] Orion Xul (rzut): rzuty: 1d4 = 2
+[05:39:09] Orion Xul (rzut): rzuty: 1d4  +  9 = 12
+[05:39:23] Orion Xul (rzut): rzuty: 2d6 = 6
+[05:40:02] Versir: (OOC) Mounted Combatant Feat You are a dangerous foe to face while mounted. While you are mounted and aren't incapacitated, you gain the following benefits: You have advantage on melee attack rolls against any unmounted creature that is smaller than your mount. You can force an attack targeted at your mount to target you instead. If your mount is subjected to an effect that allows it to make a Dexterity saving throw to take only half damage, it instead takes no damage if it succeeds on the saving thr…
+[05:40:09] Versir (rzut): rzuty: 1d20  +  11 = 31; 1d20  +  11 = 25
+[05:40:09] Versir (rzut): rzuty: 1d20  +  11 = 31; 1d20  +  11 = 19
+[05:40:25] Versir (rzut): rzuty: 1d10  +  6 = 9; 4d6 = 14; 1d10 = 10; 4d6 = 15
+[05:40:25] Versir (rzut): rzuty: 1d10  +  6 = 9; 4d6 = 17; 1d10 = 1; 4d6 = 16
+[05:40:38] Walka: Vampire Spawn pada (0 PW)
+[05:40:55] Walka: koniec walki po 1 rundach
+[05:40:55] karpiq: Round End
+[05:40:55] Kairos (rzut): Lightning Breath recharge check - failure! | rzuty: 1d6 = 3 (ST 5)
+[05:43:15] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 20; 1d20  +  11 = 26
+[05:51:37] Versir (rzut): Versir rolls for Initiative! | rzuty: 1d20 - 1 + 0.08 = 3.08
+[05:51:40] Arevon Elorrenthi (rzut): Arevon Elorrenthi rolls for Initiative! | rzuty: 1d20 + 3 + 0.16 = 19.16
+[05:51:43] Orion Xul (rzut): Orion Xul rolls for Initiative! | rzuty: 1d20 + 0 + 0.11 = 19.11
+[05:51:45] Orestes (rzut): Orestes rolls for Initiative! | rzuty: 2d20adv + 2 + 0.14 = 19.14
+[05:51:46] Felicjan Janus Twardowski (rzut): Felicjan Janus Twardowski rolls for Initiative! | rzuty: 1d20 + 2 + 0.14 = 15.14
+[05:51:48] Hoooooooobert (rzut): Hoooooooobert rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 13.13
+[05:51:50] Kairos (rzut): Kairos rolls for Initiative! | rzuty: 1d20 + 0 + 3 + 0.1 = 4.1
+[05:52:02] Keledone (rzut): (szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 13.13
+[05:52:02] Keledone (rzut): (szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 11.13
+[05:52:02] Keledone (rzut): (szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 16.13
+[05:52:02] Keledone (rzut): (szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 20.13
+[05:53:27] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 24
+[05:53:27] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 19
+[05:53:29] Versir (rzut): rzuty: 1d20  +  10 = 27
+[05:53:33] Orestes (rzut): rzuty: 1d20 + 0 = 3
+[05:53:33] Orestes (rzut): rzuty: 1d20 + 0 = 15
+[05:53:39] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 6 = 22; 1d20 + 6 = 24
+[05:53:43] Orion Xul (rzut): rzuty: 1d20 + 2 = 9; 1d20 + 2 = 8
+[05:53:43] Orion Xul (rzut): rzuty: 1d20 + 2 = 7; 1d20 + 2 = 14
+[05:53:47] Versir (rzut): rzuty: 1d20  +  10 = 13
+[05:53:48] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 6 = 12; 1d20 + 6 = 11
+[05:53:57] Kairos (rzut): rzuty: 1d4 = 2
+[05:54:00] Versir (rzut): rzuty: 1d4 = 4
+[05:54:45] Trąba (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 24
+[05:54:45] Trąba (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 12
+[05:54:54] karpiq (rzut): rzuty: 8d6 = 25
+[05:54:55] Kairos (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 9
+[05:54:55] Kairos (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 12
+[05:54:55] Versir (rzut): rzuty: 1d4 = 3
+[05:55:31] Hoooooooobert (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 = 2 PORAŻKA
+[05:55:43] karpiq (rzut): rzuty: 8d6 = 21
+[05:55:48] Walka: Hoooooooobert pada (0 PW)
+[05:56:14] Walka: początek walki: Keledone, Arevon Elorrenthi, Orestes, Orion Xul, Keledone, Felicjan Janus Twardowski, Hoooooooobert, Keledone, Keledone, Kairos, Versir
+[05:56:14] karpiq: Round Start
+[05:56:45] Handout: pokazano graczom obraz: Keledone
+[05:57:20] Keledone: używa: Slam (Attack)
+[05:57:20] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 22
+[05:57:33] Keledone (rzut): Slam - Damage Roll | rzuty: 1d6 + 2 = 7 bludgeoning; 2d6 = 4 thunder
+[05:57:54] Keledone: używa: Shrill Note (Save)
+[05:58:45] Orion Xul (rzut): rzuty: 1d20 + 2 = 21
+[05:58:58] Keledone (rzut): Shrill Note - Damage Roll | rzuty: 3d6 = 13 thunder
+[05:59:13] Felicjan Janus Twardowski (rzut): rzuty: 1d4 = 2
+[05:59:38] Keledone: używa: Song of Weariness (Save)
+[05:59:59] Versir (rzut): rzuty: 1d20  +  14 = 32
+[06:00:01] Arevon Elorrenthi (rzut): rzuty: 1d20  +  8 = 22
+[06:00:01] Orion Xul (rzut): rzuty: 1d20 + 11 = 27; 1d20 + 11 = 19
+[06:00:02] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 8 = 12; 1d20 + 8 = 15
+[06:00:09] Orestes (rzut): rzuty: 1d20 + 9 = 22
+[06:00:09] Orestes (rzut): rzuty: 1d20 + 9 = 19
+[06:00:09] Trąba (rzut): Constitution Saving Throw | rzuty: 1d20 + 2 + 0 + max(1,6) = 15
+[06:00:13] Felicjan Janus Twardowski (rzut): rzuty: 1d4 = 1
+[06:00:22] Versir (rzut): rzuty: 1d4 = 2
+[06:00:25] Kairos (rzut): Constitution Saving Throw | rzuty: 1d20 + 4 = 14
+[06:00:33] Kairos (rzut): rzuty: 1d4 = 4
+[06:02:15] Arevon Elorrenthi: (OOC) Wall of Fire Legacy • 4th Level Evocation (Cast at 4th Level) Casting Time 1 action Duration up to 1 minute Components V, S, M(a small piece of phosphorus) Range 120ft. Concentration Requires Concentration You create a wall of fire on a solid surface within range. You can make the wall up to 60 feet long, 20 feet high, and 1 foot thick, or a ringed wall up to 20 feet in diameter, 20 feet high, and 1 foot thick. The wall is opaque and lasts for the duration. When the wall appears, each creature …
+[06:03:10] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:04:37] Keledone (rzut): (szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 17.13
+[06:04:37] Keledone (rzut): (szept do: karpiq) Keledone rolls for Initiative! | rzuty: 1d20 + 1 + 0.13 = 15.13
+[06:05:02] Keledone (rzut): Dexterity Saving Throw | rzuty: 1d20 + 1 + 0 = 19
+[06:05:02] Keledone (rzut): Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 13
+[06:05:23] Keledone (rzut): rzuty: 1d20 = 10
+[06:05:42] Arevon Elorrenthi (rzut): rzuty: 5d8 = 24
+[06:06:12] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 21
+[06:06:12] Arevon Elorrenthi (rzut): rzuty: 2d8  +  6 = 18
+[06:07:36] Orestes (rzut): rzuty: 1d20 + 13 = 32; 1d20 + 13 = 29; 1d12 + 8 = 14; 2d6 = 7; 1d6 = 6
+[06:08:17] Orestes (rzut): rzuty: 1d20 + 13 = 30; 1d20 + 13 = 24; 1d12 + 8 = 17; 2d6 = 8; 1d6 = 6
+[06:08:53] Orion Xul (rzut): rzuty: 1d20 + 12 = 31
+[06:09:28] Orion Xul (rzut): rzuty: 2d8 = 12
+[06:09:28] Orion Xul (rzut): rzuty: 4d6 = 11
+[06:10:23] Orion Xul (rzut): rzuty: 2d8 = 8
+[06:10:51] Orion Xul (rzut): rzuty: 1d6 = 2
+[06:11:38] Orion Xul (rzut): rzuty: 1d8 = 3
+[06:12:25] Orion Xul (rzut): rzuty: 2d6 = 6
+[06:12:25] Keledone (rzut): Strength Saving Throw | rzuty: 1d20 + 2 = 4
+[06:12:50] Orion Xul (rzut): rzuty: 1d20 + 12 = 14; 1d20 + 12 = 15
+[06:12:50] Orion Xul (rzut): rzuty: 1d4 = 2
+[06:13:13] Orion Xul (rzut): rzuty: 1d8  +  9 = 11; 2d6 = 3
+[06:13:28] Orion Xul (rzut): rzuty: 1d20 + 12 = 14; 1d20 + 12 = 26
+[06:13:28] Orion Xul (rzut): rzuty: 1d8  +  9 = 17; 2d6 = 8
+[06:13:48] Orion Xul (rzut): rzuty: 1d20 + 12 = 26; 1d20 + 12 = 24
+[06:13:48] Orion Xul (rzut): rzuty: 1d4  +  9 = 11
+[06:13:58] Orion Xul (rzut): rzuty: 2d6 = 7
+[06:15:00] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:15:00] Arevon Elorrenthi (rzut): rzuty: 5d8 = 27
+[06:15:19] Keledone: używa: Slam (Attack)
+[06:15:19] Keledone (rzut): Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 18
+[06:15:27] Keledone: używa: Slam (Attack)
+[06:15:27] Keledone (rzut): Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 17
+[06:15:46] Keledone: używa: Song of Pain (Save)
+[06:16:03] Versir (rzut): rzuty: 1d20  +  10 = 14
+[06:16:03] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 28
+[06:16:06] Orestes (rzut): rzuty: 1d20 + 9 = 27
+[06:16:10] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 6 = 10; 1d20 + 6 = 25
+[06:16:10] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 6 = 23; 1d20 + 6 = 15
+[06:16:11] Trąba (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 16
+[06:16:18] Kairos (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 19
+[06:16:18] Kairos (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 22
+[06:16:19] Orion Xul (rzut): rzuty: 1d20 + 2 = 5; 1d20 + 2 = 16
+[06:16:27] Keledone (rzut): Song of Pain - Damage Roll | rzuty: 8d6 = 19 thunder
+[06:16:41] Orion Xul (rzut): rzuty: 1d4 = 1
+[06:16:53] Walka: Versir pada (0 PW)
+[06:16:55] Arevon Elorrenthi: (OOC) Absorb Elements 1st Level Abjuration Casting Time 1 reaction, which you take when you take acid, cold, fire, lightning, or thunder damage Duration 1 round Components S Range Self The spell captures some of the incoming energy, lessening its effect on you and storing it for your next melee attack. You have resistance to the triggering damage type until the start of your next turn. Also, the first time you hit with a melee attack on your next turn, the target takes an extra 1d6 1d6 damage of the …
+[06:17:05] Versir (rzut): rzuty: 1d6 = 3
+[06:17:13] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)
+[06:17:17] Arevon Elorrenthi (rzut): Constitution Saving Throw (Advantage) | rzuty: 2d20adv + 3 + 5 = 15 (ST 10)
+[06:17:26] Keledone: używa: Slam (Attack)
+[06:17:26] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 23
+[06:17:41] Keledone: używa: Slam (Attack)
+[06:17:41] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 12
+[06:17:48] Felicjan Janus Twardowski (rzut): rzuty: 1d6 = 2
+[06:17:54] Keledone (rzut): Slam - Damage Roll | rzuty: 1d6 + 2 = 7 bludgeoning; 2d6 = 3 thunder
+[06:18:10] Keledone: używa: Song of Weariness (Save)
+[06:18:21] Versir (rzut): rzuty: 1d20  +  14 = 33
+[06:18:30] Trąba (rzut): Constitution Saving Throw | rzuty: 1d20 + 2 + 0 + max(1,6) = 14
+[06:18:32] Orestes (rzut): rzuty: 1d20 + 9 = 22
+[06:18:44] Orion Xul (rzut): rzuty: 1d20 + 11 = 13
+[06:18:44] Orion Xul (rzut): rzuty: 1d6 = 1
+[06:20:02] Felicjan Janus Twardowski: używa: Fireball (Legacy) (Save)
+[06:20:30] Felicjan Janus Twardowski (rzut): Fireball (Legacy) - Damage Roll | rzuty: 8d6 = 27 fire
+[06:20:37] Keledone (rzut): Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 10 (ST 18)
+[06:20:37] Keledone (rzut): Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 11 (ST 18)
+[06:20:37] Keledone (rzut): Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 20 (ST 18)
+[06:20:37] Keledone (rzut): Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 19 (ST 18)
+[06:20:37] Keledone (rzut): Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 19 (ST 18)
+[06:20:37] Keledone (rzut): Dexterity Saving Throw (Advantage) | rzuty: 2d20adv + 1 + 0 = 9 (ST 18)
+[06:21:42] Keledone (rzut): Strength Saving Throw (Advantage) | rzuty: 2d20adv + 2 = 4
+[06:21:48] Arevon Elorrenthi (rzut): rzuty: 5d8 = 21
+[06:21:48] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:22:35] Arevon Elorrenthi (rzut): rzuty: 5d8 = 26
+[06:22:35] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:22:57] Keledone: używa: Slam (Attack)
+[06:22:57] Keledone (rzut): Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 12
+[06:22:57] Keledone: używa: Slam (Attack)
+[06:22:57] Keledone (rzut): Slam - Attack Roll (Advantage) | rzuty: 2d20adv + 2 + 3 = 22
+[06:23:12] Keledone (rzut): Slam - Damage Roll | rzuty: 1d6 + 2 = 3 bludgeoning; 2d6 = 8 thunder
+[06:23:23] Keledone: używa: Song of Pain (Save)
+[06:23:57] Versir (rzut): rzuty: 1d20  +  10 = 26
+[06:24:03] Trąba (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 24
+[06:24:09] Orestes (rzut): rzuty: 1d20 + 9 = 26
+[06:24:10] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 6 = 17; 1d20 + 6 = 20
+[06:24:10] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 6 = 26; 1d20 + 6 = 15
+[06:24:11] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 20
+[06:24:18] Kairos (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 12
+[06:24:18] Kairos (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 18
+[06:24:32] Kairos (rzut): rzuty: 1d4 = 1
+[06:24:35] Orion Xul (rzut): rzuty: 1d20 + 2 = 13; 1d20 + 2 = 9
+[06:24:35] Orion Xul (rzut): rzuty: 1d4 = 3
+[06:24:43] Keledone (rzut): Song of Pain - Damage Roll | rzuty: 8d6 = 27 thunder
+[06:25:09] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 4 (ST 5)
+[06:25:29] Keledone: używa: Slam (Attack)
+[06:25:29] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 10
+[06:25:42] Keledone: używa: Shrill Note (Save)
+[06:25:51] Orion Xul (rzut): rzuty: 1d20 + 2 = 3
+[06:25:58] Keledone (rzut): Shrill Note - Damage Roll | rzuty: 3d6 = 12 thunder
+[06:26:40] Keledone (rzut): Song of Weariness recharge check - success! | rzuty: 1d6 = 5 (ST 5)
+[06:26:40] Keledone (rzut): (szept do: karpiq, Claude) rzuty: 1d6 = 5 (ST 5)
+[06:27:12] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)
+[06:27:21] Orion Xul (rzut): rzuty: 4d4 + 4 = 15
+[06:27:24] Keledone: używa: Slam (Attack)
+[06:27:41] Keledone: używa: Slam (Attack)
+[06:27:41] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 10
+[06:27:41] Keledone: używa: Slam (Attack)
+[06:27:41] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 19
+[06:28:02] Keledone (rzut): Slam - Damage Roll | rzuty: 1d6 + 2 = 8 bludgeoning; 2d6 = 3 thunder
+[06:28:10] Keledone: używa: Song of Pain (Save)
+[06:28:33] Versir (rzut): rzuty: 1d20  +  10 = 24
+[06:28:38] Trąba (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 0 + max(1,6) = 11
+[06:28:38] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 22
+[06:28:44] Orestes (rzut): rzuty: 1d20 + 9 = 17
+[06:28:46] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 6 = 11; 1d20 + 6 = 15
+[06:28:47] Trąba (rzut): rzuty: 1d4 = 4
+[06:28:51] Kairos (rzut): Wisdom Saving Throw | rzuty: 1d20 + 1 + 3 = 20
+[06:29:02] Orion Xul (rzut): rzuty: 1d20 + 2 = 16; 1d20 + 2 = 22
+[06:29:02] karpiq (rzut): rzuty: 8d6 = 26
+[06:29:47] Kairos (rzut): Lightning Breath recharge check - failure! | rzuty: 1d6 = 1 (ST 5)
+[06:30:18] Kairos: używa: Rend (Attack)
+[06:30:18] Kairos (rzut): Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 21
+[06:30:18] Kairos: używa: Rend (Attack)
+[06:30:18] Kairos (rzut): Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 25
+[06:30:31] Kairos: używa: Rend (Attack)
+[06:30:31] Kairos (rzut): Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 17
+[06:30:46] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 15 slashing
+[06:30:46] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 12 slashing
+[06:30:56] Walka: Keledone pada (0 PW)
+[06:31:11] Kairos: używa: Repulsion Breath (Save)
+[06:31:25] Keledone (rzut): Strength Saving Throw | rzuty: 1d20 + 2 = 4 (ST 15)
+[06:31:25] Keledone (rzut): Strength Saving Throw | rzuty: 1d20 + 2 = 3 (ST 15) PORAŻKA
+[06:31:25] Keledone (rzut): Strength Saving Throw | rzuty: 1d20 + 2 = 20 (ST 15)
+[06:31:55] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:32:12] Arevon Elorrenthi (rzut): rzuty: 5d8 = 34
+[06:32:52] Versir (rzut): rzuty: 3d6 = 8
+[06:32:53] Keledone (rzut): Intelligence Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 15
+[06:32:53] Keledone (rzut): Intelligence Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 13
+[06:33:12] Versir (rzut): rzuty: 3d6 = 11
+[06:34:09] Keledone (rzut): Wisdom Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 18
+[06:34:09] Keledone (rzut): Wisdom Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 20 KRYTYK
+[06:34:09] Keledone (rzut): Wisdom Saving Throw (Advantage) | rzuty: 2d20adv + 0 = 18
+[06:34:36] karpiq (rzut): rzuty: 1d4 = 2
+[06:34:52] Walka: runda 2
+[06:34:53] karpiq: Round 2
+[06:36:18] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 27
+[06:36:18] Arevon Elorrenthi (rzut): rzuty: 2d8  +  6 = 14
+[06:36:29] Arevon Elorrenthi (rzut): rzuty: 1d20  +  13 = 22
+[06:36:29] Arevon Elorrenthi (rzut): rzuty: 4d6 = 11
+[06:37:33] Orestes (rzut): rzuty: 1d20 + 11 = 15; 1d20 + 11 = 28
+[06:37:38] Keledone (rzut): Strength Ability Check | rzuty: 1d20 + 2 = 20
+[06:37:48] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:37:48] Arevon Elorrenthi (rzut): rzuty: 5d8 = 26
+[06:38:25] Orestes (rzut): rzuty: 1d20 + 13 = 32; 1d20 + 13 = 22; 1d12 + 8 = 15; 2d6 = 4; 1d6 = 6
+[06:38:51] Orestes (rzut): rzuty: 1d6 = 5
+[06:39:05] Keledone (rzut): Strength Saving Throw | rzuty: 1d20 + 2 = 9
+[06:39:31] Orestes (rzut): rzuty: 1d20 + 13 = 17; 1d20 + 13 = 23; 1d12 + 8 = 12; 2d6 = 7; 1d6 = 3
+[06:40:21] Orion Xul (rzut): rzuty: 1d20 + 12 = 26
+[06:40:21] Orion Xul (rzut): rzuty: 1d8  +  9 = 15; 2d6 = 6
+[06:40:35] Orion Xul (rzut): rzuty: 1d20 + 12 = 23
+[06:40:41] Orion Xul (rzut): rzuty: 1d8  +  9 = 10; 2d6 = 7
+[06:40:50] Orion Xul (rzut): rzuty: 1d8 = 2
+[06:41:02] Orion Xul (rzut): rzuty: 1d20 + 12 = 22
+[06:41:02] Orion Xul (rzut): rzuty: 1d8  +  9 = 17; 2d6 = 6
+[06:41:20] Orion Xul (rzut): rzuty: 1d20 + 12 = 27
+[06:41:20] Orion Xul (rzut): rzuty: 1d4  +  9 = 13
+[06:41:53] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 4 (ST 5)
+[06:42:02] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:42:02] Arevon Elorrenthi (rzut): rzuty: 5d8 = 27
+[06:42:50] Keledone: używa: Song of Weariness (Save)
+[06:42:53] Arevon Elorrenthi (rzut): rzuty: 1d20  +  8 = 12
+[06:43:00] Arevon Elorrenthi (rzut): rzuty: 1d4 = 3
+[06:43:09] Trąba (rzut): Constitution Saving Throw | rzuty: 1d20 + 2 + 0 + max(1,6) = 21
+[06:43:14] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 8 = 14; 1d20 + 8 = 9
+[06:43:18] Orion Xul (rzut): rzuty: 1d20 + 11 = 19
+[06:43:27] Keledone: Applied conditions: &Reference[prone]
+[06:43:27] Keledone (rzut): Song of Pain recharge check - success! | rzuty: 1d6 = 6 (ST 5)
+[06:43:27] Keledone (rzut): Song of Weariness recharge check - success! | rzuty: 1d6 = 5 (ST 5)
+[06:43:28] Keledone (rzut): (szept do: karpiq, Claude) rzuty: 1d6 = 6 (ST 5); 1d6 = 5 (ST 5)
+[06:43:37] Kairos (rzut): Constitution Saving Throw | rzuty: 1d20 + 4 = 6
+[06:43:53] Arevon Elorrenthi (rzut): rzuty: 5d8 = 22
+[06:44:09] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:44:37] Orestes (rzut): rzuty: 1d20 + 13 = 16; 1d20 + 13 = 20; 1d12 + 8 = 13; 2d6 = 10; 1d6 = 5
+[06:44:47] Walka: Keledone pada (0 PW)
+[06:45:24] Felicjan Janus Twardowski: używa: Telekinesis (Legacy) (Move Creature or Object)
+[06:45:57] Keledone (rzut): Strength Saving Throw (Advantage) | rzuty: 2d20adv + 2 = 21 (ST 18)
+[06:45:59] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 10 = 15
+[06:46:39] Keledone (rzut): Strength Saving Throw | rzuty: 1d20 + 2 = 9 (ST 18)
+[06:46:39] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)
+[06:47:01] Arevon Elorrenthi (rzut): rzuty: 5d8 = 29
+[06:47:01] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:47:42] Keledone: używa: Slam (Attack)
+[06:47:42] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 25 KRYTYK
+[06:47:42] Keledone: używa: Slam (Attack)
+[06:47:42] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 7
+[06:47:56] Keledone (rzut): Slam - Damage Roll | rzuty: 2d6 + 2 = 10 bludgeoning KRYTYK; 4d6 = 16 thunder KRYTYK
+[06:48:07] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 2 (ST 5)
+[06:48:13] Arevon Elorrenthi (rzut): rzuty: 5d8 = 17
+[06:48:20] Walka: Keledone pada (0 PW)
+[06:48:23] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:48:26] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 3 (ST 5)
+[06:48:31] Arevon Elorrenthi (rzut): rzuty: 5d8 = 23
+[06:48:31] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:48:46] Versir (rzut): rzuty: 1d20  +  11 = 16; 1d20  +  11 = 31
+[06:48:54] Versir (rzut): rzuty: 1d20  +  11 = 16
+[06:49:07] Versir (rzut): rzuty: 1d8 + 6 = 8
+[06:49:19] Versir (rzut): rzuty: 2d10 + 6 = 23
+[06:50:01] Kairos: Applied conditions: &Reference[exhaustion]
+[06:50:01] Kairos (rzut): Lightning Breath recharge check - failure! | rzuty: 1d6 = 4 (ST 5)
+[06:50:31] Kairos: używa: Rend (Attack)
+[06:50:39] Kairos (rzut): Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 24
+[06:50:39] Kairos: używa: Rend (Attack)
+[06:50:39] Kairos (rzut): Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 15
+[06:50:39] Kairos: używa: Rend (Attack)
+[06:50:39] Kairos (rzut): Rend - Attack Roll | rzuty: 1d20 + 5 + 3 = 26
+[06:50:59] Felicjan Janus Twardowski (rzut): rzuty: 1d4 = 3
+[06:51:08] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 16 slashing
+[06:51:08] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 19 slashing
+[06:51:08] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 15 slashing
+[06:51:49] Versir (rzut): rzuty: 1d20  +  11 = 27; 1d20  +  11 = 15
+[06:51:49] Versir (rzut): rzuty: 1d20  +  11 = 20; 1d20  +  11 = 17
+[06:52:02] Versir (rzut): rzuty: 2d10 + 12 = 18
+[06:52:32] Versir (rzut): rzuty: 4d8 + 6 = 27
+[06:52:50] Walka: runda 3
+[06:52:51] karpiq: Round 3
+[06:53:01] Arevon Elorrenthi (rzut): rzuty: 1d20  +  11 = 23
+[06:53:01] Arevon Elorrenthi (rzut): rzuty: 2d8  +  6 = 14
+[06:53:13] Arevon Elorrenthi (rzut): rzuty: 1d20  +  13 = 25
+[06:53:13] Arevon Elorrenthi (rzut): rzuty: 3d8 = 11
+[06:53:25] Walka: Keledone pada (0 PW)
+[06:53:55] Orestes (rzut): rzuty: 1d20 + 13 = 26; 1d20 + 13 = 26; 1d12 + 8 = 9; 2d6 = 2; 1d6 = 2
+[06:54:23] Orestes (rzut): rzuty: 1d20 + 13 = 24; 1d20 + 13 = 18; 1d12 + 8 = 10; 2d6 = 7; 1d6 = 4
+[06:54:31] Walka: Keledone pada (0 PW)
+[06:55:49] Keledone (rzut): Song of Pain recharge check - failure! | rzuty: 1d6 = 1 (ST 5)
+[06:55:53] Arevon Elorrenthi (rzut): rzuty: 5d8 = 20
+[06:55:53] Arevon Elorrenthi: używa: Wall of Fire (Damage)
+[06:56:01] Orion Xul (rzut): rzuty: 1d20 + 12 = 29
+[06:56:01] Orion Xul (rzut): rzuty: 1d8  +  9 = 10; 2d6 = 7
+[06:56:01] Orion Xul (rzut): rzuty: 1d8 = 4
+[06:56:14] Felicjan Janus Twardowski (rzut): rzuty: 1d20 + 10 = 25
+[06:56:25] Keledone (rzut): Strength Ability Check | rzuty: 1d20 + 2 = 15
+[06:56:52] Keledone: używa: Slam (Attack)
+[06:56:52] Keledone (rzut): Slam - Attack Roll | rzuty: 1d20 + 2 + 3 = 23
+[06:57:01] Keledone (rzut): Slam - Damage Roll | rzuty: 1d6 + 2 = 8 bludgeoning; 2d6 = 5 thunder
+[06:57:22] Keledone: używa: Shrill Note (Save)
+[06:57:27] Orion Xul (rzut): rzuty: 1d20 + 2 = 14
+[06:57:27] Orion Xul (rzut): rzuty: 1d6 = 1
+[06:57:37] Keledone (rzut): Shrill Note - Damage Roll | rzuty: 3d6 = 9 thunder
+[06:57:44] Kairos: Applied conditions: &Reference[exhaustion]
+[06:57:58] Kairos: używa: Rend (Attack)
+[06:57:58] Kairos (rzut): Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 19
+[06:57:58] Kairos: używa: Rend (Attack)
+[06:57:58] Kairos (rzut): Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 25
+[06:57:58] Kairos: używa: Rend (Attack)
+[06:57:58] Kairos (rzut): Rend - Attack Roll (Advantage) | rzuty: 2d20adv + 5 + 3 = 18
+[06:58:19] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 17 slashing
+[06:58:19] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 24 slashing
+[06:58:19] Kairos (rzut): Rend - Damage Roll | rzuty: 2d10 + 5 = 18 slashing
+[06:58:33] Walka: Keledone pada (0 PW)
+[06:58:44] Walka: koniec walki po 3 rundach
+[06:58:44] karpiq: Round End
+[06:59:46] maciek: (OOC) TELEKINEZA TRWA 10 MINUT
