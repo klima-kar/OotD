@@ -541,3 +541,12 @@
 * Koniec sojuszu centaurów Agriusa z Zakrothem po rokowaniach z drużyną; zaproszenie centaurów do rozmów o granicy w imieniu [[Zakon Smoczych Lordów|Zakonu Smoczych Lordów]].
 * Bezgłowe ciało Zakrotha na krzyżu przed bramą fortu; głowa zabrana jako dowód dla [[Królowa Helena|Królowej Heleny]].
 * Powierzenie [[Amfora Zakrotha|Amfory Zakrotha]] [[Astra|Astrze]] na [[Wyspa Yonder|Wyspie Yonder]].
+
+## Sesja 89 - Wyznanie Królowej (07.12.2026)
+* Zwrot mithralowego miecza [[Hiero]] w [[Świątynia Miecza|Świątyni Miecza]].
+* Przyznanie się [[Królowa Helena|Królowej Heleny]] do trzyletniego finansowania [[Zakroth|Zakrotha]] złotem i żelazem z arezyjskich barek; drużyna zachowuje dokumenty w tajemnicy, a [[Zanner]] zostaje aresztowany jako winny.
+* Wizja od [[Damon|Damona]]: walka z [[Karpathos|Karpathosem]] w sali tronowej [[Arezja|Arezji]] i zamurowanie Wilczego Lorda w [[Kurhany Karpathosa|kurhanach]] przez [[Calliope]].
+* Rozmowa [[Versir|Versira]] z [[Yala|Yalą]] na [[Themis]]: Yala boi się boskości.
+* Spalenie [[Portret Karpathosa|Portretu Karpathosa]] na [[Wyspa Yonder|Wyspie Yonder]] przez [[Felicjan Janus Twardowski|Felicjana]] i [[Arevon Elorrenthi|Arevona]].
+* Otwarcie Kurhanów Karpathosa przez [[Yosfor|Yosfora]]; uwolnienie dwunastu wampirzych pomiotów z zamurowanego filaru przez [[Orestes|Orestesa]].
+* Śmierć [[Hoobert|Hooberta]] w walce z sześcioma przebudzonymi [[Keledone]] w komnacie posągów.
