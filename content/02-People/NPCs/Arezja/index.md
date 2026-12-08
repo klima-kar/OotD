@@ -22,3 +22,4 @@ group: Miasta i krainy
 - [[Agrius]]
 - [[Ugulat]]
 - [[Zanner]]
+- [[Yosfor]]
