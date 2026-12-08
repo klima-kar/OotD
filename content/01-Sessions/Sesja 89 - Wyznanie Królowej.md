@@ -141,3 +141,6 @@ Szalę przechylili Kairos i Versir. Smok rozerwał szponami leżącego Keledone,
 * Felicjan i Arevon spalili na Wyspie Yonder Portret Karpathosa, a po tygodniu Yosfor zdjął pieczęcie i wpuścił drużynę do Kurhanów Karpathosa.
 * Orestes rozbił zamurowany filar, z którego wysypało się dwanaście wampirzych pomiotów; większość uciekła przed zaklęciem Antipathy.
 * W komnacie posągów drużyna pokonała sześć przebudzonych Keledone, tracąc Hooberta.
+
+## Filmy
+![Wyznanie Królowej](../assets/sessions/089/089_wyznanie_krolowej.webm)
