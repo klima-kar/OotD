@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+usage() {
+    cat <<'USAGE'
+tools/verify [BASE]       every check that applies to the change since BASE (default: origin/master)
+tools/verify ci BASE      only what the CI job `content` runs: the content rules and their tests
+tools/verify serve        the site on http://localhost:8080 (needs rpg-site, see below)
+
+Checks that need a sibling are skipped with a note when it is missing:
+  rpg-tools on PATH       indexes are byte-for-byte what `rpg-tools wiki update-indexes` writes
+  ../OotD-private         no text of the DM's book or the sourcebooks in the added lines
+  RPG_SITE (../rpg-site)  typecheck, theme format and the full site build, when the theme or battle.html changed
+                          (git clone https://github.com/klima-kar/rpg-site ../rpg-site)
+USAGE
+}
+
+site=${RPG_SITE:-../rpg-site}
+failed=()
+step() {
+    echo "== $1"
+    "${@:2}" || failed+=("$1")
+}
+skip() { echo "== $1: skipped, $2"; }
+
+content() { step content python3 tools/check_content.py --base "$1"; }
+unit() { step tests python3 -B -m unittest discover -s tools/tests -q; }
+
+local_checks() {
+    local base=$1
+    content "$base"
+    unit
+    if command -v rpg-tools >/dev/null; then step indexes rpg-tools wiki update-indexes --check
+    else skip indexes "no rpg-tools"; fi
+    if [[ -f ../OotD-private/tools/check_leaks.py ]]; then
+        step leaks python3 ../OotD-private/tools/check_leaks.py --wiki . --base "$base"
+    else skip leaks "no ../OotD-private"; fi
+    if git diff --quiet "$(git merge-base "$base" HEAD)" -- quartz quartz.config.ts quartz.layout.ts site.json battle.html; then
+        skip site "theme unchanged (CI builds it anyway)"
+    elif [[ -x $site/build.sh ]]; then step site "$site/build.sh" .
+    else skip site "no $site"; fi
+}
+
+case "${1:-}" in
+    -h | --help) usage; exit 0 ;;
+    serve) exec "$site/build.sh" . -- --serve ;;
+    ci) content "${2:?usage: tools/verify ci BASE}"; unit ;;
+    *) local_checks "${1:-origin/master}" ;;
+esac
+((${#failed[@]} == 0)) || { echo "verify: FAILED: ${failed[*]}" >&2; exit 1; }
+echo "verify: ok"
