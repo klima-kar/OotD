@@ -30,13 +30,18 @@ FRONTMATTER = re.compile(r"\A---\n(.*?)\n---(?:\n|\Z)", re.DOTALL)
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
 SESSION_NAME = re.compile(r"Sesja (\d+) - \S.*")
 ARC = re.compile(r"^### .+\(Sesj[ae] (\d+)(?:\s*[-–]\s*(\d+))?\)\s*$", re.MULTILINE)
-LISTED = re.compile(r"^(?:\s*- |### )\[\[([^|\]\n]+)(?:\|([^\]\n]+))?\]\]", re.MULTILINE)
+LISTED = re.compile(
+    r"^(?:\s*- |### )\[\[([^|\]\n]+)(?:\|([^\]\n]+))?\]\]", re.MULTILINE
+)
 ASSET_FIELD = re.compile(r"transcript|chat_log|video_script")
 FORBIDDEN_FILE = re.compile(
     r"(?i)(^|/)(\.env(\..*)?|package(-lock)?\.json|id_(rsa|ed25519).*)$"
     r"|\.(pdf|flac|wav|ogg|opus|pcm|m4a|db|sqlite3?|pem|key)$"
 )
-PUBLISHED_PDFS = {"content/06-Rules/The Forge/ARK.pdf", "content/06-Rules/The Forge/HHH.pdf"}
+PUBLISHED_PDFS = {
+    "content/06-Rules/The Forge/ARK.pdf",
+    "content/06-Rules/The Forge/HHH.pdf",
+}
 
 OUT_OF_WORLD = re.compile(r"\b(kampani\w*|[Ss]esj[aeięąo]\w*|gracz\w*|MG)\b")
 TICS = re.compile(
@@ -83,19 +88,29 @@ def parse_meta(block: str) -> dict[str, str | list[str]]:
         if m := re.match(r"([\w-]+):\s*(.*)$", line):
             key, raw = m.group(1), m.group(2).strip()
             if raw.startswith("[") and raw.endswith("]"):
-                meta[key] = [v.strip().strip("\"'") for v in raw[1:-1].split(",") if v.strip()]
+                meta[key] = [
+                    v.strip().strip("\"'") for v in raw[1:-1].split(",") if v.strip()
+                ]
             else:
                 meta[key] = raw.strip("\"'")
         elif key and (m := re.match(r"\s*- (.+)$", line)):
             old = meta[key]
-            meta[key] = [*(old if isinstance(old, list) else []), m.group(1).strip().strip("\"'")]
+            meta[key] = [
+                *(old if isinstance(old, list) else []),
+                m.group(1).strip().strip("\"'"),
+            ]
     return meta
 
 
 def read_page(path: Path) -> Page:
     text = path.read_text(encoding="utf-8-sig")
     fm = FRONTMATTER.match(text)
-    return Page(path, text, parse_meta(fm.group(1)) if fm else {}, text[fm.end() :] if fm else text)
+    return Page(
+        path,
+        text,
+        parse_meta(fm.group(1)) if fm else {},
+        text[fm.end() :] if fm else text,
+    )
 
 
 class Wiki:
@@ -103,10 +118,20 @@ class Wiki:
         self.root = root
         self.content = root / "content"
         assets = self.content / "assets"
-        self.pages = [read_page(p) for p in sorted(self.content.rglob("*.md")) if assets not in p.parents]
+        self.pages = [
+            read_page(p)
+            for p in sorted(self.content.rglob("*.md"))
+            if assets not in p.parents
+        ]
         self.notes = [p for p in self.pages if p.path.name != "index.md"]
-        self.indexes = {p.path.parent: p for p in self.pages if p.path.name == "index.md"}
-        self.folders = {d for d in self.content.rglob("*") if d.is_dir() and assets != d and assets not in d.parents}
+        self.indexes = {
+            p.path.parent: p for p in self.pages if p.path.name == "index.md"
+        }
+        self.folders = {
+            d
+            for d in self.content.rglob("*")
+            if d.is_dir() and assets != d and assets not in d.parents
+        }
         self.by_stem: dict[str, list[Page]] = defaultdict(list)
         self.by_alias: dict[str, list[Page]] = defaultdict(list)
         for page in self.notes:
@@ -133,7 +158,12 @@ def name_collisions(wiki: Wiki) -> Iterator[str]:
 
 def wikilinks(wiki: Wiki) -> Iterator[str]:
     targets = set(wiki.by_stem) | set(wiki.by_alias) | {d.name for d in wiki.folders}
-    hero_aliases = {a: p.stem for p in wiki.under(PARTY) for a in p.values("aliases") if a not in wiki.by_stem}
+    hero_aliases = {
+        a: p.stem
+        for p in wiki.under(PARTY)
+        for a in p.values("aliases")
+        if a not in wiki.by_stem
+    }
     for page in wiki.notes:
         for m in WIKILINK.finditer(CODE.sub("", page.text)):
             inner, where = m.group(1), f"{wiki.rel(page)}: [[{m.group(1)}]]"
@@ -166,11 +196,21 @@ def index_pages(wiki: Wiki) -> Iterator[str]:
         if index is None:
             yield f"{name}: no index.md ({fix})"
             continue
-        want = {p.stem: p.title for p in wiki.notes if p.path.parent == folder and not p.draft}
+        want = {
+            p.stem: p.title
+            for p in wiki.notes
+            if p.path.parent == folder and not p.draft
+        }
         for sub in wiki.folders:
-            if sub.parent == folder and sub in wiki.indexes and not wiki.indexes[sub].draft:
+            if (
+                sub.parent == folder
+                and sub in wiki.indexes
+                and not wiki.indexes[sub].draft
+            ):
                 want[sub.relative_to(wiki.content).as_posix()] = wiki.indexes[sub].title
-        listed = {m.group(1): m.group(2) or m.group(1) for m in LISTED.finditer(index.body)}
+        listed = {
+            m.group(1): m.group(2) or m.group(1) for m in LISTED.finditer(index.body)
+        }
         for target in sorted(want.keys() - listed.keys()):
             yield f"{wiki.rel(index)}: {target} is not listed ({fix})"
         for target in sorted(listed.keys() - want.keys()):
@@ -201,7 +241,12 @@ def people(wiki: Wiki) -> Iterator[str]:
 def sessions(wiki: Wiki) -> Iterator[str]:
     context = wiki.content / "Campaign_Context.md"
     arcs = (
-        [(int(a), int(b or a)) for a, b in ARC.findall(context.read_text(encoding="utf-8"))] if context.exists() else []
+        [
+            (int(a), int(b or a))
+            for a, b in ARC.findall(context.read_text(encoding="utf-8"))
+        ]
+        if context.exists()
+        else []
     )
     for page in wiki.under(SESSIONS):
         name = SESSION_NAME.fullmatch(page.stem)
@@ -228,25 +273,58 @@ def new_pages(wiki: Wiki, added: Iterable[str]) -> Iterator[str]:
     for page in wiki.under(PEOPLE):
         if f"content/{wiki.rel(page)}" not in added or page.stem in FOLDER_LIST_PAGES:
             continue
-        lead = [ln for ln in page.body.splitlines() if ln.strip() and not ln.startswith("![")][:1]
+        lead = [
+            ln
+            for ln in page.body.splitlines()
+            if ln.strip() and not ln.startswith("![")
+        ][:1]
         if not lead or not re.fullmatch(r"_[^_].*_", lead[0].strip()):
             yield f"{wiki.rel(page)}: the first line under the image is one _italic_ sentence: who or what this is"
+
+
+def unlinked_mentions(wiki: Wiki, added: Iterable[str]) -> Iterator[str]:
+    """Pages that name a newly described person, in any Polish case, and never link them."""
+    for person in wiki.under(NPCS):
+        if f"content/{wiki.rel(person)}" not in added or len(person.stem) < 4:
+            continue
+        stems = [
+            re.escape(re.sub(r"[aeiouyąęó]$", "", word)) for word in person.stem.split()
+        ]
+        name = re.compile(r"\b" + r"\w{0,4}\s+".join(stems) + r"\w{0,4}\b")
+        for page in wiki.notes:
+            links = {
+                re.split(r"[|#]", m)[0].strip() for m in WIKILINK.findall(page.text)
+            }
+            if page is person or links & {person.stem, *person.values("aliases")}:
+                continue
+            if m := name.search(WIKILINK.sub("", page.body)):
+                yield f"{wiki.rel(page)}: {m.group()!r} may be the new page [[{person.stem}]]: link the first mention"
 
 
 def added_lines(wiki: Wiki, lines: Iterable[tuple[str, int, str]]) -> Report:
     report = Report()
     for path, number, line in lines:
-        if not path.startswith("content/") or not path.endswith(".md") or path.endswith("/index.md"):
+        if (
+            not path.startswith("content/")
+            or not path.endswith(".md")
+            or path.endswith("/index.md")
+        ):
             continue
         folder = path.split("/")[1]
         if folder == "assets" or re.match(r"[\w-]+:|\s+- |> ", line):
             continue
-        visible = re.sub(r"\[\[Sesja[^\]]*\]\]|<!--.*?-->|!?\[[^\]]*\]\([^)]*\)|„[^”]*”", "", line)
+        visible = re.sub(
+            r"\[\[Sesja[^\]]*\]\]|<!--.*?-->|!?\[[^\]]*\]\([^)]*\)|„[^”]*”", "", line
+        )
         if folder in ENTITY_DIRS:
             for m in OUT_OF_WORLD.finditer(visible):
-                report.errors.append(f"{path}:{number}: {m.group()!r} breaks the in-world voice")
+                report.errors.append(
+                    f"{path}:{number}: {m.group()!r} breaks the in-world voice"
+                )
         if tics := sorted({m.group().lower() for m in TICS.finditer(visible)}):
-            report.warnings.append(f"{path}:{number}: prose tic {', '.join(tics)}: rewrite unless it is needed")
+            report.warnings.append(
+                f"{path}:{number}: prose tic {', '.join(tics)}: rewrite unless it is needed"
+            )
     return report
 
 
@@ -276,13 +354,18 @@ def run(root: Path, base: str | None = None) -> Report:
     report.errors += forbidden_files([*git(root, "ls-files").splitlines(), *untracked])
     if base:
         fork = git(root, "merge-base", base, "HEAD").strip()
-        lines = list(diff_lines(git(root, "diff", "-U0", "--no-renames", fork, "--", "content")))
+        lines = list(
+            diff_lines(git(root, "diff", "-U0", "--no-renames", fork, "--", "content"))
+        )
         for name in untracked:
             if name.startswith("content/") and name.endswith(".md"):
                 text = (root / name).read_text(encoding="utf-8")
                 lines += [(name, n, ln) for n, ln in enumerate(text.splitlines(), 1)]
-        added = git(root, "diff", "--name-only", "--diff-filter=A", "-M", fork, "--", "content").splitlines()
+        added = git(
+            root, "diff", "--name-only", "--diff-filter=A", "-M", fork, "--", "content"
+        ).splitlines()
         report.errors += new_pages(wiki, {*added, *untracked})
+        report.warnings += unlinked_mentions(wiki, {*added, *untracked})
         changed = added_lines(wiki, lines)
         report.errors += changed.errors
         report.warnings += changed.warnings
@@ -290,7 +373,9 @@ def run(root: Path, base: str | None = None) -> Report:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     parser.add_argument("--base", help="also check the lines added since this ref")
     report = run(ROOT, parser.parse_args().base)
     for line in report.warnings:
