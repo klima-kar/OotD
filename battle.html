@@ -2082,12 +2082,21 @@ flowchart TD
             const FRICTION = 0.48;
             const RETURN_SPEED = 0.018;
 
+            const still = window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches;
+            // WHY: vh is the viewport with the mobile URL bar hidden, so the one drawn frame never leaves a gap.
+            if (still) canvas.style.height = "100vh";
+
+            function targetHeight() {
+                return still ? canvas.clientHeight : window.innerHeight;
+            }
+
             function resize() {
                 canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+                canvas.height = targetHeight();
             }
             resize();
             window.addEventListener("resize", () => {
+                if (still && canvas.width === window.innerWidth && canvas.height === targetHeight()) return;
                 resize();
                 particles.forEach((p) => {
                     p.homeX = Math.random() * canvas.width;
@@ -2095,6 +2104,12 @@ flowchart TD
                     p.x = p.homeX;
                     p.y = p.homeY;
                 });
+                if (still) draw();
+            });
+
+            // WHY: a lost canvas context (GPU process restart) comes back blank and nothing else redraws a still frame.
+            canvas.addEventListener("contextrestored", () => {
+                if (still) draw();
             });
 
             window.addEventListener("mousemove", (e) => {
@@ -2125,8 +2140,8 @@ flowchart TD
 
             const particles = [];
             for (let i = 0; i < PARTICLE_COUNT; i++) {
-                const hx = Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1200);
-                const hy = Math.random() * (typeof window !== "undefined" ? window.innerHeight : 800);
+                const hx = Math.random() * canvas.width;
+                const hy = Math.random() * canvas.height;
                 const col = pickColor();
                 particles.push({
                     x: hx,
@@ -2188,7 +2203,7 @@ flowchart TD
                     ctx.shadowBlur = 0;
                 });
 
-                requestAnimationFrame(draw);
+                if (!still) requestAnimationFrame(draw);
             }
             draw();
 
