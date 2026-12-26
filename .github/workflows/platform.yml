@@ -26,16 +26,33 @@ jobs:
       pages: write
       id-token: write
 
+  content:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: content rules
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: tools/verify ci "$PR_BASE"
+
   check:
-    needs: wiki
+    needs: [wiki, content]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions: {}
     steps:
-      - name: wiki result
+      - name: results
         env:
-          RESULT: ${{ needs.wiki.result }}
+          WIKI: ${{ needs.wiki.result }}
+          CONTENT: ${{ needs.content.result }}
         run: |
-          echo "wiki: $RESULT"
-          [[ $RESULT == success ]]
+          echo "wiki: $WIKI, content: $CONTENT"
+          [[ $WIKI == success && $CONTENT =~ ^(success|skipped)$ ]]
