@@ -141,6 +141,18 @@ class Content(unittest.TestCase):
                 else:
                     (self.root / path).unlink()
 
+    def test_image_left_out_of_a_sparse_checkout(self) -> None:
+        image = "content/assets/sessions/001/film.webm"
+        self.write(image, "x")
+        self.append(SESSION, "![x](../assets/sessions/001/film.webm)\n")
+        git(self.root, "add", "-A")
+        patterns = ["/*", "!/content/assets/"]
+        git(self.root, "sparse-checkout", "set", "--no-cone", *patterns)
+        self.assertFalse((self.root / image).exists())
+        self.assertEqual(self.errors(), "")
+        git(self.root, "rm", "-q", "--cached", "--sparse", image)
+        self.assertIn("does not exist", self.errors())
+
     def test_stale_index(self) -> None:
         (self.root / NPC).unlink()
         self.write(SESSION, "---\ntitle: Inny\n---\n")
