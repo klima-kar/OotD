@@ -9,6 +9,7 @@ in-world voice (error) and for the prose tics of generated Polish (warning: rewr
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -132,6 +133,11 @@ class Wiki:
             for d in self.content.rglob("*")
             if d.is_dir() and assets != d and assets not in d.parents
         }
+        self.not_checked_out = {
+            root / line[2:]
+            for line in git(root, "ls-files", "-t").splitlines()
+            if line.startswith("S ")
+        }
         self.by_stem: dict[str, list[Page]] = defaultdict(list)
         self.by_alias: dict[str, list[Page]] = defaultdict(list)
         for page in self.notes:
@@ -184,7 +190,10 @@ def images(wiki: Wiki) -> Iterator[str]:
     for page in wiki.pages:
         for m in IMAGE.finditer(CODE.sub("", page.body)):
             url = unquote(m.group(1).strip("<>")).split("#")[0]
-            if "://" not in url and not (page.path.parent / url).exists():
+            if "://" in url:
+                continue
+            file = Path(os.path.normpath(page.path.parent / url))
+            if not file.exists() and file not in wiki.not_checked_out:
                 yield f"{wiki.rel(page)}: image {url} does not exist"
 
 
