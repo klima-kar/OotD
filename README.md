@@ -8,5 +8,5 @@ Notes are in `content/`, the theme in `quartz*` and `site.json`; the site code i
 ```bash
 git clone https://github.com/klima-kar/rpg-site ../rpg-site
 ../rpg-site/build.sh . -- --serve   # http://localhost:8080
-tools/verify                        # every check CI runs on the content
+bin/verify                          # every check CI runs on the content
 ```
