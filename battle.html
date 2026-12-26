@@ -2105,6 +2105,21 @@ flowchart TD
                     contexts[contexts.length - 1].canvas.after(layer);
                     contexts.push(layer.getContext("2d"));
                 }
+                // WHY: 300 steps in 30 s is under a third of a pixel each, and the compositor redraws 10 times a
+                // second instead of 60.
+                contexts.forEach((c, i) => {
+                    const [x, y] = LAYER_OFFSETS_PX[i];
+                    c.canvas.animate(
+                        { transform: [`translate(${-x}px, ${-y}px)`, `translate(${x}px, ${y}px)`] },
+                        {
+                            duration: 30000,
+                            delay: -15000 - i * 7500,
+                            iterations: Infinity,
+                            direction: "alternate",
+                            easing: "steps(300)",
+                        },
+                    );
+                });
             }
 
             function targetWidth() {
@@ -2245,24 +2260,6 @@ flowchart TD
                 if (!drawnOnce) requestAnimationFrame(draw);
             }
             draw();
-
-            if (drifting) {
-                // WHY: 300 steps in 30 s is under a third of a pixel each, and the compositor redraws 10 times a
-                // second instead of 60.
-                contexts.forEach((c, i) => {
-                    const [x, y] = LAYER_OFFSETS_PX[i];
-                    c.canvas.animate(
-                        { transform: [`translate(${-x}px, ${-y}px)`, `translate(${x}px, ${y}px)`] },
-                        {
-                            duration: 30000,
-                            delay: -15000 - i * 7500,
-                            iterations: Infinity,
-                            direction: "alternate",
-                            easing: "steps(300)",
-                        },
-                    );
-                });
-            }
 
             mermaid.initialize({
                 startOnLoad: true,
