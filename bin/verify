@@ -1,3 +1,2 @@
 #!/usr/bin/env bash
-# The same entry point as in the other projects; the checks live in tools/verify.
 exec "$(dirname "$(realpath "$0")")/../tools/verify" "$@"
