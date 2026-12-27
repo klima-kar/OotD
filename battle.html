@@ -2131,12 +2131,65 @@ flowchart TD
             const FRICTION = 0.48;
             const RETURN_SPEED = 0.018;
 
+            const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const drifting = !still && window.matchMedia("(pointer: coarse)").matches;
+            const drawnOnce = still || drifting;
+            const LAYER_OFFSETS_PX = [
+                [40, 17],
+                [-15, 25],
+                [-40, -25],
+                [10, -22],
+            ];
+            const MARGIN = drifting ? 40 : 0;
+            const contexts = [ctx];
+            if (drawnOnce) {
+                // WHY: vh is the viewport with the mobile URL bar hidden, so a frame drawn once never leaves a gap.
+                canvas.style.height = `calc(100vh + ${2 * MARGIN}px)`;
+                canvas.style.margin = `${-MARGIN}px`;
+            }
+            if (drifting) {
+                while (contexts.length < LAYER_OFFSETS_PX.length) {
+                    const layer = document.createElement("canvas");
+                    layer.style.cssText = `position:fixed;top:0;left:0;z-index:0;pointer-events:none;${canvas.style.cssText}`;
+                    contexts[contexts.length - 1].canvas.after(layer);
+                    contexts.push(layer.getContext("2d"));
+                }
+                // WHY: 300 steps in 30 s is under a third of a pixel each, and the compositor redraws 10 times a
+                // second instead of 60.
+                contexts.forEach((c, i) => {
+                    const [x, y] = LAYER_OFFSETS_PX[i];
+                    c.canvas.animate(
+                        { transform: [`translate(${-x}px, ${-y}px)`, `translate(${x}px, ${y}px)`] },
+                        {
+                            duration: 30000,
+                            delay: -15000 - i * 7500,
+                            iterations: Infinity,
+                            direction: "alternate",
+                            easing: "steps(300)",
+                        },
+                    );
+                });
+            }
+
+            function targetWidth() {
+                return window.innerWidth + 2 * MARGIN;
+            }
+
+            function targetHeight() {
+                return drawnOnce ? canvas.clientHeight : window.innerHeight;
+            }
+
             function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+                const width = targetWidth();
+                const height = targetHeight();
+                contexts.forEach((c) => {
+                    c.canvas.width = width;
+                    c.canvas.height = height;
+                });
             }
             resize();
             window.addEventListener("resize", () => {
+                if (drawnOnce && canvas.width === targetWidth() && canvas.height === targetHeight()) return;
                 resize();
                 particles.forEach((p) => {
                     p.homeX = Math.random() * canvas.width;
@@ -2144,9 +2197,22 @@ flowchart TD
                     p.x = p.homeX;
                     p.y = p.homeY;
                 });
+                if (drawnOnce) draw();
+            });
+
+            // WHY: browsers can discard canvas pixels. A GPU restart in a visible tab only reports contextrestored;
+            // Safari has no such event and discards in background tabs or the back-forward cache.
+            function redraw() {
+                if (drawnOnce && !document.hidden) draw();
+            }
+            contexts.forEach((c) => c.canvas.addEventListener("contextrestored", redraw));
+            document.addEventListener("visibilitychange", redraw);
+            window.addEventListener("pageshow", (e) => {
+                if (e.persisted) redraw();
             });
 
             window.addEventListener("mousemove", (e) => {
+                if (drawnOnce) return;
                 mouseX = e.clientX;
                 mouseY = e.clientY + window.scrollY;
             });
@@ -2173,9 +2239,11 @@ flowchart TD
             }
 
             const particles = [];
-            for (let i = 0; i < PARTICLE_COUNT; i++) {
-                const hx = Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1200);
-                const hy = Math.random() * (typeof window !== "undefined" ? window.innerHeight : 800);
+            const screens =
+                (canvas.width * canvas.height) / ((canvas.width - 2 * MARGIN) * (canvas.height - 2 * MARGIN));
+            for (let i = 0; i < PARTICLE_COUNT * screens; i++) {
+                const hx = Math.random() * canvas.width;
+                const hy = Math.random() * canvas.height;
                 const col = pickColor();
                 particles.push({
                     x: hx,
@@ -2189,17 +2257,18 @@ flowchart TD
                     r: col.r,
                     g: col.g,
                     b: col.b,
-                    driftX: (Math.random() - 0.5) * 0.12,
-                    driftY: (Math.random() - 0.5) * 0.12,
+                    driftX: (Math.random() - 0.5) * (drawnOnce ? 0 : 0.12),
+                    driftY: (Math.random() - 0.5) * (drawnOnce ? 0 : 0.12),
                 });
             }
 
             function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                contexts.forEach((c) => c.clearRect(0, 0, canvas.width, canvas.height));
 
                 const scrollY = window.scrollY;
 
-                particles.forEach((p) => {
+                particles.forEach((p, i) => {
+                    const context = contexts[i % contexts.length];
                     const mx = mouseX;
                     const my = mouseY - scrollY;
                     const dx = p.x - mx;
@@ -2228,16 +2297,16 @@ flowchart TD
                     const displacement = Math.sqrt((p.x - p.homeX) ** 2 + (p.y - p.homeY) ** 2);
                     const opacity = Math.min(1, p.baseOpacity + displacement * 0.004);
 
-                    ctx.shadowBlur = p.size * 6 + 4;
-                    ctx.shadowColor = `rgba(${p.r},${p.g},${p.b},${opacity * 0.8})`;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${opacity})`;
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
+                    context.shadowBlur = p.size * 6 + 4;
+                    context.shadowColor = `rgba(${p.r},${p.g},${p.b},${opacity * 0.8})`;
+                    context.beginPath();
+                    context.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    context.fillStyle = `rgba(${p.r},${p.g},${p.b},${opacity})`;
+                    context.fill();
+                    context.shadowBlur = 0;
                 });
 
-                requestAnimationFrame(draw);
+                if (!drawnOnce) requestAnimationFrame(draw);
             }
             draw();
         </script>
