@@ -125,7 +125,7 @@ h1.article-title {
     opacity: 1 !important;
   }
 }
-.page article p:has(> img + a[href$=".txt"]):hover > a[href$=".txt"],
+.page article p:hover > img + a[href$=".txt"],
 .page article p > img + a[href$=".txt"]:focus-visible {
   opacity: 0.8;
 }
